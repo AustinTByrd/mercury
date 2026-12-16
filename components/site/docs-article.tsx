@@ -38,7 +38,8 @@ export function DocsArticle({
   toc: TocItem[]
   /** Wider column for galleries and dense layouts. */
   wide?: boolean
-  children: ReactNode
+  /** Body sections. Omit on overview-only catalog stubs. */
+  children?: ReactNode
 }) {
   return (
     <>
