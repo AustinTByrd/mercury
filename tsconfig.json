@@ -26,8 +26,8 @@
       "@/*": [
         "./*"
       ],
-      "@/components/prometheus-provider": [
-        "./registry/components/prometheus-provider.tsx"
+      "@/components/mercury-provider": [
+        "./registry/components/mercury-provider.tsx"
       ],
       "@/lib/elevated": [
         "./registry/lib/elevated.tsx"
@@ -44,14 +44,23 @@
       "@/lib/theme": [
         "./registry/lib/theme.ts"
       ],
+      "@/lib/theme-mode": [
+        "./registry/lib/theme-mode.tsx"
+      ],
       "@/lib/fluid-hover": [
         "./registry/lib/fluid-hover.tsx"
+      ],
+      "@/lib/scroll-fade": [
+        "./registry/lib/scroll-fade.tsx"
       ],
       "@/lib/drag-handle": [
         "./registry/lib/drag-handle.tsx"
       ],
       "@/lib/typography": [
         "./registry/lib/typography.ts"
+      ],
+      "@/lib/prose-justify": [
+        "./registry/lib/prose-justify.tsx"
       ],
       "@/lib/breakpoints": [
         "./registry/lib/breakpoints.ts"
@@ -77,14 +86,23 @@
       "@/lib/shape-context": [
         "./registry/lib/shape-context.tsx"
       ],
+      "@/lib/focus-context": [
+        "./registry/lib/focus-context.tsx"
+      ],
       "@/lib/chart-palette": [
         "./registry/lib/chart-palette.ts"
       ],
       "@/components/ui/accordion": [
         "./registry/ui/accordion.tsx"
       ],
+      "@/components/ui/alert": [
+        "./registry/ui/alert.tsx"
+      ],
       "@/components/ui/button": [
         "./registry/ui/button.tsx"
+      ],
+      "@/components/ui/button-variants": [
+        "./registry/ui/button-variants.ts"
       ],
       "@/components/ui/toggle-button": [
         "./registry/ui/toggle-button.tsx"
@@ -94,6 +112,9 @@
       ],
       "@/components/ui/checkbox-group": [
         "./registry/ui/checkbox-group.tsx"
+      ],
+      "@/components/ui/combobox": [
+        "./registry/ui/combobox.tsx"
       ],
       "@/components/ui/switch": [
         "./registry/ui/switch.tsx"
@@ -107,8 +128,14 @@
       "@/components/ui/textarea": [
         "./registry/ui/textarea.tsx"
       ],
+      "@/components/ui/date-picker": [
+        "./registry/ui/date-picker.tsx"
+      ],
       "@/components/ui/dialog": [
         "./registry/ui/dialog.tsx"
+      ],
+      "@/components/ui/file-upload": [
+        "./registry/ui/file-upload.tsx"
       ],
       "@/components/ui/select": [
         "./registry/ui/select.tsx"
@@ -116,8 +143,14 @@
       "@/components/ui/menu": [
         "./registry/ui/menu.tsx"
       ],
+      "@/components/ui/pagination": [
+        "./registry/ui/pagination.tsx"
+      ],
       "@/components/ui/popover": [
         "./registry/ui/popover.tsx"
+      ],
+      "@/components/ui/progress": [
+        "./registry/ui/progress.tsx"
       ],
       "@/components/ui/slider": [
         "./registry/ui/slider.tsx"
@@ -133,6 +166,9 @@
       ],
       "@/components/ui/toast": [
         "./registry/ui/toast.tsx"
+      ],
+      "@/components/ui/feedback-pop": [
+        "./registry/ui/feedback-pop.tsx"
       ],
       "@/components/ui/list": [
         "./registry/ui/list.tsx"

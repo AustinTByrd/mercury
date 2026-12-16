@@ -67,7 +67,7 @@ const HISTORY_ITEMS = [
   {
     id: "smooth-corners",
     title: "Align card geometry with Lisse squircles",
-    body: "Panel presets match Prometheus radius tokens with squircle smoothing 1, while pills and avatars stay on rounded-full.",
+    body: "Panel presets match Mercury radius tokens with squircle smoothing 1, while pills and avatars stay on rounded-full.",
     timestamp: "2h ago",
     tag: "Geometry",
     icon: CommandLineIcon,
@@ -351,7 +351,7 @@ export function CardBentoDemo() {
     <Card>
       <CardHeader>
         <CardTitle>Design system rollout</CardTitle>
-        <CardDescription>14 packages synced to Prometheus tokens.</CardDescription>
+        <CardDescription>14 packages synced to Mercury tokens.</CardDescription>
         <CardAction><Badge color="blue">In progress</Badge></CardAction>
       </CardHeader>
       <CardContent>…</CardContent>
@@ -388,7 +388,7 @@ export function CardBentoDemo() {
                 <CardHeader>
                   <CardTitle>Design system rollout</CardTitle>
                   <CardDescription>
-                    14 packages synced to Prometheus surfaces and smooth
+                    14 packages synced to Mercury surfaces and smooth
                     corners.
                   </CardDescription>
                   <CardAction>

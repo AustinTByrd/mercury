@@ -1,0 +1,34 @@
+---
+description: Optional section vocabulary for /component docs pages
+globs: app/(docs)/component/**/page.tsx
+alwaysApply: false
+---
+
+# Component docs sections
+
+Interactive references: `app/(docs)/component/button/page.tsx`, `app/(docs)/component/input/page.tsx`. Essay/token pages keep narrative ids but follow the same page mechanics.
+
+## Optional vocabulary
+
+Use a slot only when there is real content. Never add empty Anatomy / Variants / State / API for consistency.
+
+| Slot | When | Notes |
+|---|---|---|
+| `overview` | Always in TOC | Header/`DocsArticle` lede only — never a `DocsSection` |
+| `anatomy` | Structure, slots, parts | Nest with `DocsSubsection` |
+| `variants` | Prop-driven visual axes | Nest axes; prefer subsection id `variant` titled **Style**, plus `size`, etc. |
+| `state` | Disabled, pending, invalid, loading | One section with prose + demos |
+| composition topics | Peer patterns | Freeform ids (`form`, `link`, `placement`, `accessibility`, …) |
+| `api` | Public props / exports | Terminal `DocsTable`; omit on pure essay pages |
+
+Prefer away from catch-all `usage` and `playground`. Remap to `anatomy`, a specific topic, or nest under `variants` / `state`.
+
+Default reading order when slots exist: anatomy → variants → state → topics → api. Not required — pages may lead with domain topics (e.g. Tabs `variants`, Sidebar `sections`).
+
+## Page mechanics
+
+1. `const toc` mirrors visible `DocsSection` / `DocsSubsection` ids; starts with `{ id: "overview", title: "Overview" }`.
+2. Body pattern: `DocsProse` → demo from `@/app/demos/*-docs` → optional `CodeBlock` → (API) `DocsTable`.
+3. Nest axes and parts under parents; avoid flat TOC lists of peer demos that belong under Variants or Anatomy.
+4. TOC `items` only when matching `DocsSubsection`s exist.
+5. Docs structure only — do not change registry items or component APIs for section renames.

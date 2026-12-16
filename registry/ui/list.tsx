@@ -1,4 +1,4 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
 "use client"
 
 import * as React from "react"
@@ -70,7 +70,7 @@ function ListItem({
     props: mergeProps<"a">(
       {
         className: cn(
-          "relative flex h-11 cursor-pointer items-center justify-between gap-4 rounded-sm px-[5px] text-base tracking-[-0.01em] text-muted-foreground outline-none select-none focus-visible:ring-2 focus-visible:ring-ring",
+          "relative flex h-11 cursor-pointer items-center justify-between gap-4 rounded-sm px-[5px] text-base tracking-[-0.01em] text-muted-foreground outline-none select-none focus-visible:text-foreground focus-visible:bg-hover-light in-data-[focus-style=ring]:focus-visible:bg-transparent in-data-[focus-style=ring]:focus-visible:ring-2 in-data-[focus-style=ring]:focus-visible:ring-ring",
           "after:absolute after:inset-x-[5px] after:bottom-0 after:h-px after:bg-border",
           "[[data-slot=fluid-hover-highlight]+&]:before:absolute [[data-slot=fluid-hover-highlight]+&]:before:inset-x-[5px] [[data-slot=fluid-hover-highlight]+&]:before:top-0 [[data-slot=fluid-hover-highlight]+&]:before:h-px [[data-slot=fluid-hover-highlight]+&]:before:bg-border",
           className,

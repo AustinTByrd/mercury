@@ -292,7 +292,7 @@ export function TooltipSurfaceDemo() {
 }
 
 const DELAYS = [
-  { value: "0", label: "0ms · Prometheus" },
+  { value: "0", label: "0ms · Mercury" },
   { value: "300", label: "300ms" },
   { value: "600", label: "600ms · Base UI" },
 ] as const

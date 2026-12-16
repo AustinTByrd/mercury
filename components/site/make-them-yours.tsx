@@ -7,6 +7,13 @@ import {
   Square2StackIcon,
 } from "@heroicons/react/16/solid"
 
+import {
+  Accordion,
+  AccordionHeader,
+  AccordionItem,
+  AccordionPanel,
+  AccordionTrigger,
+} from "@/components/ui/accordion"
 import { Button } from "@/components/ui/button"
 import {
   Menu,
@@ -19,6 +26,7 @@ import { useKitSettings } from "@/components/site/kit-settings-provider"
 import {
   buildInstallPrompt,
   kitAccents,
+  kitFocusStyles,
   kitHeadingFonts,
   kitHovers,
   kitIcons,
@@ -43,6 +51,7 @@ const rows: {
   { key: "size", values: kitSizes },
   { key: "icons", values: kitIcons },
   { key: "hover", values: kitHovers },
+  { key: "focusStyle", values: kitFocusStyles },
 ]
 
 function labelFor<K extends keyof KitSettings>(
@@ -133,24 +142,36 @@ export function MakeThemYours() {
   const { settings } = useKitSettings()
 
   return (
-    <aside className="flex flex-col gap-3">
-      <div className="flex items-baseline justify-between gap-2">
-        <p className="text-sm font-medium">Make them yours</p>
-      </div>
-      <div className="flex flex-col">
-        {rows.map(({ key, values }) => (
-          <KitSettingMenu key={key} settingKey={key} values={values} />
-        ))}
-        <div className="flex items-center justify-between gap-3 rounded-sm px-2 py-1.5 text-sm">
-          <span className="text-muted-foreground">
-            {kitOptionMeta.primitive.label}
-          </span>
-          <span className="font-medium text-foreground">
-            {labelFor("primitive", settings.primitive)}
-          </span>
-        </div>
-      </div>
-      <CopyInstallPrompt />
-    </aside>
+    <Accordion className="w-full">
+      <AccordionItem
+        className="border-0 first:border-t-0"
+        value="customize"
+      >
+        <AccordionHeader>
+          <AccordionTrigger
+            className="py-0 text-sm before:inset-y-[-4px]"
+            indicator="chevron"
+          >
+            Customize
+          </AccordionTrigger>
+        </AccordionHeader>
+        <AccordionPanel contentClassName="flex flex-col gap-3 pt-3 pr-0 pb-0">
+          <div className="flex flex-col">
+            {rows.map(({ key, values }) => (
+              <KitSettingMenu key={key} settingKey={key} values={values} />
+            ))}
+            <div className="flex items-center justify-between gap-3 rounded-sm px-2 py-1.5 text-sm">
+              <span className="text-muted-foreground">
+                {kitOptionMeta.primitive.label}
+              </span>
+              <span className="font-medium text-foreground">
+                {labelFor("primitive", settings.primitive)}
+              </span>
+            </div>
+          </div>
+          <CopyInstallPrompt />
+        </AccordionPanel>
+      </AccordionItem>
+    </Accordion>
   )
 }

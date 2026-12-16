@@ -2,28 +2,78 @@ import { catalog, initCommand, OWNER_REPO, registrySlug } from "@/lib/catalog"
 
 function llmsTxt() {
   return [
-    "# Prometheus",
+    "# Mercury",
     "",
-    "> Personal shadcn registry on Base UI. System foundations first: provider, surfaces, and tokens.",
+    "> Personal shadcn registry on Base UI for agentic coding. System foundations first: provider, surfaces, and tokens.",
     "",
-    "## Philosophy",
+    "## Install",
     "",
-    "Install source into the app with shadcn. Initialize with Base UI. Prefer registry items over inventing defaults.",
-    `Install: ${initCommand()}`,
-    `Add: npx shadcn@latest add ${OWNER_REPO}/ITEM`,
-    "Wrap the app in PrometheusProvider.",
-    "Surfaces: eight nested elevation levels. Dialogs lift 4 steps, select menus lift 2, with a fixed shadow so a menu still reads as a menu inside a dialog. Use Elevated for custom panels.",
-    "Smooth corners: Lisse squircles on Elevated and overlays. Presets in @/lib/smooth-corners match --radius* tokens (squircle, smoothing 1). Controls use CSS rounded-*; pill and circle stay CSS rounded-full. Use useCornerRef for custom Base UI popups.",
-    "Color: shadcn semantic roles, warm paper surfaces with sumi ink in light mode and warm charcoal with cream in dark mode. text-primary is emphasis, not body copy — use text-foreground.",
+    `Starter: ${initCommand()}`,
+    `Existing app: npx shadcn@latest add https://mercury-ui-rust.vercel.app/r/setup.json --overwrite`,
+    `Add item: npx shadcn@latest add ${OWNER_REPO}/ITEM or @mercury/ITEM`,
+    "Bare names (button, field) mean official shadcn. Prefer @mercury/<item>.",
+    "Starter mounts ToastProvider. Faq, highlight, and lightbox stay a la carte.",
+    "base init is tokens, provider, and agent. Prefer starter or setup for an app.",
+    "",
+    "## Reach for this",
+    "",
+    "- Providers / isMobile / surfaces → MercuryProvider + useMercury()",
+    "- App frame → AppShell",
+    "- Page loading → Skeleton (not Spinner)",
+    "- Empty page → Empty (EmptyState only for onboarding takeovers)",
+    "- Failed page → ErrorState",
+    "- Inline banner → Alert (not ErrorState)",
+    "- Progress bar → Progress",
+    "- Forms → useMercuryForm + Form / FormInput / FormTextarea / FormField / FormSubmit",
+    "- Searchable select → Combobox",
+    "- Date field → DatePicker",
+    "- Table paging → Pagination",
+    "- Cards → Card / CardGrid (CardStack / bento / metric = advanced)",
+    "- Toasts → toast() (provider already in starter)",
+    "- Elevation → Elevated; menus offset 2, dialogs offset 4",
+    "- Motion → @/lib/motion",
+    "- Theme bridges → AustinTByrd/mercury/theme",
+    "",
+    "## Overlays",
+    "",
+    "Dialog = modal. Sheet = side detail. Drawer = swipe/mobile. Popover = anchored. Menu = actions. Select = one option. Combobox = searchable select.",
+    "",
+    "## Do not",
+    "",
+    "- Invent AppShell / Empty / ErrorState / form state by hand",
+    "- Use Spinner for page loading",
+    "- Import Lucide; use Heroicons 16/solid in controls, 24/outline for Empty/Error",
+    "- Use Radix asChild; Base UI uses render",
+    "- Rely on this repo's globals.css; tokens ship via cssVars (theme, motion, elevated)",
+    "- Hand-roll collapsible sidebar groups; use SidebarCollapsible + SidebarCollapsibleTrigger + SidebarCollapsibleContent (SidebarMenuSub inside) and useSidebarSections",
+    "- Default sidebar resize=\"learn\"; use none or fixed",
+    "- Pull faq / highlight / lightbox into CRUD apps by default",
+    "- Turn on ProseJustify for UI chrome; it is opt-in long-form typesetting",
+    "",
+    "## Upstream shadcn (not @mercury/*)",
+    "",
+    "field, label, spinner, separator — pulled by Form/Sidebar. File pickers: @mercury/file-upload a la carte.",
+    "",
+    "## Recipes",
+    "",
+    "- Settings form: AppShell → Form + Combobox/Switch → FormSubmit → toast.success",
+    "- Data table: AppShell → Table → Pagination → Sheet/Dialog for row",
+    "- List + detail: List → Sheet on select",
     "",
     "## Documentation",
     "",
     "- [Quick start](/)",
     "- [Design guidelines](/guidelines)",
-    "- [Foundations](/foundations)",
-    "- [Typography](/typography)",
-    "- [State machines](/state-machines)",
     "- [Registry index](/r/registry.json)",
+    "- [AGENTS.md](/r/agent.json) — install agent pack for project conventions",
+    "",
+    "## Foundations",
+    "",
+    "- [Color](/foundations/color)",
+    "- [Typography](/foundations/typography)",
+    "- [Breakpoints](/foundations/breakpoints)",
+    "- [Space](/foundations/space)",
+    "- [Shape](/foundations/shape)",
     "",
     "## System",
     "",
@@ -38,6 +88,15 @@ function llmsTxt() {
     "",
     ...catalog
       .filter((item) => item.category === "Components")
+      .map(
+        (item) =>
+          `- [${item.title}](/component/${item.slug}): ${item.description} [Install](/r/${registrySlug(item.slug)}.json) — npx shadcn@latest add ${OWNER_REPO}/${registrySlug(item.slug)}`
+      ),
+    "",
+    "## Blocks",
+    "",
+    ...catalog
+      .filter((item) => item.category === "Blocks")
       .map(
         (item) =>
           `- [${item.title}](/component/${item.slug}): ${item.description} [Install](/r/${registrySlug(item.slug)}.json) — npx shadcn@latest add ${OWNER_REPO}/${registrySlug(item.slug)}`
@@ -80,7 +139,7 @@ export function GET(request: Request) {
 <head>
   <meta charset="utf-8" />
   <meta name="color-scheme" content="light dark" />
-  <title>llms.txt — Prometheus</title>
+  <title>llms.txt — Mercury</title>
   <style>
     html { color-scheme: light dark; }
     body {

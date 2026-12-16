@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "title": "Alert",
+  "description": "Compact inline banner with default, success, info, warning, and destructive variants. Optional icon slot. Not a full-page Error state.",
+  "dependencies": [
+    "class-variance-authority"
+  ],
+  "registryDependencies": [
+    "utils",
+    "AustinTByrd/mercury/theme"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/alert.tsx",
+      "content": "// @mercury 0.3.0\nimport * as React from \"react\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"@/lib/utils\"\n\nconst alertVariants = cva(\n  \"relative flex w-full items-start gap-2 rounded-sm border px-3 py-2 text-sm [&_svg]:mt-0.5 [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4\",\n  {\n    variants: {\n      variant: {\n        default: \"border-border bg-card text-foreground\",\n        success:\n          \"border-success/30 bg-success/10 text-foreground [&_svg]:text-success\",\n        info: \"border-info/30 bg-info/10 text-foreground [&_svg]:text-info\",\n        warning:\n          \"border-transparent bg-[color-mix(in_oklab,var(--foreground)_10%,var(--muted))] text-foreground\",\n        destructive:\n          \"border-destructive/30 bg-destructive/10 text-destructive dark:bg-destructive/15\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n    },\n  },\n)\n\ntype AlertProps = React.ComponentProps<\"div\"> &\n  VariantProps<typeof alertVariants> & {\n    icon?: React.ReactNode\n  }\n\nfunction Alert({\n  className,\n  variant,\n  icon,\n  children,\n  ...props\n}: AlertProps) {\n  return (\n    <div\n      role={variant === \"destructive\" ? \"alert\" : \"status\"}\n      data-slot=\"alert\"\n      data-variant={variant}\n      className={cn(alertVariants({ variant }), className)}\n      {...props}\n    >\n      {icon}\n      <div className=\"flex min-w-0 flex-1 flex-col gap-0.5\">{children}</div>\n    </div>\n  )\n}\n\nfunction AlertTitle({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"alert-title\"\n      className={cn(\"font-medium tracking-tight\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction AlertDescription({\n  className,\n  ...props\n}: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"alert-description\"\n      className={cn(\"text-muted-foreground [&_p]:leading-relaxed\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { Alert, AlertDescription, AlertTitle, alertVariants }",
+      "type": "registry:ui",
+      "target": "components/ui/alert.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

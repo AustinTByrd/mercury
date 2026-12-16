@@ -13,32 +13,50 @@ import {
   DocsArticle,
   DocsProse,
   DocsSection,
+  DocsSubsection,
   DocsTable,
 } from "@/components/site/docs-article"
-import { getCatalogItem } from "@/lib/catalog"
+import { getCatalogItem, installCommand } from "@/lib/catalog"
 
 export const metadata: Metadata = {
-  title: "Card — Prometheus",
+  title: "Card — Mercury",
   description:
-    "Composable elevated Card primitives and layout blocks: a macOS history-deck CardStack with configurable depth, cycling, and spring fan-out, plus CardGrid, CardBento, CardSplit, and CardMetric.",
+    "Elevated Card and CardGrid for everyday layouts. CardStack, CardBento, CardSplit, and CardMetric are advanced composition helpers.",
 }
 
 const toc = [
   { id: "overview", title: "Overview" },
-  { id: "usage", title: "Usage" },
-  { id: "stack", title: "History deck stack" },
-  { id: "variants", title: "Variants & sizes" },
-  { id: "bento", title: "Bento & metrics" },
+  { id: "anatomy", title: "Anatomy" },
   { id: "grid", title: "Responsive grid" },
-  { id: "split", title: "Split card" },
+  {
+    id: "variants",
+    title: "Variants",
+    items: [{ id: "variant", title: "Style and size" }],
+  },
+  { id: "stack", title: "History deck stack (advanced)" },
+  { id: "bento", title: "Bento & metrics (advanced)" },
+  { id: "split", title: "Split card (advanced)" },
   { id: "api", title: "API" },
 ]
 
 const usageSample = `import {
   Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+} from "@/components/ui/card"
+
+<Card>
+  <CardHeader>
+    <CardTitle>Invoice</CardTitle>
+  </CardHeader>
+  <CardContent>Due Friday.</CardContent>
+</Card>`
+
+const stackSample = `import {
+  Card,
   CardAction,
   CardContent,
-  CardFooter,
   CardHeader,
   CardStack,
   CardTitle,
@@ -61,68 +79,56 @@ export default function CardPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={toc}>
-      <DocsSection id="usage" title="Usage">
+    <DocsArticle install={installCommand(item.slug)} lede={item.description} title={item.title} toc={toc}>
+      <DocsSection id="anatomy" title="Anatomy">
         <DocsProse>
           <code>Card</code> builds on{" "}
-          <Link href="/component/elevated">Elevated</Link> with Lisse smooth
-          corners and the shared surface ladder, so buttons, menus, and badges
-          inside a card automatically read their substrate. Compose cards on
-          their own or arrange them with <code>CardStack</code>,{" "}
-          <code>CardBento</code>, <code>CardGrid</code>, <code>CardSplit</code>,
-          and <code>CardMetric</code>.
+          <Link href="/component/elevated">Elevated</Link>, so controls inside
+          it read their substrate.
         </DocsProse>
         <CodeBlock>{usageSample}</CodeBlock>
       </DocsSection>
 
-      <DocsSection id="stack" title="History deck stack">
-        <DocsProse>
-          <code>CardStack</code> places the newest card in front and steps
-          earlier cards backward along the z-axis with configurable{" "}
-          <code>visibleCount</code>, <code>offset</code>,{" "}
-          <code>scaleStep</code>, and <code>fadeStep</code>. Each receding card
-          stays opaque and softens toward the substrate via a surface scrim so
-          deeper text never bleeds through. Click any peeking card, use arrow
-          keys, or toggle Expand to fan the deck into a vertical list; reduced
-          motion settles transforms immediately.
-        </DocsProse>
-        <CardStackPlaygroundDemo />
-      </DocsSection>
-
-      <DocsSection id="variants" title="Variants & sizes">
-        <DocsProse>
-          Reach for <code>elevated</code> by default. Use <code>outlined</code>{" "}
-          or <code>subtle</code> for lower-emphasis groupings, and set{" "}
-          <code>interactive</code> when the whole card acts as a focusable
-          target.
-        </DocsProse>
-        <CardVariantsDemo />
-      </DocsSection>
-
-      <DocsSection id="bento" title="Bento & metrics">
-        <DocsProse>
-          Pair <code>CardBento</code> and <code>CardBentoItem</code> with{" "}
-          <code>CardMetric</code> for asymmetric overview dashboards. Spans use
-          container queries so the composition collapses cleanly in narrow
-          columns.
-        </DocsProse>
-        <CardBentoDemo />
-      </DocsSection>
-
       <DocsSection id="grid" title="Responsive grid">
         <DocsProse>
-          <code>CardGrid</code> arranges uniform cards with container-query
-          breakpoints instead of viewport widths, keeping dense panels
-          predictable inside sidebars and split panes.
+          <code>CardGrid</code> breaks on the container, so a sidebar stays
+          predictable.
         </DocsProse>
         <CardGridDemo />
       </DocsSection>
 
-      <DocsSection id="split" title="Split card">
+      <DocsSection id="variants" title="Variants">
+        <DocsSubsection id="variant" title="Style and size">
+          <DocsProse>
+            <code>elevated</code> first. <code>outlined</code> and{" "}
+            <code>subtle</code> sit lower. <code>interactive</code> when the
+            whole card is the target.
+          </DocsProse>
+          <CardVariantsDemo />
+        </DocsSubsection>
+      </DocsSection>
+
+      <DocsSection id="stack" title="History deck stack (advanced)">
         <DocsProse>
-          <code>CardSplit</code> pairs a media or preview pane beside a
-          structured body pane with a hairline divider, flipping vertically once
-          its container narrows.
+          <code>CardStack</code> places the newest card in front and steps
+          earlier cards backward along the z-axis. Prefer a plain{" "}
+          <code>Card</code> unless you need a history deck.
+        </DocsProse>
+        <CodeBlock>{stackSample}</CodeBlock>
+        <CardStackPlaygroundDemo />
+      </DocsSection>
+
+      <DocsSection id="bento" title="Bento & metrics (advanced)">
+        <DocsProse>
+          Pair <code>CardBento</code> and <code>CardBentoItem</code> with{" "}
+          <code>CardMetric</code> for asymmetric overview dashboards.
+        </DocsProse>
+        <CardBentoDemo />
+      </DocsSection>
+
+      <DocsSection id="split" title="Split card (advanced)">
+        <DocsProse>
+          Media beside the body. It stacks when the container narrows.
         </DocsProse>
         <CardSplitDemo />
       </DocsSection>

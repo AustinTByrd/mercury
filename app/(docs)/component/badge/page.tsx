@@ -7,20 +7,27 @@ import {
   DocsArticle,
   DocsProse,
   DocsSection,
+  DocsSubsection,
   DocsTable,
 } from "@/components/site/docs-article"
-import { getCatalogItem } from "@/lib/catalog"
+import { getCatalogItem, installCommand } from "@/lib/catalog"
 
 export const metadata: Metadata = {
-  title: "Badge — Prometheus",
+  title: "Badge — Mercury",
   description:
     "Soft pill labels on the Data Foundations pastel palette, plus a neutral muted default. A translucent tint sits over the local surface so the wash stays stable on any parent.",
 }
 
 const toc = [
   { id: "overview", title: "Overview" },
-  { id: "usage", title: "Usage" },
-  { id: "color", title: "Color" },
+  { id: "anatomy", title: "Anatomy" },
+  {
+    id: "variants",
+    title: "Variants",
+    items: [
+      { id: "color", title: "Color" },
+    ],
+  },
   { id: "api", title: "API" },
 ]
 
@@ -35,23 +42,24 @@ export default function BadgePage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={toc}>
-      <DocsSection id="usage" title="Usage">
+    <DocsArticle install={installCommand(item.slug)} lede={item.description} title={item.title} toc={toc}>
+      <DocsSection id="anatomy" title="Anatomy">
         <DocsProse>
-          Soft tags on the Data Foundations palette. Leave <code>color</code>{" "}
-          off for a muted neutral. <code>size=&quot;lg&quot;</code> is one step
-          up for denser labels and titles.
+          <code>size=&quot;lg&quot;</code> is one step up for denser labels and
+          titles.
         </DocsProse>
         <BadgeDemo />
         <CodeBlock>{usageSample}</CodeBlock>
       </DocsSection>
-      <DocsSection id="color" title="Color">
-        <DocsProse>
-          Colors are the{" "}
-          <Link href="/component/data-foundations">Data Foundations</Link>{" "}
-          six: blue, sand, terracotta, plum, sage, amber. Soft tags clear 7:1
-          in light and dark. Pass any CSS color and the tag shades mix from it.
-        </DocsProse>
+      <DocsSection id="variants" title="Variants">
+        <DocsSubsection id="color" title="Color">
+          <DocsProse>
+            Colors are the{" "}
+            <Link href="/component/data-foundations">Data Foundations</Link>{" "}
+            six: blue, sand, terracotta, plum, sage, amber. Soft tags clear 7:1
+            in light and dark. Pass any CSS color and the tag shades mix from it.
+          </DocsProse>
+        </DocsSubsection>
       </DocsSection>
       <DocsSection id="api" title="API">
         <DocsTable

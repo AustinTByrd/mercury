@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 
 import { ListDemo } from "@/app/demos/fluid-hover-docs"
 import { CodeBlock } from "@/components/site/code-block"
@@ -9,17 +8,17 @@ import {
   DocsSection,
   DocsTable,
 } from "@/components/site/docs-article"
-import { getCatalogItem } from "@/lib/catalog"
+import { getCatalogItem, installCommand } from "@/lib/catalog"
 
 export const metadata: Metadata = {
-  title: "List — Prometheus",
+  title: "List — Mercury",
   description:
     "Rows of links between hairline rules, with a title on the left and a detail on the right. One Fluid Hover fill glides from row to row.",
 }
 
 const toc = [
   { id: "overview", title: "Overview" },
-  { id: "usage", title: "Usage" },
+  { id: "composition", title: "Composition" },
   { id: "anatomy", title: "Anatomy" },
   { id: "api", title: "API" },
 ]
@@ -45,12 +44,11 @@ export default function ListPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={toc}>
-      <DocsSection id="usage" title="Usage">
+    <DocsArticle install={installCommand(item.slug)} lede={item.description} title={item.title} toc={toc}>
+      <DocsSection id="composition" title="Composition">
         <DocsProse>
-          Use a list for a short set of destinations of the same kind, like open
-          roles or posts. Every row is a link, so the whole row is the click
-          target. Rest on a row and the fill follows the pointer down the list.
+          A short set of destinations of the same kind. Every row is the link.
+          The fill follows the pointer.
         </DocsProse>
         <ListDemo />
         <CodeBlock>{usageSample}</CodeBlock>

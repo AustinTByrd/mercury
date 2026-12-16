@@ -332,9 +332,9 @@ const SOURCE_CITATIONS: SourceCitation[] = [
     href: "https://www.w3.org/WAI/ARIA/apg/patterns/tooltip/",
   },
   {
-    id: "prometheus-surfaces",
+    id: "mercury-surfaces",
     index: 3,
-    domain: "prometheus.ui",
+    domain: "mercury.ui",
     tag: "System",
     tagColor: "amber",
     title: "Surface ladder — overlay elevation rules",
@@ -693,7 +693,7 @@ export function PopoverVsTooltipDemo() {
                   <span>Surface overlays lift two steps above parent.</span>
                   <Popover>
                     <PopoverSourceChip index={1}>
-                      prometheus.ui
+                      mercury.ui
                     </PopoverSourceChip>
                     <PopoverContent
                       align="start"
@@ -705,7 +705,7 @@ export function PopoverVsTooltipDemo() {
                       <div className="flex items-center justify-between gap-2">
                         <span className="inline-flex items-center gap-1.5 text-xs font-medium text-foreground/75">
                           <BookOpenIcon className="size-3.5" />
-                          prometheus.ui/surfaces
+                          mercury.ui/surfaces
                         </span>
                         <Badge color="blue">Source</Badge>
                       </div>

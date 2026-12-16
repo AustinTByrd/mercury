@@ -1,4 +1,4 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
 "use client"
 
 import {
@@ -84,7 +84,7 @@ export type ChartConfig = Record<
   {
     label?: ReactNode
     icon?: ComponentType<{ className?: string }>
-    /** A Prometheus palette name (`"blue"`, `"sand"`, …) or any CSS color. */
+    /** A Mercury palette name (`"blue"`, `"sand"`, …) or any CSS color. */
     color?: ChartColor | (string & {})
     theme?: Record<"light" | "dark", string>
   }
@@ -138,9 +138,9 @@ export type ChartContainerProps = ComponentProps<"div"> & {
 }
 
 /**
- * Responsive Recharts wrapper that injects Prometheus `--bc-*` tokens,
+ * Responsive Recharts wrapper that injects Mercury `--bc-*` tokens,
  * resolves `ChartConfig` entries to `--color-<key>` variables, and applies
- * Prometheus chart typography and hairline defaults.
+ * Mercury chart typography and hairline defaults.
  */
 export function ChartContainer({
   id,
@@ -357,7 +357,7 @@ export type ChartCardProps = Omit<ComponentProps<"div">, "title"> & {
 }
 
 /**
- * Elevated Prometheus card shell for any custom Recharts composition.
+ * Elevated Mercury card shell for any custom Recharts composition.
  * Provides scroll-in `data-landed` tracking, `@container/chart` queries,
  * `chartTokens`, title/detail header, and optional insight line.
  */
@@ -532,7 +532,7 @@ function CategoryXAxisTick({ x = 0, y = 0, payload }: CategoryTickProps) {
 }
 
 // ---------------------------------------------------------------------------
-// BarChart (Recharts-powered, Prometheus styling)
+// BarChart (Recharts-powered, Mercury styling)
 // ---------------------------------------------------------------------------
 
 export type BarChartProps = Omit<ComponentProps<"div">, "title"> & {
@@ -834,7 +834,7 @@ export function BarChart({
 }
 
 // ---------------------------------------------------------------------------
-// LineChart (Recharts-powered, Prometheus styling)
+// LineChart (Recharts-powered, Mercury styling)
 // ---------------------------------------------------------------------------
 
 export type LineDatum = {

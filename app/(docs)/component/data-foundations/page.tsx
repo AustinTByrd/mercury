@@ -9,10 +9,10 @@ import {
   DocsSection,
   DocsTable,
 } from "@/components/site/docs-article"
-import { getCatalogItem } from "@/lib/catalog"
+import { getCatalogItem, installCommand } from "@/lib/catalog"
 
 export const metadata: Metadata = {
-  title: "Data Foundations — Prometheus",
+  title: "Data Foundations — Mercury",
   description:
     "Six pastels for charts, in an order that keeps neighbouring series apart under protanopia, deuteranopia, and tritanopia, with the pairs to keep apart.",
 }
@@ -23,7 +23,7 @@ const toc = [
   { id: "order", title: "Order" },
   { id: "pairing", title: "Pairing" },
   { id: "beyond-six", title: "Beyond six series" },
-  { id: "usage", title: "Usage" },
+  { id: "in-charts", title: "In charts" },
 ]
 
 const usageSample = `import { chartPalette } from "@/lib/chart-palette"
@@ -53,27 +53,19 @@ export default function DataFoundationsPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={toc}>
+    <DocsArticle install={installCommand(item.slug)} lede={item.description} title={item.title} toc={toc}>
       <DocsSection id="palette" title="Palette">
         <DocsProse>
-          Six pastels, built for data rather than brand. Each has a fill, a
-          stroke a step deeper, hover shades for both, and a soft tag with text
-          that clears 7:1. Tags are a translucent wash of the fill over the
-          local surface, in light and dark. Switch the simulation to see the
-          palette the way people with each common color vision type do.
+          Six pastels for data. Fill, a stroke one step deeper, and a tag that
+          clears 7:1. The tag is a wash of the fill over the local surface.
         </DocsProse>
         <ChartPaletteDemo />
       </DocsSection>
       <DocsSection id="order" title="Order">
         <DocsProse>
-          Series take the colors in order: blue, sand, terracotta, plum, sage,
-          amber. The order is the accessibility work. Each color was checked
-          against simulated protanopia, deuteranopia, and tritanopia, and any
-          three neighbours stay clearly apart under all of them. Lightness also
-          alternates from one to the next, so bars still differ when hue
-          collapses. The first two, blue and sand, sit on the blue–yellow axis
-          that every common color vision type keeps, so a two-series chart is
-          the safest chart.
+          Order is blue, sand, terracotta, plum, sage, amber. Any three
+          neighbors stay apart under protanopia, deuteranopia, and tritanopia.
+          Blue and sand are the safest pair.
         </DocsProse>
       </DocsSection>
 
@@ -97,19 +89,16 @@ export default function DataFoundationsPage() {
 
       <DocsSection id="beyond-six" title="Beyond six series">
         <DocsProse>
-          Past six series, color alone stops working for anyone. Group the
-          extras into “Other”, split the chart, or label bars directly. Values
-          never rely on color alone: the key names every series, and each
-          bar's title and the screen reader table carry its name.
+          Past six series, group the extras, split the chart, or label the bars.
+          Color never carries the value alone.
         </DocsProse>
       </DocsSection>
 
-      <DocsSection id="usage" title="Usage">
+      <DocsSection id="in-charts" title="In charts">
         <DocsProse>
-          Leave <code>color</code> unset to follow the order. Set it to a
-          palette name to pin a series, or to any CSS color and the stroke,
-          hover, and tag shades mix from it. <code>chartPalette</code> exports
-          the order. Soft labels elsewhere use the same tags via{" "}
+          Leave <code>color</code> unset to follow the order. A palette name
+          pins a series. Any CSS color mixes the stroke, hover, and tag. Soft
+          labels elsewhere use the same tags via{" "}
           <Link href="/component/badge">Badge</Link>.
         </DocsProse>
         <CodeBlock>{usageSample}</CodeBlock>

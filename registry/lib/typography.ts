@@ -1,15 +1,17 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
 
 /**
- * Type ramp. Each step is a size, a line-height, and tracking.
- * Theme variables `--text-*` match these values. The ramp ends at 5xl.
+ * Type ramp. Each step is a size, a line-height, and an optical-size (`opsz`) point.
+ * Geist calibrates spacing in the variable font; Mercury maps each step to `opsz`
+ * instead of manual tracking. Theme variables `--text-*` and `--text-*--opsz` match
+ * these values. The ramp ends at 5xl.
  */
 export const typeRamp = {
   xs: {
     className: "text-xs",
     size: "0.75rem",
     lineHeight: "1rem",
-    tracking: "0.02em",
+    opsz: 12,
     display: false,
     role: "Meta and captions.",
   },
@@ -17,7 +19,7 @@ export const typeRamp = {
     className: "text-sm",
     size: "0.875rem",
     lineHeight: "1.25rem",
-    tracking: "0.01em",
+    opsz: 14,
     display: false,
     role: "Default UI and controls.",
   },
@@ -25,7 +27,7 @@ export const typeRamp = {
     className: "text-base",
     size: "1rem",
     lineHeight: "1.5rem",
-    tracking: "0em",
+    opsz: 16,
     display: false,
     role: "Reading and prose.",
   },
@@ -33,7 +35,7 @@ export const typeRamp = {
     className: "text-lg",
     size: "1.125rem",
     lineHeight: "1.75rem",
-    tracking: "-0.01em",
+    opsz: 18,
     display: false,
     role: "Leads and large UI.",
   },
@@ -41,7 +43,7 @@ export const typeRamp = {
     className: "text-xl",
     size: "1.25rem",
     lineHeight: "1.75rem",
-    tracking: "-0.02em",
+    opsz: 20,
     display: true,
     role: "Small titles.",
   },
@@ -49,7 +51,7 @@ export const typeRamp = {
     className: "text-2xl",
     size: "1.5rem",
     lineHeight: "2rem",
-    tracking: "-0.025em",
+    opsz: 24,
     display: true,
     role: "Section titles.",
   },
@@ -57,7 +59,7 @@ export const typeRamp = {
     className: "text-3xl",
     size: "1.875rem",
     lineHeight: "2.25rem",
-    tracking: "-0.03em",
+    opsz: 30,
     display: true,
     role: "Page titles.",
   },
@@ -65,7 +67,7 @@ export const typeRamp = {
     className: "text-4xl",
     size: "2.25rem",
     lineHeight: "2.75rem",
-    tracking: "-0.03em",
+    opsz: 36,
     display: true,
     role: "Display titles.",
   },
@@ -73,13 +75,21 @@ export const typeRamp = {
     className: "text-5xl",
     size: "3rem",
     lineHeight: "3.5rem",
-    tracking: "-0.035em",
+    opsz: 48,
     display: true,
     role: "Rare, large display.",
   },
 } as const
 
 export type TypeStep = keyof typeof typeRamp
+
+/** `font-variation-settings` for a ramp step (sans/UI). */
+export function typeOpszSettings(
+  step: TypeStep,
+  weight: number = 400
+): `'wght' ${number}, 'opsz' ${number}` {
+  return `'wght' ${weight}, 'opsz' ${typeRamp[step].opsz}`
+}
 
 /**
  * Drop cap. Put on a paragraph, or on a `prose` root so the first paragraph’s

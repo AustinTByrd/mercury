@@ -12,11 +12,11 @@ import type { TypeScaleWeight } from "@/components/site/typography/type-scale-sp
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 
-type View = "lineHeight" | "tracking"
+type View = "lineHeight" | "opsz"
 
 const VIEW_OPTIONS = [
   { value: "lineHeight", label: "Line height" },
-  { value: "tracking", label: "Letter spacing" },
+  { value: "opsz", label: "Optical size (opsz)" },
 ] as const
 
 const WEIGHT_OPTIONS = [

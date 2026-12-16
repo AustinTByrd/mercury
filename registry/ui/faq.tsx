@@ -1,4 +1,4 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
 "use client"
 
 import * as React from "react"
@@ -121,7 +121,7 @@ export interface FaqCategoryOption {
 
 export interface FaqCategoriesProps
   extends Omit<React.HTMLAttributes<HTMLDivElement>, "onSelect"> {
-  /** Category tabs rendered using Prometheus Tabs. */
+  /** Category tabs rendered using Mercury Tabs. */
   categories: readonly FaqCategoryOption[]
   /** Currently selected category value. */
   value: string

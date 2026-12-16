@@ -2,7 +2,7 @@ import { typeRamp, type TypeStep } from "@/lib/typography"
 
 export type TypeScaleGroup = "Small" | "Body" | "Headings" | "Display"
 
-export type TypeScaleMetric = "lineHeight" | "tracking"
+export type TypeScaleMetric = "lineHeight" | "opsz"
 
 export type TypeScaleStep = {
   /** Ramp key, e.g. "base". */
@@ -13,8 +13,8 @@ export type TypeScaleStep = {
   size: number
   /** Line height in pixels. */
   lineHeight: number
-  /** Letter spacing in em. */
-  tracking: number
+  /** Optical size (`opsz`) in design points. */
+  opsz: number
   /** Role grouping shown beneath the chart axis. */
   group: TypeScaleGroup
   /** Default specimen string rendered at this step. */
@@ -52,7 +52,6 @@ const SAMPLES: Record<TypeStep, string> = {
 const REM = 16
 
 const remToPx = (value: string) => Number.parseFloat(value) * REM
-const emToNumber = (value: string) => Number.parseFloat(value)
 
 /**
  * The scale the docs chart. Derived from `typeRamp` in `@/lib/typography`, the
@@ -66,7 +65,7 @@ export const TYPE_SCALE: readonly TypeScaleStep[] = (
   className: value.className,
   size: remToPx(value.size),
   lineHeight: remToPx(value.lineHeight),
-  tracking: emToNumber(value.tracking),
+  opsz: value.opsz,
   group: GROUPS[step],
   sample: SAMPLES[step],
   display: value.display,
@@ -83,11 +82,8 @@ export function formatRatio(ratio: number) {
   return ratio.toFixed(2)
 }
 
-export function formatTracking(em: number, withUnit = false) {
-  if (em === 0) return withUnit ? "0em" : "0"
-  const trimmed = Number(em.toFixed(3)).toString()
-  const signed = em > 0 ? `+${trimmed}` : trimmed
-  return withUnit ? `${signed}em` : signed
+export function formatOpsz(opsz: number) {
+  return String(opsz)
 }
 
 /** The theme tokens for the ramp, as they appear in `app/globals.css`. */
@@ -97,7 +93,7 @@ export function formatTypeScaleCss() {
   ).flatMap(([step, value]) => [
     `  --text-${step}: ${value.size};`,
     `  --text-${step}--line-height: ${value.lineHeight};`,
-    `  --text-${step}--letter-spacing: ${value.tracking};`,
+    `  --text-${step}--opsz: ${value.opsz};`,
   ])
 
   return `@theme {\n${declarations.join("\n")}\n}`

@@ -1,4 +1,4 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
 "use client"
 
 import * as React from "react"
@@ -186,10 +186,10 @@ function SheetDragHandle({
       }}
       className={cn(
         "absolute z-20 flex touch-none items-center justify-center outline-none select-none",
-        side === "right" && "inset-y-0 left-0 w-4",
-        side === "left" && "inset-y-0 right-0 w-4",
-        side === "bottom" && "inset-x-0 top-0 h-4",
-        side === "top" && "inset-x-0 bottom-0 h-4",
+        side === "right" && "inset-y-0 right-full w-4",
+        side === "left" && "inset-y-0 left-full w-4",
+        side === "bottom" && "inset-x-0 bottom-full h-4",
+        side === "top" && "inset-x-0 top-full h-4",
         isResize
           ? isVerticalEdge
             ? "cursor-ew-resize"
@@ -199,7 +199,13 @@ function SheetDragHandle({
       )}
       {...props}
     >
-      <DragHandleGrip handle={handle} className={gripClassName} />
+      <DragHandleGrip
+        handle={handle}
+        className={cn(
+          "bg-white/60 backdrop-blur-xl backdrop-brightness-150 backdrop-saturate-150 data-active:bg-white/75 data-dragging:bg-white/90",
+          gripClassName,
+        )}
+      />
     </button>
   )
 }
@@ -539,42 +545,42 @@ function SheetContent({
         )}
         {...props}
       >
-        <div
-          ref={surfaceRef}
-          data-slot="sheet-surface"
-          data-side={side}
-          data-resizable={resizable ? "" : undefined}
-          data-dragging={dragging ? "" : undefined}
-          className={cn(
-            "relative flex w-full flex-col gap-4 bg-clip-padding text-sm text-foreground",
-            !resizable &&
-              "data-[side=left]:w-[75vw] data-[side=left]:sm:max-w-sm data-[side=right]:w-[75vw] data-[side=right]:sm:max-w-sm",
-            resizable &&
-              !dragging &&
-              "motion-safe:transition-[width,height] motion-safe:duration-(--duration-fast) motion-safe:ease-(--ease-standard)",
-            surfaceClasses(level, SURFACE_SHADOW_LEVEL.dialog),
-            className,
+        <SurfaceProvider value={level}>
+          {hasDragHandle && (
+            <SheetDragHandle
+              side={side}
+              mode={resizable ? "resize" : "dismiss"}
+              dragging={dragging}
+              size={resizable ? activeSize : undefined}
+              minSize={resizable ? resolvedMinSize : undefined}
+              maxSize={resizable ? resolvedMaxSize : undefined}
+              onPointerDown={handlePointerDown}
+              onDoubleClick={
+                resizable
+                  ? () => commitSize(resolvedDefaultSize)
+                  : undefined
+              }
+              onKeyDown={handleKeyDown}
+            />
           )}
-          style={surfaceStyle}
-        >
-          <SurfaceProvider value={level}>
-            {hasDragHandle && (
-              <SheetDragHandle
-                side={side}
-                mode={resizable ? "resize" : "dismiss"}
-                dragging={dragging}
-                size={resizable ? activeSize : undefined}
-                minSize={resizable ? resolvedMinSize : undefined}
-                maxSize={resizable ? resolvedMaxSize : undefined}
-                onPointerDown={handlePointerDown}
-                onDoubleClick={
-                  resizable
-                    ? () => commitSize(resolvedDefaultSize)
-                    : undefined
-                }
-                onKeyDown={handleKeyDown}
-              />
+          <div
+            ref={surfaceRef}
+            data-slot="sheet-surface"
+            data-side={side}
+            data-resizable={resizable ? "" : undefined}
+            data-dragging={dragging ? "" : undefined}
+            className={cn(
+              "relative flex w-full flex-col gap-4 bg-clip-padding text-sm text-foreground",
+              !resizable &&
+                "data-[side=left]:w-[75vw] data-[side=left]:sm:max-w-sm data-[side=right]:w-[75vw] data-[side=right]:sm:max-w-sm",
+              resizable &&
+                !dragging &&
+                "motion-safe:transition-[width,height] motion-safe:duration-(--duration-fast) motion-safe:ease-(--ease-standard)",
+              surfaceClasses(level, SURFACE_SHADOW_LEVEL.dialog),
+              className,
             )}
+            style={surfaceStyle}
+          >
             {children}
             {showCloseButton && (
               <SheetPrimitive.Close
@@ -591,8 +597,8 @@ function SheetContent({
                 <span className="sr-only">Close</span>
               </SheetPrimitive.Close>
             )}
-          </SurfaceProvider>
-        </div>
+          </div>
+        </SurfaceProvider>
       </SheetPrimitive.Popup>
     </SheetPortal>
   )

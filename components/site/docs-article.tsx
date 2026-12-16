@@ -1,7 +1,8 @@
-import type { ReactNode } from "react"
+import { Children, cloneElement, isValidElement, type ReactNode } from "react"
 import Link from "next/link"
 
 import type { TocItem } from "@/lib/catalog"
+import { Highlight } from "@/components/ui/highlight"
 import { Elevated } from "@/lib/elevated"
 import { DocsArticleHeader } from "@/components/site/docs-article-header"
 import { DocsStickyTitle } from "@/components/site/docs-sticky-title"
@@ -13,11 +14,11 @@ function ArticleRails() {
     <>
       <div
         aria-hidden="true"
-        className="article-rail pointer-events-none absolute -top-10 -bottom-10 left-0 -z-30 hidden w-px lg:-top-16 lg:-bottom-16 lg:block"
+        className="article-rail pointer-events-none absolute -top-10 -bottom-10 left-0 z-20 hidden w-px lg:-top-16 lg:-bottom-16 lg:block"
       />
       <div
         aria-hidden="true"
-        className="article-rail pointer-events-none absolute -top-10 -bottom-10 right-0 -z-30 hidden w-px lg:-top-16 lg:-bottom-16 lg:block"
+        className="article-rail pointer-events-none absolute -top-10 -bottom-10 right-0 z-20 hidden w-px lg:-top-16 lg:-bottom-16 lg:block"
       />
     </>
   )
@@ -26,12 +27,14 @@ function ArticleRails() {
 export function DocsArticle({
   title,
   lede,
+  install,
   toc,
   wide = false,
   children,
 }: {
   title: string
   lede?: string
+  install?: string | string[]
   toc: TocItem[]
   /** Wider column for galleries and dense layouts. */
   wide?: boolean
@@ -41,12 +44,12 @@ export function DocsArticle({
     <>
       <article
         className={cn(
-          "relative isolate mx-auto flex min-h-[calc(100svh-5rem)] min-w-0 flex-col gap-12 px-8 lg:min-h-[calc(100svh-8rem)] lg:px-10",
+          "relative isolate mx-auto flex min-h-[calc(100svh-5rem)] min-w-0 flex-col gap-16 px-8 lg:min-h-[calc(100svh-8rem)] lg:px-10",
           wide ? "max-w-4xl" : "max-w-2xl",
         )}
       >
         <ArticleRails />
-        <DocsArticleHeader lede={lede} title={title} toc={toc} />
+        <DocsArticleHeader install={install} lede={lede} title={title} toc={toc} />
         {children}
       </article>
       <DocsToc items={toc} />
@@ -65,7 +68,7 @@ export function DocsSection({
 }) {
   return (
     <section
-      className="flex flex-col gap-4 scroll-mt-28 lg:scroll-mt-24"
+      className="flex flex-col gap-8 scroll-mt-28 lg:scroll-mt-24"
       id={id}
     >
       <DocsStickyTitle as="h2">{title}</DocsStickyTitle>
@@ -119,9 +122,35 @@ export function DocsExample({
   )
 }
 
+/** Inline code reference in docs copy: a static sand marker behind `<code>`. */
+export function DocsCode({ children }: { children: ReactNode }) {
+  return (
+    <Highlight color="sand" variant="marker">
+      <code>{children}</code>
+    </Highlight>
+  )
+}
+
+/**
+ * Wraps every `<code>` found in `children` with `DocsCode`, descending through
+ * fragments, links, and other elements so authors keep writing plain `<code>`.
+ */
+function highlightInlineCode(children: ReactNode): ReactNode {
+  return Children.map(children, (child) => {
+    if (!isValidElement<{ children?: ReactNode }>(child)) return child
+    if (child.type === "code") {
+      return <DocsCode>{child.props.children}</DocsCode>
+    }
+    if (child.type === DocsCode || child.props.children == null) return child
+    return cloneElement(child, undefined, highlightInlineCode(child.props.children))
+  })
+}
+
 export function DocsProse({ children }: { children: ReactNode }) {
   return (
-    <p className="link-body-scope highlight-scope text-base text-foreground/80">{children}</p>
+    <p className="link-body-scope highlight-scope text-base text-foreground/80">
+      {highlightInlineCode(children)}
+    </p>
   )
 }
 

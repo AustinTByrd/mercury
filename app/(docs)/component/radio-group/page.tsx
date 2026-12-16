@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 
 import { RadioGroupDemo } from "@/app/demos/radio-group-docs"
 import {
@@ -8,18 +7,17 @@ import {
   DocsSection,
   DocsTable,
 } from "@/components/site/docs-article"
-import { MachineSections, statesToc } from "@/components/site/machine-sections"
-import { getCatalogItem } from "@/lib/catalog"
+import { getCatalogItem, installCommand } from "@/lib/catalog"
 
 export const metadata: Metadata = {
-  title: "Radio group — Prometheus",
+  title: "Radio group — Mercury",
   description:
     "Radio rows styled like Checkbox group: Fluid Hover, a muted selection fill, and a filled control with a surface-colored dot. One option at a time.",
 }
 
 const toc = [
   { id: "overview", title: "Overview" },
-  { id: "usage", title: "Usage" },
+  { id: "anatomy", title: "Anatomy" },
   { id: "api", title: "API" },
 ]
 
@@ -28,13 +26,10 @@ export default function RadioGroupPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={[...toc, ...statesToc("radio-group")]}>
-      <DocsSection id="usage" title="Usage">
+    <DocsArticle install={installCommand(item.slug)} lede={item.description} title={item.title} toc={toc}>
+      <DocsSection id="anatomy" title="Anatomy">
         <DocsProse>
-          A muted fill glides to the selected row. The control fills with
-          foreground and a surface-colored center; hover previews a dim dot
-          inside the burn border. Arrow keys move focus and select in one
-          step; Home and End jump to the ends.
+          Arrows move and select in one step. Home and End jump to the ends.
         </DocsProse>
         <RadioGroupDemo />
       </DocsSection>
@@ -57,7 +52,6 @@ export default function RadioGroupPage() {
           <code>value</code> when the group is value-controlled.
         </DocsProse>
       </DocsSection>
-      <MachineSections slug="radio-group" />
     </DocsArticle>
   )
 }

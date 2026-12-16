@@ -1,18 +1,39 @@
 "use client"
 
 import * as React from "react"
-import { CheckIcon, ChevronDownIcon, XMarkIcon } from "@heroicons/react/16/solid"
-import { useTheme } from "next-themes"
+import {
+  ArrowDownIcon,
+  CheckIcon,
+  ChevronDownIcon,
+  XMarkIcon,
+} from "@heroicons/react/16/solid"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
+import {
+  Menu,
+  MenuRadioGroup,
+  MenuRadioItem,
+} from "@/components/ui/menu"
+import {
+  concentricRadius,
+  concentricStyle,
+  useConcentricMinRadius,
+} from "@/lib/concentric-radius"
 import { Elevated } from "@/lib/elevated"
+import { OVERLAY_CORNERS } from "@/lib/smooth-corners"
 import {
   SURFACE_BG,
+  SURFACE_OFFSET,
+  SURFACE_SHADOW_LEVEL,
   surfaceClasses,
 } from "@/lib/surface-classes"
 import { SurfaceProvider } from "@/lib/surface-context"
 import { cn } from "@/lib/utils"
+
+/** Side inset matches `px-5` / `pb-5` (20px). */
+const LEVEL_INSET_PX = 20
+const LEVEL_OUTER_RADIUS_PX = 32
 
 const DARK_HEX = [
   "#1C1918",
@@ -56,30 +77,14 @@ const ROLES = [
 
 const MENU_ITEMS = ["Favorites", "Recents", "Private"] as const
 
-function useModeHexes() {
-  const { resolvedTheme } = useTheme()
-  const [mounted, setMounted] = React.useState(false)
-
-  React.useEffect(() => {
-    setMounted(true)
-  }, [])
-
-  if (!mounted) return LIGHT_HEX
-  return resolvedTheme === "dark" ? DARK_HEX : LIGHT_HEX
-}
-
 function PreviewWell({
   children,
   className,
   theme,
-  inspect,
-  onInspectChange,
 }: {
   children: React.ReactNode
   className?: string
   theme?: "light" | "dark"
-  inspect?: boolean
-  onInspectChange?: (value: boolean) => void
 }) {
   return (
     <div
@@ -88,76 +93,8 @@ function PreviewWell({
       }
     >
       <div className="overflow-hidden rounded-2xl bg-surface-1 text-foreground shadow-surface-3">
-        {onInspectChange ? (
-          <div className="flex h-9 items-center justify-end px-3">
-            <button
-              aria-pressed={inspect}
-              className={cn(
-                "rounded-md px-2 py-1 text-xs font-medium",
-                inspect
-                  ? "bg-foreground/10 text-foreground"
-                  : "text-muted-foreground hover:text-foreground"
-              )}
-              onClick={() => onInspectChange(!inspect)}
-              type="button"
-            >
-              Inspect
-            </button>
-          </div>
-        ) : null}
         <div className={cn("relative", className)}>{children}</div>
       </div>
-    </div>
-  )
-}
-
-function Swatch({ hex, label }: { hex: string; label: string }) {
-  return (
-    <div className="flex items-center gap-2 text-xs">
-      <span
-        className="size-2.5 rounded-full ring-1 ring-foreground/20"
-        style={{ backgroundColor: hex }}
-      />
-      <span className="text-muted-foreground">{label}</span>
-      <span className="font-mono text-foreground/80">{hex}</span>
-    </div>
-  )
-}
-
-function InspectCallout({
-  hex,
-  label,
-  color,
-  className,
-  arrow,
-}: {
-  hex: string
-  label: string
-  color: string
-  className?: string
-  arrow: "se" | "w"
-}) {
-  return (
-    <div
-      className={cn(
-        "pointer-events-none absolute z-10 flex flex-col text-xs leading-tight",
-        className
-      )}
-      style={{ color }}
-    >
-      <span className="font-medium">{label}</span>
-      <span className="font-mono tabular-nums">{hex}</span>
-      {arrow === "se" ? (
-        <span
-          className="ml-3 mt-1 h-8 w-14 border-b border-l"
-          style={{ borderColor: color }}
-        />
-      ) : (
-        <span
-          className="mt-1 mr-1 h-px w-10 self-end"
-          style={{ backgroundColor: color }}
-        />
-      )}
     </div>
   )
 }
@@ -198,115 +135,6 @@ function RoleMenu({
         )
       })}
     </div>
-  )
-}
-
-function InviteDialog({
-  menuClassName,
-  panelClassName,
-  menuStyle,
-  panelStyle,
-}: {
-  menuClassName: string
-  panelClassName: string
-  menuStyle?: React.CSSProperties
-  panelStyle?: React.CSSProperties
-}) {
-  const [role, setRole] = React.useState("member")
-  const current = ROLES.find((item) => item.value === role) ?? ROLES[1]
-
-  return (
-    <div
-      className={cn("relative w-[min(100%,20rem)] rounded-xl p-4", panelClassName)}
-      style={panelStyle}
-    >
-      <div className="mb-4 flex items-start justify-between gap-3">
-        <div className="flex items-center gap-2.5">
-          <span className="flex size-8 items-center justify-center rounded-full bg-foreground/10 text-xs font-medium">
-            M
-          </span>
-          <div className="flex flex-col gap-0.5">
-            <p className="text-sm font-medium">Invite to your workspace</p>
-          </div>
-        </div>
-        <span className="text-muted-foreground">
-          <XMarkIcon className="size-4" />
-        </span>
-      </div>
-      <div className="flex flex-col gap-3">
-        <label className="flex flex-col gap-1.5 text-sm">
-          Email
-          <Input placeholder="email@gmail.com, email2@gmail.com..." readOnly />
-        </label>
-        <div className="flex flex-col gap-1.5">
-          <p className="text-sm">Select role</p>
-          <button
-            className="flex h-8 w-full items-center justify-between rounded-lg border border-input px-2.5 text-sm"
-            type="button"
-          >
-            {current.label}
-            <ChevronDownIcon className="size-4 text-muted-foreground" />
-          </button>
-          <div className={cn("rounded-lg", menuClassName)} style={menuStyle}>
-            <RoleMenu onChange={setRole} value={role} />
-          </div>
-        </div>
-        <div className="flex justify-end gap-2 pt-1">
-          <Button size="sm" variant="ghost">
-            Cancel
-          </Button>
-          <Button disabled size="sm">
-            Send invites
-          </Button>
-        </div>
-      </div>
-    </div>
-  )
-}
-
-export function SurfacesProblemDemo() {
-  const [inspect, setInspect] = React.useState(true)
-  const hexes = useModeHexes()
-  const sameFill = hexes[4]
-
-  return (
-    <PreviewWell
-      className="flex min-h-[28rem] items-center justify-center p-8"
-      inspect={inspect}
-      onInspectChange={setInspect}
-    >
-      {inspect ? (
-        <>
-          <InspectCallout
-            arrow="se"
-            className="left-5 top-4"
-            color="#5B8DEF"
-            hex={hexes[0]}
-            label="Page background"
-          />
-          <InspectCallout
-            arrow="w"
-            className="right-5 top-[42%]"
-            color="#E5484D"
-            hex={sameFill}
-            label="Dialog"
-          />
-          <InspectCallout
-            arrow="w"
-            className="bottom-16 right-5"
-            color="#E5484D"
-            hex={sameFill}
-            label="Role dropdown"
-          />
-        </>
-      ) : null}
-      <InviteDialog
-        menuClassName="shadow-surface-3"
-        menuStyle={{ backgroundColor: sameFill }}
-        panelClassName="shadow-surface-5"
-        panelStyle={{ backgroundColor: sameFill }}
-      />
-    </PreviewWell>
   )
 }
 
@@ -357,23 +185,98 @@ function DemoMenu() {
   )
 
   return (
-    <Elevated className="w-40 rounded-lg p-1" offset={2} role="menu" shadowLevel={3}>
-      {MENU_ITEMS.map((item) => (
-        <button
-          aria-checked={selected === item}
-          className={cn(
-            "flex w-full rounded-md px-2 py-1.5 text-left text-sm",
-            selected === item ? "bg-foreground/10" : "hover:bg-hover"
-          )}
-          key={item}
-          onClick={() => setSelected(item)}
-          role="menuitemradio"
-          type="button"
+    // Inline surface mirrors MenuPopup so the ladder demo stays visible
+    // without portaling three always-open menus into the document body.
+    <Menu modal={false}>
+      <Elevated
+        className="relative w-full min-w-0 overflow-x-hidden overflow-y-auto concentric-p-1 text-foreground"
+        corners={OVERLAY_CORNERS.menu}
+        offset={SURFACE_OFFSET.menu}
+        shadowLevel={SURFACE_SHADOW_LEVEL.menu}
+        style={
+          {
+            // Match MenuPopup: items sit inside padding, so concentric
+            // corners must be allowed below the surface radius floor.
+            "--concentric-min-radius": "0px",
+          } as React.CSSProperties
+        }
+      >
+        <MenuRadioGroup
+          onValueChange={(value) =>
+            setSelected(value as (typeof MENU_ITEMS)[number])
+          }
+          value={selected}
         >
-          {item}
-        </button>
-      ))}
-    </Elevated>
+          {MENU_ITEMS.map((item) => (
+            <MenuRadioItem
+              // Static demo: highlight on CSS hover since the popup
+              // highlight machine isn't mounted.
+              className="hover:bg-hover"
+              closeOnClick={false}
+              key={item}
+              value={item}
+            >
+              {item}
+            </MenuRadioItem>
+          ))}
+        </MenuRadioGroup>
+      </Elevated>
+    </Menu>
+  )
+}
+
+function SubstratePalette({
+  bgLevel,
+  menuLevel,
+}: {
+  bgLevel: number
+  menuLevel: number
+}) {
+  return (
+    <div className="flex w-full flex-col gap-1">
+      <div
+        aria-hidden="true"
+        className="grid h-7 grid-cols-8 items-end"
+      >
+        {Array.from({ length: 8 }, (_, index) => {
+          const level = index + 1
+          const label =
+            level === bgLevel ? "BG" : level === menuLevel ? "Menu" : null
+
+          return (
+            <div
+              className="flex flex-col items-center justify-end gap-0.5"
+              key={`marker-${level}`}
+            >
+              {label ? (
+                <>
+                  <span className="text-[10px] leading-none text-muted-foreground">
+                    {label}
+                  </span>
+                  <ArrowDownIcon className="size-2.5 text-muted-foreground" />
+                </>
+              ) : null}
+            </div>
+          )
+        })}
+      </div>
+      <div
+        aria-label={`Background surface ${bgLevel}, menu surface ${menuLevel}`}
+        className="flex overflow-hidden rounded-md"
+        role="img"
+      >
+        {Array.from({ length: 8 }, (_, index) => {
+          const level = index + 1
+          return (
+            <div
+              className={cn("h-3.5 flex-1", surfaceClasses(level))}
+              key={level}
+              title={`surface-${level}`}
+            />
+          )
+        })}
+      </div>
+    </div>
   )
 }
 
@@ -384,8 +287,7 @@ function SubstrateColumn({
   title: string
   substrate: number
 }) {
-  const hexes = useModeHexes()
-  const menuLevel = Math.min(substrate + 2, 8)
+  const menuLevel = Math.min(substrate + SURFACE_OFFSET.menu, 8)
 
   return (
     <div className="flex min-w-40 flex-1 flex-col gap-3">
@@ -400,20 +302,15 @@ function SubstrateColumn({
           <DemoMenu />
         </div>
       </SurfaceProvider>
-      <div className="flex flex-col gap-1.5">
-        <Swatch hex={hexes[substrate - 1]} label="BG" />
-        <Swatch hex={hexes[menuLevel - 1]} label="Menu" />
-        <p className="text-xs text-muted-foreground">Hover +6%</p>
-        <p className="text-xs text-muted-foreground">Selected +10%</p>
-      </div>
+      <SubstratePalette bgLevel={substrate} menuLevel={menuLevel} />
     </div>
   )
 }
 
 export function SurfacesSubstrateDemo() {
   return (
-    <PreviewWell className="p-6">
-      <div className="flex flex-col gap-6 sm:flex-row">
+    <PreviewWell className="p-6" theme="dark">
+      <div className="flex flex-col gap-3 sm:flex-row">
         <SubstrateColumn substrate={1} title="On the page" />
         <SubstrateColumn substrate={3} title="Inside a popover" />
         <SubstrateColumn substrate={5} title="Inside a dialog" />
@@ -424,19 +321,15 @@ export function SurfacesSubstrateDemo() {
 
 export function SurfacesElevatedDemo() {
   return (
-    <PreviewWell className="p-8">
+    <PreviewWell className="p-6">
       <SurfaceProvider value={1}>
         <div className="flex flex-col gap-3">
           <p className="text-xs text-muted-foreground">Page</p>
-          <Elevated className="rounded-2xl p-5" offset={1}>
-            <p className="text-xs text-muted-foreground">Card</p>
-            <Elevated className="mt-4 rounded-xl p-5" offset={2} shadowLevel={3}>
-              <p className="text-xs text-muted-foreground">Popover</p>
-              <Elevated
-                className="mt-4 rounded-lg p-4"
-                offset={2}
-                shadowLevel={3}
-              >
+          <Elevated className="px-5 pb-5 pt-8" offset={1}>
+            <p className="mb-3 text-xs text-muted-foreground">Card</p>
+            <Elevated className="px-5 pb-5 pt-8" offset={2} shadowLevel={3}>
+              <p className="mb-3 text-xs text-muted-foreground">Popover</p>
+              <Elevated className="px-5 pb-5 pt-8" offset={2} shadowLevel={3}>
                 <p className="text-xs text-muted-foreground">Menu</p>
               </Elevated>
             </Elevated>
@@ -593,45 +486,55 @@ function LevelRangeSlider({
   )
 }
 
-const LEVEL_LADDER = 8
-const LEVEL_INSET = 20
-const LEVEL_INNER = 64
-const LEVEL_CANVAS = LEVEL_INNER + (LEVEL_LADDER - 1) * LEVEL_INSET * 2
+function NestedSurfaceLevels({
+  levels,
+  floor,
+  radius,
+}: {
+  levels: number[]
+  floor: number
+  radius: number
+}) {
+  if (levels.length === 0) return null
 
-function levelSize(level: number) {
-  return LEVEL_INNER + (LEVEL_LADDER - level) * LEVEL_INSET * 2
+  const [level, ...rest] = levels
+  const childRadius = concentricRadius(radius, LEVEL_INSET_PX, 0, floor)
+
+  return (
+    <div
+      className={cn("relative w-full px-5 pb-5 pt-8", surfaceClasses(level))}
+      style={{
+        borderRadius: radius,
+        ...concentricStyle({
+          radius,
+          padding: LEVEL_INSET_PX,
+          applyRadius: false,
+        }),
+      }}
+    >
+      <p className="absolute inset-x-0 top-0 flex h-8 items-center justify-center text-xs text-muted-foreground">
+        surface-{level}
+      </p>
+      <NestedSurfaceLevels
+        floor={floor}
+        levels={rest}
+        radius={childRadius}
+      />
+    </div>
+  )
 }
 
 export function SurfacesLevelsDemo() {
   const [min, setMin] = React.useState(1)
   const [max, setMax] = React.useState(4)
+  const floor = useConcentricMinRadius()
   const levels = Array.from({ length: max - min + 1 }, (_, index) => min + index)
+  const outerRadius = Math.max(LEVEL_OUTER_RADIUS_PX, floor)
 
   return (
     <PreviewWell className="flex flex-col items-center gap-8 p-8">
-      <div
-        className="flex w-full items-center justify-center"
-        style={{ height: LEVEL_CANVAS }}
-      >
-        <div className="relative" style={{ width: LEVEL_CANVAS, height: LEVEL_CANVAS }}>
-          {levels.map((level) => {
-            const size = levelSize(level)
-            return (
-              <div
-                className={cn(
-                  "absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 rounded-2xl",
-                  surfaceClasses(level)
-                )}
-                key={level}
-                style={{ width: size, height: size }}
-              >
-                <p className="absolute inset-x-0 top-0.5 text-center text-xs text-muted-foreground">
-                  surface-{level}
-                </p>
-              </div>
-            )
-          })}
-        </div>
+      <div className="w-full">
+        <NestedSurfaceLevels floor={floor} levels={levels} radius={outerRadius} />
       </div>
       <LevelRangeSlider
         max={max}

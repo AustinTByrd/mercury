@@ -1,4 +1,4 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
 "use client"
 
 import * as React from "react"
@@ -19,7 +19,100 @@ import {
 } from "@/lib/surface-classes"
 import { SurfaceProvider } from "@/lib/surface-context"
 
-const Menu = MenuPrimitive.Root
+/** How long the picked row blinks (off, then on again) before the menu closes. */
+const BLINK_MS = 200
+
+type MenuPick = {
+  blink: boolean
+  close: () => void
+}
+
+const MenuPickContext = React.createContext<MenuPick | null>(null)
+
+/**
+ * Flashes the picked row's highlight off and back on in hard steps, like a
+ * Mac menu. Resolves when the blink is over. Reduced motion skips it.
+ */
+async function blinkElement(element: HTMLElement) {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
+
+  const computed = getComputedStyle(element).backgroundColor
+  const on =
+    computed === "rgba(0, 0, 0, 0)" || computed === "transparent"
+      ? "var(--hover)"
+      : computed
+  const step = "steps(1, end)"
+
+  const animation = element.animate(
+    [
+      { backgroundColor: on, offset: 0, easing: step },
+      { backgroundColor: "transparent", offset: 1 / 3, easing: step },
+      { backgroundColor: on, offset: 2 / 3 },
+      { backgroundColor: on, offset: 1 },
+    ],
+    { duration: BLINK_MS }
+  )
+  await animation.finished.catch(() => {})
+}
+
+/**
+ * Wraps an item's click so the pick blinks before the menu closes and the
+ * action runs. Items that stay open (checkbox, radio), menus with
+ * `blink={false}`, and items rendered outside a `Menu` pass straight through
+ * to Base UI.
+ */
+function useBlinkPick<E extends HTMLElement>({
+  closeOnClick,
+  onClick,
+}: {
+  closeOnClick: boolean
+  onClick?: React.MouseEventHandler<E>
+}) {
+  const pick = React.useContext(MenuPickContext)
+  const picked = React.useRef(false)
+  const blinks = Boolean(pick?.blink) && closeOnClick
+
+  const handleClick = React.useCallback(
+    async (event: React.MouseEvent<E>) => {
+      if (!pick || !blinks) {
+        onClick?.(event)
+        return
+      }
+      if (picked.current) return
+      picked.current = true
+      await blinkElement(event.currentTarget)
+      pick.close()
+      onClick?.(event)
+      picked.current = false
+    },
+    [blinks, onClick, pick]
+  )
+
+  return { closeOnClick: blinks ? false : closeOnClick, onClick: handleClick }
+}
+
+function Menu<Payload>({
+  blink = true,
+  actionsRef,
+  ...props
+}: MenuPrimitive.Root.Props<Payload> & {
+  /** Blink the picked item before the menu closes. Set false to close at once. */
+  blink?: boolean
+}) {
+  const ownActionsRef = React.useRef<MenuPrimitive.Root.Actions | null>(null)
+  const resolvedActionsRef = actionsRef ?? ownActionsRef
+  const close = React.useCallback(
+    () => resolvedActionsRef.current?.close(),
+    [resolvedActionsRef]
+  )
+  const pick = React.useMemo(() => ({ blink, close }), [blink, close])
+
+  return (
+    <MenuPickContext.Provider value={pick}>
+      <MenuPrimitive.Root actionsRef={resolvedActionsRef} {...props} />
+    </MenuPickContext.Provider>
+  )
+}
 
 const menuMotionClassName =
   "relative isolate z-50 w-fit origin-(--transform-origin) duration-100 data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95"
@@ -66,6 +159,10 @@ function MenuPopup({
         style={
           {
             "--concentric-radius": cssRadius,
+            // Items sit 4px inside the surface; drop the radius floor so they
+            // get the true concentric corner (outer - padding) instead of
+            // clamping back up to the surface radius.
+            "--concentric-min-radius": "0px",
             borderRadius: cssRadius,
           } as React.CSSProperties
         }
@@ -148,11 +245,15 @@ function MenuItem({
   className,
   inset,
   variant = "default",
+  closeOnClick = true,
+  onClick,
   ...props
 }: MenuPrimitive.Item.Props & {
   inset?: boolean
   variant?: "default" | "destructive"
 }) {
+  const pick = useBlinkPick<HTMLDivElement>({ closeOnClick, onClick })
+
   return (
     <MenuPrimitive.Item
       data-slot="menu-item"
@@ -163,6 +264,8 @@ function MenuItem({
         className
       )}
       {...props}
+      closeOnClick={pick.closeOnClick}
+      onClick={pick.onClick}
     />
   )
 }
@@ -171,8 +274,12 @@ function MenuCheckboxItem({
   className,
   children,
   checked,
+  closeOnClick = false,
+  onClick,
   ...props
 }: MenuPrimitive.CheckboxItem.Props) {
+  const pick = useBlinkPick<HTMLDivElement>({ closeOnClick, onClick })
+
   return (
     <MenuPrimitive.CheckboxItem
       data-slot="menu-checkbox-item"
@@ -182,6 +289,8 @@ function MenuCheckboxItem({
         className
       )}
       {...props}
+      closeOnClick={pick.closeOnClick}
+      onClick={pick.onClick}
     >
       <span className="pointer-events-none absolute left-1.5 flex size-4 items-center justify-center">
         <MenuPrimitive.CheckboxItemIndicator>
@@ -209,8 +318,12 @@ function MenuRadioGroup({
 function MenuRadioItem({
   className,
   children,
+  closeOnClick = false,
+  onClick,
   ...props
 }: MenuPrimitive.RadioItem.Props) {
+  const pick = useBlinkPick<HTMLDivElement>({ closeOnClick, onClick })
+
   return (
     <MenuPrimitive.RadioItem
       data-slot="menu-radio-item"
@@ -219,6 +332,8 @@ function MenuRadioItem({
         className
       )}
       {...props}
+      closeOnClick={pick.closeOnClick}
+      onClick={pick.onClick}
     >
       <span className="pointer-events-none absolute left-1.5 flex size-4 items-center justify-center">
         <MenuPrimitive.RadioItemIndicator>

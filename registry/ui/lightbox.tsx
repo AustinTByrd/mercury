@@ -1,4 +1,4 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
 "use client"
 
 import * as React from "react"
@@ -48,7 +48,7 @@ function LightboxTrigger({
     <LightboxPrimitive.Trigger
       data-slot="lightbox-trigger"
       className={cn(
-        "relative block cursor-zoom-in overflow-hidden rounded-lg outline-none focus-visible:ring-3 focus-visible:ring-ring/50 [&_img]:size-full [&_img]:object-cover",
+        "relative block cursor-zoom-in overflow-hidden rounded-lg outline-none focus-visible:opacity-100 in-data-[focus-style=ring]:focus-visible:ring-3 in-data-[focus-style=ring]:focus-visible:ring-ring/50 [&_img]:size-full [&_img]:object-cover",
         className
       )}
       {...props}
@@ -306,7 +306,7 @@ function LightboxThumbnail({
     <LightboxPrimitive.Thumbnail
       data-slot="lightbox-thumbnail"
       className={cn(
-        "relative size-12 shrink-0 cursor-pointer overflow-hidden rounded-sm opacity-60 outline-none transition-[opacity,box-shadow] duration-(--duration-fast) ease-(--ease-standard) hover:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50 data-active:opacity-100 data-active:ring-2 data-active:ring-foreground data-active:ring-offset-2 data-active:ring-offset-background [&_img]:size-full [&_img]:object-cover",
+        "relative size-12 shrink-0 cursor-pointer overflow-hidden rounded-sm opacity-60 outline-none transition-[opacity,box-shadow] duration-(--duration-fast) ease-(--ease-standard) hover:opacity-100 focus-visible:opacity-100 in-data-[focus-style=ring]:focus-visible:ring-3 in-data-[focus-style=ring]:focus-visible:ring-ring/50 data-active:opacity-100 data-active:ring-2 data-active:ring-foreground data-active:ring-offset-2 data-active:ring-offset-background [&_img]:size-full [&_img]:object-cover",
         className
       )}
       {...props}

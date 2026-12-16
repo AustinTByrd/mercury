@@ -1,10 +1,11 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
 "use client"
 
 import * as React from "react"
 import { cva, type VariantProps } from "class-variance-authority"
 import { useElevatedLevel } from "@/lib/elevated"
 import { SURFACE_BG } from "@/lib/surface-classes"
+import { focusRingData } from "@/lib/theme"
 import { cn } from "@/lib/utils"
 
 /** Matches Input, so a textarea and an input read as the same kind of well. */
@@ -163,7 +164,8 @@ function Textarea({
       className={cn(
         textareaVariants({ size }),
         SURFACE_BG[level],
-        "data-focus-visible:ring-3 data-focus-visible:ring-ring/50 has-[[aria-invalid=true]]:data-focus-visible:ring-destructive/20",
+        focusRingData,
+        "has-[[aria-invalid=true]]:in-data-[focus-style=ring]:data-focus-visible:ring-destructive/20",
         className,
       )}
       data-focus-visible={focusVisible || undefined}

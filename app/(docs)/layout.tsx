@@ -18,7 +18,7 @@ export default function DocsLayout({
         <Suspense fallback={null}>
           <DocsSidebar />
         </Suspense>
-        <div className="min-w-0 px-6 py-10 lg:px-[288px] lg:py-16 xl:pr-[300px]">
+        <div className="min-w-0 px-6 pt-10 pb-24 transition-[padding] duration-(--duration-considered) ease-[cubic-bezier(0.45,0,0.2,1)] motion-reduce:transition-none lg:py-16 lg:pl-[272px] xl:pr-[280px]">
           {children}
         </div>
       </div>

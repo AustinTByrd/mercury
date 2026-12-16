@@ -1,0 +1,196 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-fade",
+  "title": "Scroll Fade",
+  "description": "A mask that dissolves the overflow edge of a scroller, and only the edge that still has content behind it. Resting edges hide the mask and blur so the first and last rows stay solid. The mask grows with scroll; optional progressive blur stays a fixed-size band and fades in via opacity. ScrollFade is the component; scroll-fade-y and scroll-fade-x are the classes.",
+  "registryDependencies": [
+    "utils",
+    "AustinTByrd/mercury/theme"
+  ],
+  "files": [
+    {
+      "path": "registry/lib/scroll-fade.tsx",
+      "content": "// @mercury 0.3.0\n\nimport * as React from \"react\"\nimport { cn } from \"@/lib/utils\"\n\n/**\n * Edge-aware scroll fades.\n *\n * `mask-image` dissolves the overflow into whatever sits behind the scroller.\n * A scroll-driven animation grows the start fade as you leave the start and\n * shrinks the end fade as you arrive, so a resting edge stays solid.\n *\n * Optional `blur` stacks progressive backdrop blurs in a fixed-size band\n * that fades in and out with scroll (blur strength, not element opacity —\n * opacity on an ancestor traps backdrop-filter).\n *\n * The classes live in this item's CSS. Keep the lengths below in sync with it.\n */\nexport const scrollFade = {\n  /** Dissolve length. Override with `--scroll-fade` on the scroller. */\n  size: \"2.5rem\",\n  /** Scroll distance from none to full. Override with `--scroll-fade-range`. */\n  range: \"2.5rem\",\n  /** Peak progressive blur. Override with `--scroll-fade-blur`. */\n  blur: \"8px\",\n} as const\n\n/** Vertical scroller. Pair with `overflow-y-auto`. */\nexport const scrollFadeY = \"scroll-fade-y\"\n\n/** Horizontal scroller. Pair with `overflow-x-auto`. */\nexport const scrollFadeX = \"scroll-fade-x\"\n\nconst scrollbarNone = \"[scrollbar-width:none] [&::-webkit-scrollbar]:hidden\"\n\n/**\n * Craft-style progressive blur: four overlapping bands.\n * Light blur covers most of the edge; heavier blur only the outer stretch.\n * Peak is `--scroll-fade-blur` (default 8px); each band is a fraction of that.\n */\nconst blurLayers = [\n  { strength: 0.125, start: \"0%\", end: \"30%\" },\n  { strength: 0.25, start: \"20%\", end: \"50%\" },\n  { strength: 0.5, start: \"40%\", end: \"70%\" },\n  { strength: 1, start: \"60%\", end: \"90%\" },\n] as const\n\nfunction ScrollFadeBlur({\n  edge,\n  axis,\n}: {\n  edge: \"start\" | \"end\"\n  axis: \"y\" | \"x\"\n}) {\n  return (\n    <div\n      aria-hidden=\"true\"\n      className=\"scroll-fade-blur\"\n      data-axis={axis}\n      data-edge={edge}\n      data-slot=\"scroll-fade-blur\"\n    >\n      {blurLayers.map((layer) => {\n        const blurAmount = `calc(var(--scroll-fade-blur, ${scrollFade.blur}) * ${layer.strength} * var(--scroll-fade-blur-opacity, 0))`\n        return (\n          <span\n            className=\"scroll-fade-blur-layer\"\n            key={layer.start}\n            style={\n              {\n                \"--scroll-fade-blur-start\": layer.start,\n                \"--scroll-fade-blur-end\": layer.end,\n                backdropFilter: `blur(${blurAmount})`,\n                WebkitBackdropFilter: `blur(${blurAmount})`,\n              } as React.CSSProperties\n            }\n          />\n        )\n      })}\n    </div>\n  )\n}\n\nexport function ScrollFade({\n  axis = \"y\",\n  scrollbar,\n  fade,\n  blur = false,\n  className,\n  style,\n  children,\n  ...props\n}: React.ComponentProps<\"div\"> & {\n  /** Which way the content scrolls. */\n  axis?: \"y\" | \"x\"\n  /**\n   * `none` hides the scrollbar. The mask covers the bar too, so a visible\n   * bar fades at its ends. Horizontal rows hide it unless you pass `auto`.\n   */\n  scrollbar?: \"auto\" | \"none\"\n  /** Dissolve length. Sets `--scroll-fade`. */\n  fade?: string\n  /**\n   * Progressive backdrop blur in a fixed-size band on each edge. Strength\n   * fades in and out with scroll; the mask still grows. Off by default.\n   */\n  blur?: boolean\n}) {\n  const hide = scrollbar === \"none\" || (scrollbar === undefined && axis === \"x\")\n  const fadeVars =\n    fade === undefined\n      ? undefined\n      : ({ \"--scroll-fade\": fade } as React.CSSProperties)\n\n  const scroller = (\n    <div\n      className={cn(\n        axis === \"y\"\n          ? \"overflow-x-hidden overflow-y-auto scroll-fade-y\"\n          : \"overflow-x-auto overflow-y-hidden scroll-fade-x\",\n        hide && scrollbarNone,\n        className,\n      )}\n      data-axis={axis}\n      data-slot=\"scroll-fade\"\n      style={blur ? style : { ...fadeVars, ...style }}\n      {...props}\n    >\n      {children}\n    </div>\n  )\n\n  if (!blur) return scroller\n\n  return (\n    <div\n      className=\"scroll-fade-frame relative min-h-0 min-w-0\"\n      data-axis={axis}\n      data-slot=\"scroll-fade-frame\"\n      style={fadeVars}\n    >\n      {scroller}\n      <ScrollFadeBlur axis={axis} edge=\"start\" />\n      <ScrollFadeBlur axis={axis} edge=\"end\" />\n    </div>\n  )\n}\n",
+      "type": "registry:lib",
+      "target": "lib/scroll-fade.tsx"
+    }
+  ],
+  "css": {
+    "@property --scroll-fade-start": {
+      "syntax": "\"<length-percentage>\"",
+      "inherits": "false",
+      "initial-value": "0px"
+    },
+    "@property --scroll-fade-end": {
+      "syntax": "\"<length-percentage>\"",
+      "inherits": "false",
+      "initial-value": "0px"
+    },
+    "@keyframes scroll-fade-start": {
+      "from": {
+        "--scroll-fade-start": "0px"
+      },
+      "to": {
+        "--scroll-fade-start": "var(--scroll-fade, 2.5rem)"
+      }
+    },
+    "@keyframes scroll-fade-end": {
+      "from": {
+        "--scroll-fade-end": "var(--scroll-fade, 2.5rem)"
+      },
+      "to": {
+        "--scroll-fade-end": "0px"
+      }
+    },
+    "@property --scroll-fade-blur-opacity": {
+      "syntax": "\"<number>\"",
+      "inherits": "true",
+      "initial-value": "0"
+    },
+    "@keyframes scroll-fade-blur-in": {
+      "from": {
+        "--scroll-fade-blur-opacity": "0"
+      },
+      "to": {
+        "--scroll-fade-blur-opacity": "1"
+      }
+    },
+    "@keyframes scroll-fade-blur-out": {
+      "from": {
+        "--scroll-fade-blur-opacity": "1"
+      },
+      "to": {
+        "--scroll-fade-blur-opacity": "0"
+      }
+    },
+    "@layer utilities": {
+      ".scroll-fade-y, .scroll-fade-x": {
+        "--scroll-fade-direction": "to bottom",
+        "-webkit-mask-repeat": "no-repeat",
+        "mask-repeat": "no-repeat",
+        "-webkit-mask-size": "100% 100%",
+        "mask-size": "100% 100%",
+        "-webkit-mask-image": "linear-gradient(var(--scroll-fade-direction), transparent, black var(--scroll-fade-start), black calc(100% - var(--scroll-fade-end)), transparent)",
+        "mask-image": "linear-gradient(var(--scroll-fade-direction), transparent, black var(--scroll-fade-start), black calc(100% - var(--scroll-fade-end)), transparent)"
+      },
+      ".scroll-fade-y": {
+        "--scroll-fade-direction": "to bottom"
+      },
+      ".scroll-fade-x": {
+        "--scroll-fade-direction": "to right"
+      },
+      ".scroll-fade-x:where([dir=\"rtl\"], [dir=\"rtl\"] *)": {
+        "--scroll-fade-direction": "to left"
+      },
+      ".scroll-fade-blur": {
+        "position": "absolute",
+        "z-index": "1",
+        "pointer-events": "none"
+      },
+      ".scroll-fade-frame[data-axis=\"y\"] .scroll-fade-blur[data-edge=\"start\"]": {
+        "inset-inline": "0",
+        "inset-block-start": "0",
+        "height": "var(--scroll-fade, 2.5rem)"
+      },
+      ".scroll-fade-frame[data-axis=\"y\"] .scroll-fade-blur[data-edge=\"end\"]": {
+        "inset-inline": "0",
+        "inset-block-end": "0",
+        "height": "var(--scroll-fade, 2.5rem)"
+      },
+      ".scroll-fade-frame[data-axis=\"x\"] .scroll-fade-blur[data-edge=\"start\"]": {
+        "inset-block": "0",
+        "inset-inline-start": "0",
+        "width": "var(--scroll-fade, 2.5rem)"
+      },
+      ".scroll-fade-frame[data-axis=\"x\"] .scroll-fade-blur[data-edge=\"end\"]": {
+        "inset-block": "0",
+        "inset-inline-end": "0",
+        "width": "var(--scroll-fade, 2.5rem)"
+      },
+      ".scroll-fade-blur-layer": {
+        "position": "absolute",
+        "inset": "0",
+        "-webkit-mask-repeat": "no-repeat",
+        "mask-repeat": "no-repeat",
+        "-webkit-mask-size": "100% 100%",
+        "mask-size": "100% 100%"
+      },
+      ".scroll-fade-frame[data-axis=\"y\"] .scroll-fade-blur[data-edge=\"start\"] .scroll-fade-blur-layer": {
+        "-webkit-mask-image": "linear-gradient(to top, transparent var(--scroll-fade-blur-start, 0%), black var(--scroll-fade-blur-end, 30%))",
+        "mask-image": "linear-gradient(to top, transparent var(--scroll-fade-blur-start, 0%), black var(--scroll-fade-blur-end, 30%))"
+      },
+      ".scroll-fade-frame[data-axis=\"y\"] .scroll-fade-blur[data-edge=\"end\"] .scroll-fade-blur-layer": {
+        "-webkit-mask-image": "linear-gradient(to bottom, transparent var(--scroll-fade-blur-start, 0%), black var(--scroll-fade-blur-end, 30%))",
+        "mask-image": "linear-gradient(to bottom, transparent var(--scroll-fade-blur-start, 0%), black var(--scroll-fade-blur-end, 30%))"
+      },
+      ".scroll-fade-frame[data-axis=\"x\"] .scroll-fade-blur[data-edge=\"start\"] .scroll-fade-blur-layer": {
+        "-webkit-mask-image": "linear-gradient(to left, transparent var(--scroll-fade-blur-start, 0%), black var(--scroll-fade-blur-end, 30%))",
+        "mask-image": "linear-gradient(to left, transparent var(--scroll-fade-blur-start, 0%), black var(--scroll-fade-blur-end, 30%))"
+      },
+      ".scroll-fade-frame[data-axis=\"x\"] .scroll-fade-blur[data-edge=\"end\"] .scroll-fade-blur-layer": {
+        "-webkit-mask-image": "linear-gradient(to right, transparent var(--scroll-fade-blur-start, 0%), black var(--scroll-fade-blur-end, 30%))",
+        "mask-image": "linear-gradient(to right, transparent var(--scroll-fade-blur-start, 0%), black var(--scroll-fade-blur-end, 30%))"
+      },
+      ".scroll-fade-frame[data-axis=\"x\"]:where([dir=\"rtl\"], [dir=\"rtl\"] *) .scroll-fade-blur[data-edge=\"start\"] .scroll-fade-blur-layer": {
+        "-webkit-mask-image": "linear-gradient(to right, transparent var(--scroll-fade-blur-start, 0%), black var(--scroll-fade-blur-end, 30%))",
+        "mask-image": "linear-gradient(to right, transparent var(--scroll-fade-blur-start, 0%), black var(--scroll-fade-blur-end, 30%))"
+      },
+      ".scroll-fade-frame[data-axis=\"x\"]:where([dir=\"rtl\"], [dir=\"rtl\"] *) .scroll-fade-blur[data-edge=\"end\"] .scroll-fade-blur-layer": {
+        "-webkit-mask-image": "linear-gradient(to left, transparent var(--scroll-fade-blur-start, 0%), black var(--scroll-fade-blur-end, 30%))",
+        "mask-image": "linear-gradient(to left, transparent var(--scroll-fade-blur-start, 0%), black var(--scroll-fade-blur-end, 30%))"
+      }
+    },
+    "@supports (animation-timeline: scroll())": {
+      ".scroll-fade-y, .scroll-fade-x": {
+        "animation": "scroll-fade-start 1ms linear both, scroll-fade-end 1ms linear both",
+        "animation-range": "0 var(--scroll-fade-range, 2.5rem), calc(100% - var(--scroll-fade-range, 2.5rem)) 100%"
+      },
+      ".scroll-fade-y": {
+        "animation-timeline": "scroll(self y)"
+      },
+      ".scroll-fade-x": {
+        "animation-timeline": "scroll(self x)"
+      },
+      ".scroll-fade-x:where([dir=\"rtl\"], [dir=\"rtl\"] *)": {
+        "animation-timeline": "scroll(self inline)"
+      },
+      ".scroll-fade-frame": {
+        "timeline-scope": "--scroll-fade"
+      },
+      ".scroll-fade-frame > .scroll-fade-y": {
+        "scroll-timeline": "--scroll-fade y"
+      },
+      ".scroll-fade-frame > .scroll-fade-x": {
+        "scroll-timeline": "--scroll-fade x"
+      },
+      ".scroll-fade-frame > .scroll-fade-x:where([dir=\"rtl\"], [dir=\"rtl\"] *)": {
+        "scroll-timeline": "--scroll-fade inline"
+      },
+      ".scroll-fade-blur[data-edge=\"start\"]": {
+        "animation": "scroll-fade-blur-in 1ms linear both",
+        "animation-timeline": "--scroll-fade",
+        "animation-range": "0 var(--scroll-fade-range, 2.5rem)"
+      },
+      ".scroll-fade-blur[data-edge=\"end\"]": {
+        "animation": "scroll-fade-blur-out 1ms linear both",
+        "animation-timeline": "--scroll-fade",
+        "animation-range": "calc(100% - var(--scroll-fade-range, 2.5rem)) 100%"
+      }
+    },
+    "@supports not (animation-timeline: scroll())": {
+      ".scroll-fade-y, .scroll-fade-x": {
+        "--scroll-fade-start": "var(--scroll-fade, 2.5rem)",
+        "--scroll-fade-end": "var(--scroll-fade, 2.5rem)"
+      },
+      ".scroll-fade-blur": {
+        "--scroll-fade-blur-opacity": "1"
+      }
+    },
+    "@media (prefers-reduced-transparency: reduce)": {
+      ".scroll-fade-blur": {
+        "display": "none"
+      }
+    }
+  },
+  "type": "registry:lib"
+}

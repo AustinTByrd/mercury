@@ -1,4 +1,4 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
 import { cn } from "@/lib/utils"
 
 function ErrorState({

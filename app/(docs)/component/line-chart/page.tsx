@@ -10,17 +10,17 @@ import {
   DocsSection,
   DocsTable,
 } from "@/components/site/docs-article"
-import { getCatalogItem } from "@/lib/catalog"
+import { getCatalogItem, installCommand } from "@/lib/catalog"
 
 export const metadata: Metadata = {
-  title: "Line chart — Prometheus",
+  title: "Line chart — Mercury",
   description:
     "A monochrome line chart on the same hairline grid and Elevated card as the bar chart, with an optional insight under the title. Solid markers, a soft area wash, and a value tag on hover.",
 }
 
 const toc = [
   { id: "overview", title: "Overview" },
-  { id: "usage", title: "Usage" },
+  { id: "anatomy", title: "Anatomy" },
   { id: "hover", title: "Hover" },
   { id: "scale", title: "Scale and gaps" },
   { id: "accessibility", title: "Accessibility" },
@@ -66,47 +66,34 @@ export default function LineChartPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={toc}>
-      <DocsSection id="usage" title="Usage">
+    <DocsArticle install={installCommand(item.slug)} lede={item.description} title={item.title} toc={toc}>
+      <DocsSection id="anatomy" title="Anatomy">
         <DocsProse>
-          Same card shell as the{" "}
-          <Link href="/component/bar-chart">bar chart</Link>: Elevated surface,
-          title, optional insight, hairline grid. The line itself stays
-          monochrome — foreground ink, no palette color. Pass{" "}
-          <code>totals</code> for a short insight under the title. Rest anywhere
-          in a point&apos;s column to read its value.
+          Same card as the{" "}
+          <Link href="/component/bar-chart">bar chart</Link>. The line stays
+          foreground ink. Hover a point&apos;s column to read its value.
         </DocsProse>
         <LineChartDemo />
         <CodeBlock>{usageSample}</CodeBlock>
       </DocsSection>
       <DocsSection id="hover" title="Hover">
         <DocsProse>
-          Solid foreground markers sit on the line. Hover scales a marker and
-          fades in a solid value tag. Unlike bars, the line chart does not use
-          the{" "}
-          <Link href="/component/data-foundations">Data Foundations</Link>{" "}
-          pastels — those stay for multi-category color encoding.
+          Markers stay foreground. Pastels stay on bars, where color encodes a
+          category.
         </DocsProse>
       </DocsSection>
 
       <DocsSection id="scale" title="Scale and gaps">
         <DocsProse>
-          The axis steps by 1, 2, or 5 at the size of the peak, and tops out one
-          step above it with at most six steps — the same scale helper as bars.
-          Pass <code>max</code> to share an axis across cards. A missing value
-          breaks the line so the path does not bridge the gap; its{" "}
-          <code>note</code> still joins the point title when present.
+          Same 1, 2, or 5 steps as bars, at most six. A missing value breaks
+          the line.
         </DocsProse>
       </DocsSection>
 
       <DocsSection id="accessibility" title="Accessibility">
         <DocsProse>
-          The plot is hidden from screen readers. A visually hidden table
-          carries the same numbers, with <code>caption</code> as its caption,{" "}
-          <code>categoryLabel</code> over the first column, and{" "}
-          <code>valueLabel</code> over the second. The line and points fade in
-          the first time the chart scrolls into view. Reduced motion shows them
-          in place.
+          The plot is hidden. A visually hidden table carries the numbers.
+          Reduced motion shows the line in place.
         </DocsProse>
       </DocsSection>
 

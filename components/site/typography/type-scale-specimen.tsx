@@ -2,7 +2,7 @@
 
 import {
   formatRatio,
-  formatTracking,
+  formatOpsz,
   getLineHeightRatio,
   TYPE_SCALE,
   type TypeScaleMetric,
@@ -29,7 +29,7 @@ export type TypeScaleSpecimenProps = {
 }
 
 /**
- * One row per step, set at its exact size, line height, and tracking. Display
+ * One row per step, set at its exact size, line height, and opsz. Display
  * steps use `font-display` (the heading font), so they follow the "Heading
  * font" setting. Every other step inherits the body font.
  */
@@ -49,7 +49,7 @@ export function TypeScaleSpecimen({
     <div className={cn("flex w-full flex-col gap-2.5", className)}>
       {sorted.map((step) => {
         const ratio = formatRatio(getLineHeightRatio(step))
-        const trackingLabel = formatTracking(step.tracking, true)
+        const opszLabel = formatOpsz(step.opsz)
         const isActive = activeSize === step.size
         const text = customSample ? customSample : step.sample
 
@@ -77,7 +77,7 @@ export function TypeScaleSpecimen({
                 <>
                   <span>{step.size}px</span>
                   <span className="font-semibold text-foreground">
-                    {trackingLabel}
+                    {opszLabel}
                   </span>
                 </>
               )}
@@ -100,7 +100,7 @@ export function TypeScaleSpecimen({
                     : { fontWeight: WEIGHT_VALUE[weight] }),
                   fontSize: `${step.size}px`,
                   lineHeight: `${step.lineHeight}px`,
-                  letterSpacing: `${step.tracking}em`,
+                  fontVariationSettings: `"opsz" ${step.opsz}`,
                 }}
               >
                 {text}

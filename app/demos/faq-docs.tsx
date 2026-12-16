@@ -34,9 +34,9 @@ import {
 const CORE_FAQS = [
   {
     value: "install",
-    question: "How do I install a single Prometheus component?",
+    question: "How do I install a single Mercury component?",
     answer:
-      "Run npx shadcn@latest add AustinTByrd/prometheus/faq (or any component slug). Each registry item pulls in only its semantic theme tokens and direct dependencies, so you never have to copy this site's globals.css.",
+      "Run npx shadcn@latest add AustinTByrd/mercury/faq (or any component slug). Each registry item pulls in only its semantic theme tokens and direct dependencies, so you never have to copy this site's globals.css.",
   },
   {
     value: "find-in-page",
@@ -72,7 +72,7 @@ const CATEGORIZED_FAQS: Record<
     items: [
       {
         value: "cat-install",
-        question: "Does Prometheus require a separate runtime package?",
+        question: "Does Mercury require a separate runtime package?",
         answer:
           "No. Components install as source files directly into your repository via the shadcn CLI, backed by @base-ui/react primitives and standard Tailwind v4 utilities.",
       },
@@ -91,7 +91,7 @@ const CATEGORIZED_FAQS: Record<
         value: "cat-surfaces",
         question: "How do contained and separated variants lift in dark mode?",
         answer:
-          "Both variants read Prometheus's elevation context (Elevated and useElevatedLevel), stepping surface lightness and hairline contrast automatically across light and dark themes.",
+          "Both variants read Mercury's elevation context (Elevated and useElevatedLevel), stepping surface lightness and hairline contrast automatically across light and dark themes.",
       },
       {
         value: "cat-tokens",
@@ -180,8 +180,8 @@ export function FaqPlaygroundDemo() {
   <FaqList ${listProps}>
     <FaqItem
       value="install"
-      question="How do I install a single Prometheus component?"
-      answer="Run npx shadcn@latest add AustinTByrd/prometheus/faq..."
+      question="How do I install a single Mercury component?"
+      answer="Run npx shadcn@latest add AustinTByrd/mercury/faq..."
     />
   </FaqList>
 
@@ -197,7 +197,7 @@ export function FaqPlaygroundDemo() {
           <FaqHeader>
             <FaqTitle>Frequently asked questions</FaqTitle>
             <FaqDescription>
-              How Prometheus components install, adapt to your theme tokens, and
+              How Mercury components install, adapt to your theme tokens, and
               keep collapsed answers searchable with ⌘F.
             </FaqDescription>
           </FaqHeader>
@@ -323,7 +323,7 @@ export function FaqCategoriesDemo() {
             <FaqHeader>
               <FaqTitle>Browse by topic</FaqTitle>
               <FaqDescription>
-                Filter a long FAQ into focused sets using Prometheus pill tabs.
+                Filter a long FAQ into focused sets using Mercury pill tabs.
               </FaqDescription>
               <FaqCategories
                 categories={CATEGORY_LIST}

@@ -1,25 +1,27 @@
 import type { ReactNode } from "react"
 import type { Metadata } from "next"
-import { Geist, Geist_Mono, Inter } from "next/font/google"
+import { GeistMono } from "geist/font/mono"
+import { GeistSans } from "geist/font/sans"
+import { Caveat, Inter } from "next/font/google"
 import localFont from "next/font/local"
 
-import { PrometheusProvider } from "@/components/prometheus-provider"
+import { MercuryProvider } from "@/components/mercury-provider"
 
 import "./globals.css"
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-})
+const geistSans = GeistSans
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-})
+const geistMono = GeistMono
 
 const inter = Inter({
   variable: "--font-inter",
   subsets: ["latin"],
+})
+
+const caveat = Caveat({
+  variable: "--font-hand",
+  subsets: ["latin"],
+  weight: "400",
 })
 
 const geistSerif = localFont({
@@ -31,7 +33,7 @@ const geistSerif = localFont({
 })
 
 export const metadata: Metadata = {
-  title: "Prometheus",
+  title: "Mercury",
   description:
     "A personal design system as a shadcn registry. Your components. Your defaults. Every project.",
 }
@@ -43,14 +45,14 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      className={`${geistSans.variable} ${geistMono.variable} ${geistSerif.variable} ${inter.variable}`}
+      className={`${geistSans.variable} ${geistMono.variable} ${geistSerif.variable} ${inter.variable} ${caveat.variable}`}
       lang="en"
       suppressHydrationWarning
     >
       <body className="min-h-svh antialiased">
-        <PrometheusProvider defaultTheme="system" enableSystem>
+        <MercuryProvider defaultTheme="system" enableSystem>
           {children}
-        </PrometheusProvider>
+        </MercuryProvider>
       </body>
     </html>
   )

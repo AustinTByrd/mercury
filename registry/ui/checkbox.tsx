@@ -1,4 +1,4 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
 "use client"
 
 import * as React from "react"
@@ -92,7 +92,7 @@ function Checkbox({
         "data-checked:border-transparent data-checked:bg-foreground",
         "data-indeterminate:border-transparent data-indeterminate:bg-foreground",
         "aria-invalid:not-data-checked:not-data-indeterminate:border-destructive/50",
-        "focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50",
+        "focus-visible:border-foreground/40 in-data-[focus-style=ring]:focus-visible:border-ring in-data-[focus-style=ring]:focus-visible:ring-3 in-data-[focus-style=ring]:focus-visible:ring-ring/50",
         "data-disabled:pointer-events-none data-disabled:opacity-50",
         className,
       )}

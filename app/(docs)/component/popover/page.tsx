@@ -13,26 +13,30 @@ import {
   DocsArticle,
   DocsProse,
   DocsSection,
+  DocsSubsection,
   DocsTable,
 } from "@/components/site/docs-article"
-import { MachineSections, statesToc } from "@/components/site/machine-sections"
-import { getCatalogItem } from "@/lib/catalog"
+import { getCatalogItem, installCommand } from "@/lib/catalog"
 
 export const metadata: Metadata = {
-  title: "Popover — Prometheus",
+  title: "Popover — Mercury",
   description:
     "Base UI popover that lifts two surface steps off its substrate, with Lisse smooth corners, hover-or-click source-chip preview cards, and anchored interactive panels.",
 }
 
 const toc = [
   { id: "overview", title: "Overview" },
-  { id: "usage", title: "Usage" },
+  {
+    id: "anatomy",
+    title: "Anatomy",
+    items: [{ id: "composition", title: "Composition" }],
+  },
+  { id: "action-panel", title: "Action panel" },
   { id: "preview-cards", title: "Preview & source chips" },
-  { id: "popover-vs-tooltip", title: "Popover vs Tooltip" },
   { id: "placement", title: "Placement and arrow" },
   { id: "surfaces", title: "On surfaces" },
+  { id: "popover-vs-tooltip", title: "Popover vs Tooltip" },
   { id: "accessibility", title: "Accessibility" },
-  { id: "composition", title: "Composition" },
   { id: "api", title: "API" },
 ]
 
@@ -88,18 +92,27 @@ export default function PopoverPage() {
 
   return (
     <DocsArticle
+      install={installCommand(item.slug)}
       lede={item.description}
       title={item.title}
-      toc={[...toc, ...statesToc("popover")]}
+      toc={toc}
     >
-      <DocsSection id="usage" title="Usage">
+      <DocsSection id="anatomy" title="Anatomy">
+        <DocsSubsection id="composition" title="Composition">
+          <DocsProse>
+            Drop to the parts for a custom portal or sticky positioner. Put{" "}
+            <code>PopoverArrow</code> inside <code>PopoverPopup</code> so the
+            squircle does not clip it.
+          </DocsProse>
+          <CodeBlock>{compositionSample}</CodeBlock>
+        </DocsSubsection>
+      </DocsSection>
+
+      <DocsSection id="action-panel" title="Action panel">
         <DocsProse>
-          A popover anchors interactive controls or rich preview cards beside
-          the element that opened it. Use it for lightweight pickers, quick
-          filters, inline settings, and citation previews where opening a{" "}
-          <Link href="/component/dialog">Dialog</Link> would break context.{" "}
-          <code>PopoverTrigger</code> renders a button, so pass an existing
-          control through <code>render</code> instead of nesting buttons.
+          An anchored panel for a picker, filter, or preview. Use it when a{" "}
+          <Link href="/component/dialog">Dialog</Link> would break context.
+          Pass the trigger through <code>render</code>.
         </DocsProse>
         <PopoverActionPanelDemo />
         <CodeBlock>{usageSample}</CodeBlock>
@@ -107,27 +120,35 @@ export default function PopoverPage() {
 
       <DocsSection id="preview-cards" title="Preview & source chips">
         <DocsProse>
-          AI answers, citations, and inline entity chips often preview metadata
-          on hover while keeping links and copy buttons clickable inside the
-          card. <code>PopoverSourceChip</code> pairs Base UI&apos;s{" "}
-          <code>openOnHover</code> (180ms open delay, 120ms close delay) with
-          full click and keyboard support, and{" "}
-          <code>PopoverContent variant=&quot;preview&quot;</code> gives the card
-          tighter density and reading width. Share one{" "}
-          <code>createPopoverHandle</code> across inline chips so moving from
-          one citation to the next transitions inside a single{" "}
-          <code>PopoverViewport</code>.
+          <code>PopoverSourceChip</code> opens on hover (180ms, closes in 120ms)
+          and still works by click. <code>variant=&quot;preview&quot;</code> is
+          the denser card. Share one handle so chips hand off inside a single
+          viewport.
         </DocsProse>
         <PopoverSourceChipDemo />
       </DocsSection>
 
+      <DocsSection id="placement" title="Placement and arrow">
+        <DocsProse>
+          Bottom for action panels. <code>top</code> with <code>showArrow</code>{" "}
+          for source chips, clear of the reading line. Collision flips the side.
+        </DocsProse>
+        <PopoverPlacementDemo />
+      </DocsSection>
+
+      <DocsSection id="surfaces" title="On surfaces">
+        <DocsProse>
+          Lifts two steps off its{" "}
+          <Link href="/component/elevated">substrate</Link>, with a fixed{" "}
+          <code>shadow-surface-3</code>. Controls inside read that level.
+        </DocsProse>
+        <PopoverSurfaceDemo />
+      </DocsSection>
+
       <DocsSection id="popover-vs-tooltip" title="Popover vs Tooltip">
         <DocsProse>
-          Reach for a <Link href="/component/tooltip">Tooltip</Link> when the
-          floating surface is a short, read-only label or truncated string that
-          never needs focus or clicks. Reach for a <code>Popover</code> as soon
-          as the popup holds links, copy buttons, filters, or rich metadata—or
-          needs to open reliably on touch screens.
+          A <Link href="/component/tooltip">Tooltip</Link> is plain text. A
+          popover is anything you can press, including on touch.
         </DocsProse>
         <PopoverVsTooltipDemo />
         <DocsTable
@@ -162,57 +183,15 @@ export default function PopoverPage() {
         />
       </DocsSection>
 
-      <DocsSection id="placement" title="Placement and arrow">
-        <DocsProse>
-          Bottom is the default for action panels so the popup flows downward
-          from the trigger. Use <code>top</code> with <code>showArrow</code> for
-          inline source chips so the card sits clear of the reading line. Base
-          UI flips the side and shifts alignment automatically when the popup
-          would leave the viewport.
-        </DocsProse>
-        <PopoverPlacementDemo />
-      </DocsSection>
-
-      <DocsSection id="surfaces" title="On surfaces">
-        <DocsProse>
-          Like <Link href="/component/menu">Menu</Link> and{" "}
-          <Link href="/component/tooltip">Tooltip</Link>, the popup reads its
-          substrate from the{" "}
-          <Link href="/component/elevated">surface ladder</Link> and lifts two
-          steps with a fixed <code>shadow-surface-3</code>. Surface context
-          follows the React tree through the portal, so controls inside a
-          popover automatically calibrate against the popover&apos;s own level.
-        </DocsProse>
-        <PopoverSurfaceDemo />
-      </DocsSection>
-
       <DocsSection id="accessibility" title="Accessibility">
         <DocsProse>
-          Base UI links <code>PopoverTitle</code> and{" "}
-          <code>PopoverDescription</code> via <code>aria-labelledby</code> and{" "}
-          <code>aria-describedby</code>, closes on Escape and outside presses,
-          and returns focus to the trigger when dismissed. When{" "}
-          <code>openOnHover</code> is enabled on <code>PopoverSourceChip</code>,
-          hovering never steals focus from the page, while pressing Enter,
-          Space, or clicking opens the card for keyboard and touch users.
+          Escape, an outside press, and dismiss return focus to the trigger.
+          Hover never steals focus. Enter, Space, or a click does.
         </DocsProse>
-      </DocsSection>
-
-      <DocsSection id="composition" title="Composition">
-        <DocsProse>
-          <code>PopoverContent</code> bundles the portal, positioner, popup, and
-          optional arrow. Drop down to the individual parts when you need a
-          custom portal container, a backdrop, or a sticky positioner. Put{" "}
-          <code>PopoverArrow</code> directly inside <code>PopoverPopup</code>{" "}
-          so it stays outside the Lisse squircle clip and above the drop shadow.
-        </DocsProse>
-        <CodeBlock>{compositionSample}</CodeBlock>
       </DocsSection>
 
       <DocsSection id="api" title="API">
         <DocsProse>
-          <code>Popover</code>, <code>PopoverTrigger</code>, and{" "}
-          <code>PopoverClose</code> accept every Base UI prop.{" "}
           <code>PopoverContent</code> accepts every <code>Popup</code> prop,
           plus:
         </DocsProse>
@@ -294,16 +273,10 @@ export default function PopoverPage() {
           ]}
         />
         <DocsProse>
-          <code>PopoverSourceChip</code> wraps <code>PopoverTrigger</code> with
-          pill styling, an optional numeric <code>index</code> badge, and
-          defaults <code>openOnHover</code> to <code>true</code> (
-          <code>delay=180</code>, <code>closeDelay=120</code>).{" "}
-          <code>popoverContentVariants</code> exposes the size and variant
-          classes, and <code>createPopoverHandle</code> creates a typed handle
-          for detached triggers.
+          <code>PopoverSourceChip</code> defaults <code>openOnHover</code> to
+          180ms open and 120ms close.
         </DocsProse>
       </DocsSection>
-      <MachineSections slug="popover" />
     </DocsArticle>
   )
 }

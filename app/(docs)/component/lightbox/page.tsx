@@ -11,25 +11,36 @@ import {
   DocsArticle,
   DocsProse,
   DocsSection,
+  DocsSubsection,
   DocsTable,
 } from "@/components/site/docs-article"
-import { MachineSections, statesToc } from "@/components/site/machine-sections"
 import { PlaygroundFigure, PlaygroundStage } from "@/components/site/playground"
-import { getCatalogItem } from "@/lib/catalog"
+import { getCatalogItem, installCommand } from "@/lib/catalog"
 
 export const metadata: Metadata = {
-  title: "Lightbox — Prometheus",
+  title: "Lightbox — Mercury",
   description:
-    "ramka lightbox on Prometheus tokens: a morph from the thumbnail, swipe, pinch to zoom, pull to dismiss, and Button controls, plus a gallery that builds the whole viewer from an array of images.",
+    "ramka lightbox on Mercury tokens: a morph from the thumbnail, swipe, pinch to zoom, pull to dismiss, and Button controls, plus a gallery that builds the whole viewer from an array of images.",
 }
 
 const toc = [
   { id: "overview", title: "Overview" },
-  { id: "usage", title: "Usage" },
-  { id: "album", title: "Album and overflow" },
-  { id: "single", title: "Single image" },
+  {
+    id: "gallery",
+    title: "Gallery",
+    items: [
+      { id: "album", title: "Album and overflow" },
+      { id: "single", title: "Single image" },
+    ],
+  },
   { id: "gestures", title: "Gestures and keys" },
-  { id: "composition", title: "Composition" },
+  {
+    id: "anatomy",
+    title: "Anatomy",
+    items: [
+      { id: "composition", title: "Composition" },
+    ],
+  },
   { id: "accessibility", title: "Accessibility" },
   { id: "api", title: "API" },
 ]
@@ -116,51 +127,41 @@ export default function LightboxPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={[...toc, ...statesToc("lightbox")]}>
-      <DocsSection id="usage" title="Usage">
+    <DocsArticle install={installCommand(item.slug)} lede={item.description} title={item.title} toc={toc}>
+      <DocsSection id="gallery" title="Gallery">
         <DocsProse>
-          Put one <code>LightboxTrigger</code> per thumbnail inside{" "}
-          <code>Lightbox</code>, and a <code>LightboxGallery</code> beside them
-          with the full-size images. Each trigger opens the gallery at its{" "}
-          <code>index</code>, and the thumbnail morphs into the full image.
-          Attach <code>imageRef</code> to the thumbnail so its pixels stand in
-          while the large file loads. Pass the real <code>width</code> and{" "}
-          <code>height</code> of every image; the morph needs the shape before
-          the file arrives.
+          One trigger per thumbnail. Pass <code>width</code> and{" "}
+          <code>height</code> so the morph has a shape before the file arrives.
         </DocsProse>
         <PlaygroundFigure code={usageSample}>
           <PlaygroundStage>
             <LightboxGalleryDemo />
           </PlaygroundStage>
         </PlaygroundFigure>
-      </DocsSection>
-      <DocsSection id="album" title="Album and overflow">
-        <DocsProse>
-          Show a few tiles and fold the rest behind a count. The count tile
-          looks different from its photo, so give it{" "}
-          <code>crossfade=&quot;both&quot;</code> to dissolve between them
-          instead of a hard cut. <code>morphTo=&quot;closest&quot;</code> on{" "}
-          <code>Lightbox</code> closes onto the nearest tile when the open
-          photo has none of its own.
-        </DocsProse>
-        <PlaygroundFigure code={albumSample}>
-          <PlaygroundStage>
-            <LightboxAlbumDemo />
-          </PlaygroundStage>
-        </PlaygroundFigure>
-      </DocsSection>
+        <DocsSubsection id="album" title="Album and overflow">
+          <DocsProse>
+            <code>crossfade=&quot;both&quot;</code> on the count tile.{" "}
+            <code>morphTo=&quot;closest&quot;</code> closes onto the nearest tile.
+          </DocsProse>
+          <PlaygroundFigure code={albumSample}>
+            <PlaygroundStage>
+              <LightboxAlbumDemo />
+            </PlaygroundStage>
+          </PlaygroundFigure>
+        </DocsSubsection>
 
-      <DocsSection id="single" title="Single image">
-        <DocsProse>
-          A gallery of one drops the arrows, counter, and thumbnails and keeps
-          zoom and the caption. Use it for a screenshot or figure in an
-          article.
-        </DocsProse>
-        <PlaygroundFigure>
-          <PlaygroundStage>
-            <LightboxSingleDemo />
-          </PlaygroundStage>
-        </PlaygroundFigure>
+        <DocsSubsection id="single" title="Single image">
+          <DocsProse>
+            A gallery of one drops the arrows, counter, and thumbnails and keeps
+            zoom and the caption. Use it for a screenshot or figure in an
+            article.
+          </DocsProse>
+          <PlaygroundFigure>
+            <PlaygroundStage>
+              <LightboxSingleDemo />
+            </PlaygroundStage>
+          </PlaygroundFigure>
+        </DocsSubsection>
       </DocsSection>
 
       <DocsSection id="gestures" title="Gestures and keys">
@@ -174,51 +175,38 @@ export default function LightboxPage() {
           ]}
         />
         <DocsProse>
-          The toolbar and footer fade while a photo is pulled, and the footer
-          hides while it is zoomed so the image can fill the screen. On a
-          narrow viewport the arrows, zoom buttons, and thumbnails give way to
-          swipe and pinch, and the counter shows the position instead.
+          The footer hides while zoomed. On a narrow viewport, swipe and pinch
+          replace the buttons.
         </DocsProse>
       </DocsSection>
 
-      <DocsSection id="composition" title="Composition">
-        <DocsProse>
-          <code>LightboxGallery</code> covers a photo set.{" "}
-          <code>LightboxContent</code> is one level down: the portal, the
-          backdrop, the dialog, and the zoom and close toolbar, with your
-          slides inside. Every ramka part is exported with Prometheus styles,
-          so build a floor plan viewer, a video slide, or a side panel from
-          the same pieces. Controls render through{" "}
-          <Link href="/component/button">Button</Link> and sit on the page
-          background, one surface step up.
-        </DocsProse>
-        <CodeBlock>{compositionSample}</CodeBlock>
-        <DocsProse>
-          Open the lightbox from anywhere with a handle. Without a trigger to
-          morph from, it fades in.
-        </DocsProse>
-        <CodeBlock>{handleSample}</CodeBlock>
+      <DocsSection id="anatomy" title="Anatomy">
+        <DocsSubsection id="composition" title="Composition">
+          <DocsProse>
+            <code>LightboxGallery</code> is the photo set.{" "}
+            <code>LightboxContent</code> is the viewer. Controls are{" "}
+            <Link href="/component/button">Buttons</Link>, one surface step up.
+          </DocsProse>
+          <CodeBlock>{compositionSample}</CodeBlock>
+          <DocsProse>
+            Open the lightbox from anywhere with a handle. Without a trigger to
+            morph from, it fades in.
+          </DocsProse>
+          <CodeBlock>{handleSample}</CodeBlock>
+        </DocsSubsection>
       </DocsSection>
 
       <DocsSection id="accessibility" title="Accessibility">
         <DocsProse>
-          The viewer is a modal dialog that traps focus and closes on Escape.
-          Give it a name with <code>aria-label</code>. Write real{" "}
-          <code>alt</code> text for each image; the caption is extra, not a
-          replacement. Thumbnails form a tab list tied to the slides, and the
-          counter and caption announce changes politely. Reduced motion swaps
-          the morph for a fade. The controls ship English labels; pass your
-          own <code>aria-label</code> to translate them.
+          Name it. <code>alt</code> is required. The caption is extra. Reduced
+          motion fades instead of morphing.
         </DocsProse>
       </DocsSection>
 
       <DocsSection id="api" title="API">
         <DocsProse>
-          <code>Lightbox</code> accepts every ramka <code>Root</code> prop:{" "}
-          <code>open</code>, <code>value</code>, <code>loop</code>,{" "}
-          <code>morphTo</code>, <code>viewTransition</code>, and{" "}
-          <code>handle</code> among them. <code>LightboxGallery</code> accepts
-          every <code>Content</code> prop, plus:
+          <code>LightboxGallery</code> accepts every ramka <code>Content</code>{" "}
+          prop, plus:
         </DocsProse>
         <DocsTable
           headers={["Prop", "Values", "Default"]}
@@ -254,7 +242,6 @@ export default function LightboxPage() {
           .
         </DocsProse>
       </DocsSection>
-      <MachineSections slug="lightbox" />
     </DocsArticle>
   )
 }

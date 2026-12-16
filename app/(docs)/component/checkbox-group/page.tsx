@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 
 import { CheckboxGroupDemo } from "@/app/demos/checkbox-group-docs"
 import {
@@ -8,18 +7,17 @@ import {
   DocsSection,
   DocsTable,
 } from "@/components/site/docs-article"
-import { MachineSections, statesToc } from "@/components/site/machine-sections"
-import { getCatalogItem } from "@/lib/catalog"
+import { getCatalogItem, installCommand } from "@/lib/catalog"
 
 export const metadata: Metadata = {
-  title: "Checkbox group — Prometheus",
+  title: "Checkbox group — Mercury",
   description:
     "Checkbox rows with Fluid Hover and contiguous selections that merge into one background. Each row uses a filled check.",
 }
 
 const toc = [
   { id: "overview", title: "Overview" },
-  { id: "usage", title: "Usage" },
+  { id: "anatomy", title: "Anatomy" },
   { id: "api", title: "API" },
 ]
 
@@ -28,13 +26,11 @@ export default function CheckboxGroupPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={[...toc, ...statesToc("checkbox-group")]}>
-      <DocsSection id="usage" title="Usage">
+    <DocsArticle install={installCommand(item.slug)} lede={item.description} title={item.title} toc={toc}>
+      <DocsSection id="anatomy" title="Anatomy">
         <DocsProse>
-          The parent owns the checked set. Pass the whole set as{" "}
-          <code>checkedIndices</code> so the group can merge neighbours, and
-          each item its own <code>checked</code> and <code>onToggle</code>.
-          Arrow keys move between rows; Space or Enter toggles.
+          The parent owns the checked set. Pass <code>checkedIndices</code> so
+          neighbours can merge. Space toggles.
         </DocsProse>
         <CheckboxGroupDemo />
       </DocsSection>
@@ -44,7 +40,7 @@ export default function CheckboxGroupPage() {
           rows={[
             [
               <code key="p">checkedIndices</code>,
-              "Set&lt;number&gt;",
+              <code key="v">{`Set<number>`}</code>,
               "—",
             ],
           ]}
@@ -54,7 +50,6 @@ export default function CheckboxGroupPage() {
           <code>index</code>, <code>checked</code>, and <code>onToggle</code>.
         </DocsProse>
       </DocsSection>
-      <MachineSections slug="checkbox-group" />
     </DocsArticle>
   )
 }

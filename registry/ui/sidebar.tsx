@@ -1,7 +1,8 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
 "use client"
 
 import * as React from "react"
+import { Collapsible as CollapsiblePrimitive } from "@base-ui/react/collapsible"
 import { mergeProps } from "@base-ui/react/merge-props"
 import { useRender } from "@base-ui/react/use-render"
 import { cva, type VariantProps } from "class-variance-authority"
@@ -15,7 +16,7 @@ import {
   fluidHoverTargetHasFill,
   useFluidHover,
 } from "@/lib/fluid-hover"
-import { usePrometheus } from "@/components/prometheus-provider"
+import { useMercury } from "@/components/mercury-provider"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Separator } from "@/components/ui/separator"
@@ -171,7 +172,7 @@ function SidebarProvider({
   maxWidth?: number
   storageKey?: string
 }) {
-  const { isMobile } = usePrometheus()
+  const { isMobile } = useMercury()
   const [openMobile, setOpenMobile] = React.useState(false)
 
   // This is the internal state of the sidebar.
@@ -867,7 +868,7 @@ function SidebarGroupLabel({
     props: mergeProps<"div">(
       {
         className: cn(
-          "flex h-5 shrink-0 items-start rounded-sm text-xs text-sidebar-foreground/70 ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear group-data-[collapsible=icon]:-mt-5 group-data-[collapsible=icon]:opacity-0 focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
+          "flex h-5 shrink-0 items-start rounded-sm text-xs text-sidebar-foreground/70 ring-sidebar-ring outline-hidden transition-[margin,opacity] duration-200 ease-linear group-data-[collapsible=icon]:-mt-5 group-data-[collapsible=icon]:opacity-0 in-data-[focus-style=ring]:focus-visible:ring-2 [&>svg]:size-4 [&>svg]:shrink-0",
           className,
         ),
       },
@@ -891,7 +892,7 @@ function SidebarGroupAction({
     props: mergeProps<"button">(
       {
         className: cn(
-          "absolute top-0 right-2 flex aspect-square w-5 items-center justify-center rounded-sm p-0 text-sidebar-foreground ring-sidebar-ring outline-hidden transition-transform group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 hover:bg-hover hover:text-sidebar-accent-foreground focus-visible:ring-2 md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
+          "absolute top-0 right-2 flex aspect-square w-5 items-center justify-center rounded-sm p-0 text-sidebar-foreground ring-sidebar-ring outline-hidden transition-transform group-data-[collapsible=icon]:hidden after:absolute after:-inset-2 hover:bg-hover hover:text-sidebar-accent-foreground focus-visible:bg-hover focus-visible:text-sidebar-accent-foreground in-data-[focus-style=ring]:focus-visible:bg-transparent in-data-[focus-style=ring]:hover:bg-hover in-data-[focus-style=ring]:focus-visible:ring-2 md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
           className,
         ),
       },
@@ -959,7 +960,7 @@ function SidebarMenuItem({ className, ...props }: React.ComponentProps<"li">) {
 }
 
 const sidebarMenuButtonVariants = cva(
-  "peer/menu-button group/menu-button flex w-full cursor-pointer items-center gap-2 overflow-hidden rounded-sm p-2 text-left text-sm font-medium text-muted-foreground ring-sidebar-ring outline-hidden transition-[width,height,padding,background-color,color,scale] duration-(--duration-fast) ease-(--ease-standard) group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-has-data-[sidebar=menu-badge]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! hover:text-sidebar-accent-foreground focus-visible:ring-2 motion-safe:active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-active:hover:bg-sidebar-accent [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate",
+  "peer/menu-button group/menu-button flex w-full cursor-pointer items-center gap-2 overflow-hidden rounded-sm p-2 text-left text-sm font-medium text-muted-foreground ring-sidebar-ring outline-hidden transition-[width,height,padding,background-color,color,scale] duration-(--duration-fast) ease-(--ease-standard) group-has-data-[sidebar=menu-action]/menu-item:pr-8 group-has-data-[sidebar=menu-badge]/menu-item:pr-8 group-data-[collapsible=icon]:size-8! group-data-[collapsible=icon]:p-2! hover:text-sidebar-accent-foreground focus-visible:text-sidebar-accent-foreground focus-visible:bg-hover in-data-[focus-style=ring]:focus-visible:bg-transparent in-data-[focus-style=ring]:focus-visible:ring-2 motion-safe:active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-open:hover:text-sidebar-accent-foreground data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-active:hover:bg-sidebar-accent [&_svg]:size-4 [&_svg]:shrink-0 [&>span:last-child]:truncate",
   {
     variants: {
       variant: {
@@ -1049,7 +1050,7 @@ function SidebarMenuAction({
     props: mergeProps<"button">(
       {
         className: cn(
-          "absolute top-1.5 right-1 flex aspect-square w-5 items-center justify-center rounded-sm p-0 text-sidebar-foreground ring-sidebar-ring outline-hidden transition-transform group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 after:absolute after:-inset-2 hover:bg-hover hover:text-sidebar-accent-foreground focus-visible:ring-2 md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
+          "absolute top-1.5 right-1 flex aspect-square w-5 items-center justify-center rounded-sm p-0 text-sidebar-foreground ring-sidebar-ring outline-hidden transition-transform group-data-[collapsible=icon]:hidden peer-hover/menu-button:text-sidebar-accent-foreground peer-data-[size=default]/menu-button:top-1.5 peer-data-[size=lg]/menu-button:top-2.5 peer-data-[size=sm]/menu-button:top-1 after:absolute after:-inset-2 hover:bg-hover hover:text-sidebar-accent-foreground focus-visible:bg-hover focus-visible:text-sidebar-accent-foreground in-data-[focus-style=ring]:focus-visible:bg-transparent in-data-[focus-style=ring]:hover:bg-hover in-data-[focus-style=ring]:focus-visible:ring-2 md:after:hidden [&>svg]:size-4 [&>svg]:shrink-0",
           showOnHover &&
             "group-focus-within/menu-item:opacity-100 group-hover/menu-item:opacity-100 peer-data-active/menu-button:text-sidebar-accent-foreground aria-expanded:opacity-100 md:opacity-0",
           className,
@@ -1136,7 +1137,22 @@ function SidebarMenuSubItem({
     <li
       data-slot="sidebar-menu-sub-item"
       data-sidebar="menu-sub-item"
-      className={cn("group/menu-sub-item relative", className)}
+      className={cn(
+        "group/menu-sub-item relative",
+        // Short horizontal stub from the SidebarMenuSub border-l stem.
+        "before:pointer-events-none before:absolute before:top-1/2 before:-left-2.5 before:h-px before:w-2 before:-translate-y-1/2 before:bg-sidebar-border",
+        // Inside a SidebarCollapsibleContent the items blur and fade in as the
+        // panel reveals them. Delay tracks expand speed × row height (h-7 +
+        // gap-1) so late items stay blurred until the clip reaches them;
+        // ending resets delay to 0.
+        "transition-[opacity,filter] duration-(--duration-standard) ease-(--ease-enter) motion-reduce:transition-none",
+        "group-data-[starting-style]/collapsible-panel:opacity-0 group-data-[starting-style]/collapsible-panel:blur-[4px]",
+        "group-data-[ending-style]/collapsible-panel:opacity-0 group-data-[ending-style]/collapsible-panel:blur-[4px] group-data-[ending-style]/collapsible-panel:delay-0! group-data-[ending-style]/collapsible-panel:duration-(--duration-exit) group-data-[ending-style]/collapsible-panel:ease-(--ease-standard)",
+        "[transition-delay:calc((sibling-index()-1)*2rem/var(--collapsible-expand-speed,520px)*1s)]",
+        // Expand-all skips height motion; drop the stagger blur with it.
+        "group-data-[instant]/collapsible:transition-none! group-data-[instant]/collapsible:delay-0!",
+        className,
+      )}
       {...props}
     />
   )
@@ -1158,7 +1174,7 @@ function SidebarMenuSubButton({
     props: mergeProps<"a">(
       {
         className: cn(
-          "flex h-7 min-w-0 -translate-x-px cursor-pointer items-center gap-2 overflow-hidden rounded-sm px-2 font-medium text-muted-foreground ring-sidebar-ring outline-hidden transition-[background-color,color,scale] duration-(--duration-fast) ease-(--ease-standard) group-data-[collapsible=icon]:hidden hover:text-sidebar-accent-foreground focus-visible:ring-2 motion-safe:active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[size=md]:text-sm data-[size=sm]:text-xs data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-active:hover:bg-sidebar-accent [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground",
+          "flex h-7 min-w-0 -translate-x-px cursor-pointer items-center gap-2 overflow-hidden rounded-sm px-2 font-medium text-muted-foreground ring-sidebar-ring outline-hidden transition-[background-color,color,scale] duration-(--duration-fast) ease-(--ease-standard) group-data-[collapsible=icon]:hidden hover:text-sidebar-accent-foreground focus-visible:text-sidebar-accent-foreground focus-visible:bg-hover in-data-[focus-style=ring]:focus-visible:bg-transparent in-data-[focus-style=ring]:focus-visible:ring-2 motion-safe:active:scale-[0.97] disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 data-[size=md]:text-sm data-[size=sm]:text-xs data-active:bg-sidebar-accent data-active:text-sidebar-accent-foreground data-active:hover:bg-sidebar-accent [&>span:last-child]:truncate [&>svg]:size-4 [&>svg]:shrink-0 [&>svg]:text-sidebar-accent-foreground",
           className,
         ),
         "data-fluid-hover-item": "",
@@ -1175,6 +1191,180 @@ function SidebarMenuSubButton({
   })
 }
 
+/**
+ * Tracks which collapsible sections are open, so a toolbar can expand or
+ * collapse all of them. Spread `getProps(id)` onto each `SidebarCollapsible`.
+ * `expandAll` sets `data-instant` for one frame so panels snap open without
+ * height or stagger motion; single-section toggles still animate.
+ */
+function useSidebarSections(
+  ids: readonly string[],
+  defaultOpen: readonly string[] = [],
+) {
+  const [openIds, setOpenIds] = React.useState<ReadonlySet<string>>(
+    () => new Set(defaultOpen),
+  )
+  const [instant, setInstant] = React.useState(false)
+
+  const setOpen = React.useCallback((id: string, open: boolean) => {
+    setOpenIds((prev) => {
+      if (prev.has(id) === open) return prev
+      const next = new Set(prev)
+      if (open) next.add(id)
+      else next.delete(id)
+      return next
+    })
+  }, [])
+
+  const toggle = React.useCallback((id: string) => {
+    setOpenIds((prev) => {
+      const next = new Set(prev)
+      if (!next.delete(id)) next.add(id)
+      return next
+    })
+  }, [])
+
+  const expandAll = React.useCallback(() => {
+    setInstant(true)
+    setOpenIds(new Set(ids))
+  }, [ids])
+
+  const collapseAll = React.useCallback(() => setOpenIds(new Set()), [])
+
+  React.useLayoutEffect(() => {
+    if (!instant) return
+    // Keep `data-instant` through Base UI's open layout pass (zero duration →
+    // snap), then clear so later toggles animate again.
+    const frame = requestAnimationFrame(() => setInstant(false))
+    return () => cancelAnimationFrame(frame)
+  }, [instant])
+
+  const isOpen = React.useCallback((id: string) => openIds.has(id), [openIds])
+
+  const getProps = React.useCallback(
+    (id: string) => ({
+      open: openIds.has(id),
+      onOpenChange: (open: boolean) => setOpen(id, open),
+      ...(instant ? { "data-instant": "" as const } : null),
+    }),
+    [instant, openIds, setOpen],
+  )
+
+  return {
+    openIds,
+    isOpen,
+    setOpen,
+    toggle,
+    expandAll,
+    collapseAll,
+    allOpen: ids.length > 0 && ids.every((id) => openIds.has(id)),
+    allClosed: ids.every((id) => !openIds.has(id)),
+    getProps,
+  }
+}
+
+function SidebarCollapsible({
+  className,
+  ...props
+}: CollapsiblePrimitive.Root.Props) {
+  return (
+    <CollapsiblePrimitive.Root
+      data-slot="sidebar-collapsible"
+      className={cn("group/collapsible", className)}
+      {...props}
+    />
+  )
+}
+
+/** Plus-in-a-square that turns into a minus as the section opens. */
+function SidebarCollapsibleIndicator({
+  className,
+  ...props
+}: React.ComponentProps<"svg">) {
+  return (
+    <svg
+      aria-hidden="true"
+      data-slot="sidebar-collapsible-indicator"
+      viewBox="0 0 16 16"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.25"
+      strokeLinecap="round"
+      className={cn("size-4 shrink-0", className)}
+      {...props}
+    >
+      <rect x="2.5" y="2.5" width="11" height="11" rx="2.5" />
+      <path
+        d="M5.5 8h5"
+        className="opacity-45 transition-opacity duration-(--duration-fast) ease-(--ease-standard) group-hover/collapsible-trigger:opacity-100 motion-reduce:transition-none"
+      />
+      <path
+        d="M8 5.5v5"
+        className="origin-center opacity-45 transition-[opacity,transform] duration-(--duration-standard) ease-(--ease-enter) [transform-box:fill-box] group-hover/collapsible-trigger:opacity-100 group-data-[panel-open]/collapsible-trigger:scale-y-0 motion-reduce:transition-none"
+      />
+    </svg>
+  )
+}
+
+function SidebarCollapsibleTrigger({
+  className,
+  children,
+  size = "default",
+  ...props
+}: CollapsiblePrimitive.Trigger.Props &
+  Pick<VariantProps<typeof sidebarMenuButtonVariants>, "size">) {
+  return (
+    <CollapsiblePrimitive.Trigger
+      data-slot="sidebar-collapsible-trigger"
+      data-fluid-hover-item=""
+      className={cn(
+        sidebarMenuButtonVariants({ size }),
+        // Press scale pivots from the +/- square (p-2 + half of size-4).
+        "origin-[1rem_50%] group/collapsible-trigger",
+        className,
+      )}
+      {...props}
+    >
+      <SidebarCollapsibleIndicator />
+      <span className="min-w-0 flex-1 truncate">{children}</span>
+    </CollapsiblePrimitive.Trigger>
+  )
+}
+
+/**
+ * The animated panel. Open duration scales with `--collapsible-panel-height`
+ * at `--collapsible-expand-speed` (520px/s, floored at `--duration-standard`)
+ * so large groups keep the same expand rate as short ones. Close stays on
+ * `--duration-exit`. Items inside a `SidebarMenuSubItem` blur and fade as the
+ * clip reaches them. `data-instant` on the parent `SidebarCollapsible` (set by
+ * `expandAll`) forces zero duration so Base UI snaps the panel open. Put a
+ * `SidebarMenuSub` (or any list of `SidebarMenuSubItem`s) inside.
+ */
+function SidebarCollapsibleContent({
+  className,
+  ...props
+}: CollapsiblePrimitive.Panel.Props) {
+  return (
+    <CollapsiblePrimitive.Panel
+      data-slot="sidebar-collapsible-content"
+      className={cn(
+        "group/collapsible-panel h-(--collapsible-panel-height) overflow-hidden [--collapsible-expand-speed:520px]",
+        // Token first: if the height var is temporarily `auto`, the max() calc
+        // is invalid and this still applies.
+        "motion-safe:transition-[height] motion-safe:duration-(--duration-standard) motion-safe:ease-(--ease-enter)",
+        "motion-safe:[transition-duration:max(var(--duration-standard),calc(var(--collapsible-panel-height)/var(--collapsible-expand-speed)*1s))]",
+        "data-[starting-style]:h-0",
+        "data-[ending-style]:h-0 motion-safe:data-[ending-style]:duration-(--duration-exit) motion-safe:data-[ending-style]:ease-(--ease-standard)",
+        // Zero duration so Base UI's getAnimationType treats the open as
+        // `none` and skips the height transition (used by expand-all).
+        "group-data-[instant]/collapsible:duration-0!",
+        className,
+      )}
+      {...props}
+    />
+  )
+}
+
 export type { SidebarResize }
 
 export {
@@ -1183,6 +1373,10 @@ export {
   sidebarSampleWeights,
   sidebarWidthDensity,
   Sidebar,
+  SidebarCollapsible,
+  SidebarCollapsibleContent,
+  SidebarCollapsibleIndicator,
+  SidebarCollapsibleTrigger,
   SidebarContent,
   SidebarFooter,
   SidebarGroup,
@@ -1206,4 +1400,5 @@ export {
   SidebarSeparator,
   SidebarTrigger,
   useSidebar,
+  useSidebarSections,
 }

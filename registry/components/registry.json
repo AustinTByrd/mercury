@@ -2,26 +2,25 @@
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "items": [
     {
-      "name": "prometheus-provider",
+      "name": "mercury-provider",
       "type": "registry:component",
-      "title": "Prometheus Provider",
-      "description": "App provider for Prometheus. Supplies isMobile, next-themes, size/shape ladders, TooltipProvider, and SurfaceProvider (substrate 1) once at the root. Use usePrometheus() instead of adding a second breakpoint hook beside every dialog or menu.",
-      "dependencies": [
-        "next-themes"
-      ],
+      "title": "Mercury Provider",
+      "description": "App provider for Mercury. Supplies isMobile, light/dark theme (Activity-safe), size/shape/focus ladders, TooltipProvider, and SurfaceProvider (substrate 1) once at the root. Use useMercury() instead of adding a second breakpoint hook beside every dialog or menu. Import useTheme from @/lib/theme-mode.",
       "registryDependencies": [
-        "AustinTByrd/prometheus/tooltip",
-        "AustinTByrd/prometheus/elevated",
-        "AustinTByrd/prometheus/breakpoints",
-        "AustinTByrd/prometheus/theme",
-        "AustinTByrd/prometheus/size-context",
-        "AustinTByrd/prometheus/shape-context"
+        "AustinTByrd/mercury/tooltip",
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/breakpoints",
+        "AustinTByrd/mercury/theme",
+        "AustinTByrd/mercury/theme-mode",
+        "AustinTByrd/mercury/size-context",
+        "AustinTByrd/mercury/shape-context",
+        "AustinTByrd/mercury/focus-context"
       ],
       "files": [
         {
-          "path": "prometheus-provider.tsx",
+          "path": "mercury-provider.tsx",
           "type": "registry:component",
-          "target": "components/prometheus-provider.tsx"
+          "target": "components/mercury-provider.tsx"
         }
       ]
     }

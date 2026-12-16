@@ -1,4 +1,4 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
 "use client"
 
 import * as React from "react"
@@ -216,12 +216,12 @@ function AccordionTrigger({
         "group/accordion-trigger relative isolate flex w-full flex-1 cursor-pointer items-center justify-between gap-4 text-left text-base font-medium text-foreground outline-none select-none transition-colors duration-(--duration-fast) ease-(--ease-standard) disabled:pointer-events-none disabled:opacity-50",
         variant === "default" && [
           "py-4",
-          "before:pointer-events-none before:absolute before:-inset-x-2.5 before:inset-y-1.5 before:-z-10 before:rounded-sm before:bg-hover-light before:opacity-0 before:transition-opacity before:duration-(--duration-fast) before:ease-(--ease-standard) hover:before:opacity-100",
-          "focus-visible:rounded-xs focus-visible:ring-2 focus-visible:ring-ring",
+          "before:pointer-events-none before:absolute before:-inset-x-2.5 before:inset-y-1.5 before:-z-10 before:rounded-sm before:bg-hover-light before:opacity-0 before:transition-opacity before:duration-(--duration-fast) before:ease-(--ease-standard) hover:before:opacity-100 focus-visible:before:opacity-100 in-data-[focus-style=ring]:focus-visible:before:opacity-0 in-data-[focus-style=ring]:hover:before:opacity-100",
+          "focus-visible:rounded-xs in-data-[focus-style=ring]:focus-visible:ring-2 in-data-[focus-style=ring]:focus-visible:ring-ring",
         ],
         (variant === "contained" || variant === "separated") && [
-          "px-5 py-4 hover:bg-hover-light",
-          "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring",
+          "px-5 py-4 hover:bg-hover-light focus-visible:bg-hover-light in-data-[focus-style=ring]:focus-visible:bg-transparent in-data-[focus-style=ring]:hover:bg-hover-light",
+          "in-data-[focus-style=ring]:focus-visible:ring-2 in-data-[focus-style=ring]:focus-visible:ring-inset in-data-[focus-style=ring]:focus-visible:ring-ring",
         ],
         className,
       )}
@@ -269,11 +269,13 @@ function AccordionPanel({
     <AccordionPrimitive.Panel
       data-slot="accordion-panel"
       className={cn(
-        "h-(--accordion-panel-height) overflow-hidden text-sm text-muted-foreground",
+        // Clip only while the height animates; once open, let focus rings,
+        // shadows, and popups from panel content overflow the panel box.
+        "h-(--accordion-panel-height) text-sm text-muted-foreground",
         "motion-safe:transition-[height,opacity] motion-safe:duration-(--duration-standard) motion-safe:ease-(--ease-enter)",
         "motion-reduce:transition-none",
-        "data-[starting-style]:h-0 data-[starting-style]:opacity-0",
-        "data-[ending-style]:h-0 data-[ending-style]:opacity-0",
+        "data-[starting-style]:h-0 data-[starting-style]:overflow-hidden data-[starting-style]:opacity-0",
+        "data-[ending-style]:h-0 data-[ending-style]:overflow-hidden data-[ending-style]:opacity-0",
         className,
       )}
       {...props}

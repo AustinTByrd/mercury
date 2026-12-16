@@ -24,7 +24,7 @@ const ACCORDION_ITEMS = [
   {
     value: "tokens",
     title: "Does each component work without copying globals.css?",
-    body: "Yes. Every registry item declares its token dependencies in cssVars and depends on AustinTByrd/prometheus/theme, so hover fills, elevation surfaces, and motion timings resolve on install.",
+    body: "Yes. Every registry item declares its token dependencies in cssVars and depends on AustinTByrd/mercury/theme, so hover fills, elevation surfaces, and motion timings resolve on install.",
   },
   {
     value: "find-in-page",

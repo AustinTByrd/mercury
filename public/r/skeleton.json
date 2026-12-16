@@ -2,17 +2,17 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "skeleton",
   "title": "Skeleton",
-  "description": "Skullet skeletons in Prometheus tokens. Wrap the loaded view; the skeleton is measured from it, so nothing moves when the data lands.",
+  "description": "Skullet skeletons in Mercury tokens. Wrap the loaded view; the skeleton is measured from it, so nothing moves when the data lands.",
   "dependencies": [
     "skullet"
   ],
   "registryDependencies": [
-    "AustinTByrd/prometheus/theme"
+    "AustinTByrd/mercury/theme"
   ],
   "files": [
     {
       "path": "registry/ui/skeleton.tsx",
-      "content": "// @prometheus 0.2.0\nexport {\n  Skeleton,\n  SkeletonBox,\n  SkeletonSuspense,\n  SkulletProvider,\n  type SkeletonBoxProps,\n  type SkeletonProps,\n  type SkeletonSuspenseProps,\n} from \"skullet/react\"\n",
+      "content": "// @mercury 0.3.0\nexport {\n  Skeleton,\n  SkeletonBox,\n  SkeletonSuspense,\n  SkulletProvider,\n  type SkeletonBoxProps,\n  type SkeletonProps,\n  type SkeletonSuspenseProps,\n} from \"skullet/react\"\n",
       "type": "registry:ui",
       "target": "components/ui/skeleton.tsx"
     }

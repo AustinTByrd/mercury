@@ -6,7 +6,7 @@
   "files": [
     {
       "path": "registry/lib/omit.ts",
-      "content": "// @prometheus 0.2.0\n\n/** Shallow copy of `object` without `keys`. */\nexport function omit<T extends object, K extends keyof T>(\n  object: T,\n  keys: readonly K[]\n): Omit<T, K> {\n  const rest = { ...object }\n  for (const key of keys) delete rest[key]\n  return rest\n}\n",
+      "content": "// @mercury 0.3.0\n\n/** Shallow copy of `object` without `keys`. */\nexport function omit<T extends object, K extends keyof T>(\n  object: T,\n  keys: readonly K[]\n): Omit<T, K> {\n  const rest = { ...object }\n  for (const key of keys) delete rest[key]\n  return rest\n}\n",
       "type": "registry:lib",
       "target": "lib/omit.ts"
     }

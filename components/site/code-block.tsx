@@ -1,3 +1,4 @@
+import { highlightCode } from "@/lib/highlight-code"
 import { cn } from "@/lib/utils"
 
 export function CodeBlock({
@@ -10,11 +11,10 @@ export function CodeBlock({
   return (
     <pre
       className={cn(
-        "overflow-x-auto whitespace-pre rounded-lg bg-surface-2 px-4 py-3 font-mono text-xs text-foreground/80",
-        className
+        "code-block overflow-x-auto whitespace-pre rounded-xl bg-surface-2 px-4 py-3.5 font-mono text-[13px] leading-5 text-foreground shadow-surface-1",
+        className,
       )}
-    >
-      {children}
-    </pre>
+      dangerouslySetInnerHTML={{ __html: highlightCode(children) }}
+    />
   )
 }

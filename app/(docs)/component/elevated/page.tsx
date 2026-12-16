@@ -10,7 +10,6 @@ import {
   SurfacesElevatedDemo,
   SurfacesInviteDemo,
   SurfacesLevelsDemo,
-  SurfacesProblemDemo,
   SurfacesSubstrateDemo,
   SurfacesTokensDemo,
 } from "@/app/demos/surfaces-docs"
@@ -22,10 +21,10 @@ import {
   DocsTable,
 } from "@/components/site/docs-article"
 import { ATTENTION_LAYERS } from "@/lib/attention-layers"
-import { getCatalogItem } from "@/lib/catalog"
+import { getCatalogItem, installCommand } from "@/lib/catalog"
 
 export const metadata: Metadata = {
-  title: "Surfaces — Prometheus",
+  title: "Surfaces — Mercury",
   description:
     "Eight nested surface levels and layering rules. Overlays read their substrate, lift in light and dark mode, and guide attention across canvas, tooltips, drawers, and modal dialogs.",
 }
@@ -51,11 +50,7 @@ const toc = [
       { id: "attention-explorer", title: "Guiding attention" },
     ],
   },
-  {
-    id: "examples",
-    title: "Examples",
-    items: [{ id: "invite-dialog", title: "Invite dialog" }],
-  },
+  { id: "invite-dialog", title: "Invite dialog" },
 ]
 
 export default function SurfacesPage() {
@@ -63,7 +58,7 @@ export default function SurfacesPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={toc}>
+    <DocsArticle install={installCommand(item.slug)} lede={item.description} title={item.title} toc={toc}>
       <DocsSection id="problem" title="The problem">
         <DocsProse>
           Light mode uses shadow behind white surfaces to show elevation. Dark
@@ -71,22 +66,15 @@ export default function SurfacesPage() {
         </DocsProse>
         <DocsProse>
           Traditional components ship a fixed background. A dropdown often lands
-          on the same color as the dialog it sits in. That makes your interface
-          look like this:
+          on the same color as the dialog it sits in.
         </DocsProse>
-        <SurfacesProblemDemo />
       </DocsSection>
       <DocsSection id="solution" title="The solution">
-        <DocsProse>
-          Three pieces: tokens, substrate context, and the primitive.
-        </DocsProse>
-
         <div className="flex flex-col gap-10">
           <DocsSubsection id="tokens" title="Tokens">
             <DocsProse>
-              Eight bg/shadow pairs. Light mode flattens to white after step 2
-              (shadow alone carries elevation). Dark mode keeps adding lighter
-              fills plus a layered shadow recipe.
+              Surface-1 is the canvas: a border, no shadow. Elevation starts at
+              2. Light mode stays white after that. Dark mode keeps lightening.
             </DocsProse>
             <SurfacesTokensDemo />
           </DocsSubsection>
@@ -122,10 +110,8 @@ export default function SurfacesPage() {
 
       <DocsSection id="attention" title="Attention and focus">
         <DocsProse>
-          Elevation does more than keep nested panels legible — it decides how
-          much of the page gives way. Each step up the stack trades background
-          context for focus, from an undimmed hover hint to a side-by-side
-          drawer to a modal dialog behind a scrim.
+          Each step trades background for focus: an undimmed hint, a drawer
+          beside the page, a modal behind a scrim.
         </DocsProse>
 
         <div className="flex flex-col gap-10">
@@ -168,14 +154,6 @@ export default function SurfacesPage() {
           </DocsSubsection>
 
           <DocsSubsection id="attention-explorer" title="Guiding attention">
-            <DocsProse>
-              Step through the layers below or click directly inside the
-              workspace. Hover hints leave the canvas untouched. A non-modal
-              drawer shifts and softens the page beside it so you can still
-              switch items, while nested controls inside the drawer climb
-              another two steps. A modal dialog puts a scrim over everything
-              behind it and traps focus until dismissed.
-            </DocsProse>
             <AttentionExplorerDemo />
             <DocsProse>
               Under <code>prefers-reduced-motion</code>, every layer keeps its
@@ -187,14 +165,12 @@ export default function SurfacesPage() {
         </div>
       </DocsSection>
 
-      <DocsSection id="examples" title="Examples">
-        <DocsSubsection id="invite-dialog" title="Invite dialog">
-          <DocsProse>
-            Dialog at surface 5, role picker at surface 7 — no props passed
-            between them.
-          </DocsProse>
-          <SurfacesInviteDemo />
-        </DocsSubsection>
+      <DocsSection id="invite-dialog" title="Invite dialog">
+        <DocsProse>
+          Dialog at surface 5, role picker at surface 7 — no props passed
+          between them.
+        </DocsProse>
+        <SurfacesInviteDemo />
       </DocsSection>
     </DocsArticle>
   )

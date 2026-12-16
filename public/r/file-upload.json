@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-upload",
+  "title": "File upload",
+  "description": "Thin file input: styled label, hidden input, optional drag-and-drop, and selected filename. Pair with FormField for forms.",
+  "dependencies": [
+    "@heroicons/react"
+  ],
+  "registryDependencies": [
+    "utils",
+    "AustinTByrd/mercury/button",
+    "AustinTByrd/mercury/theme"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/file-upload.tsx",
+      "content": "// @mercury 0.3.0\n\"use client\"\n\nimport * as React from \"react\"\nimport { ArrowUpTrayIcon, DocumentIcon } from \"@heroicons/react/16/solid\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { cn } from \"@/lib/utils\"\n\ntype FileUploadProps = Omit<\n  React.ComponentProps<\"input\">,\n  \"type\" | \"value\" | \"onChange\"\n> & {\n  value?: FileList | null\n  onValueChange?: (files: FileList | null) => void\n  label?: React.ReactNode\n  hint?: React.ReactNode\n  className?: string\n}\n\nfunction FileUpload({\n  id: idProp,\n  className,\n  label = \"Upload a file\",\n  hint = \"Drop a file here, or browse\",\n  value,\n  onValueChange,\n  disabled,\n  multiple,\n  accept,\n  ...props\n}: FileUploadProps) {\n  const generatedId = React.useId()\n  const id = idProp ?? generatedId\n  const inputRef = React.useRef<HTMLInputElement>(null)\n  const [dragging, setDragging] = React.useState(false)\n  const [files, setFiles] = React.useState<FileList | null>(value ?? null)\n  const current = value === undefined ? files : value\n\n  const assign = (next: FileList | null) => {\n    if (value === undefined) setFiles(next)\n    onValueChange?.(next)\n  }\n\n  const names = current\n    ? Array.from(current)\n        .map((file) => file.name)\n        .join(\", \")\n    : null\n\n  return (\n    <div data-slot=\"file-upload\" className={cn(\"flex flex-col gap-2\", className)}>\n      <label\n        htmlFor={id}\n        data-dragging={dragging || undefined}\n        data-disabled={disabled || undefined}\n        className={cn(\n          \"flex cursor-pointer flex-col items-center justify-center gap-2 rounded-sm border border-dashed border-input bg-transparent px-4 py-8 text-center transition-colors\",\n          \"hover:bg-hover data-dragging:border-ring data-dragging:bg-hover\",\n          \"data-disabled:pointer-events-none data-disabled:opacity-50\",\n          \"focus-within:border-foreground/20 focus-within:bg-hover in-data-[focus-style=ring]:focus-within:border-ring in-data-[focus-style=ring]:focus-within:bg-transparent in-data-[focus-style=ring]:hover:bg-hover in-data-[focus-style=ring]:focus-within:ring-3 in-data-[focus-style=ring]:focus-within:ring-ring/50\"\n        )}\n        onDragEnter={(event) => {\n          event.preventDefault()\n          if (!disabled) setDragging(true)\n        }}\n        onDragOver={(event) => event.preventDefault()}\n        onDragLeave={(event) => {\n          event.preventDefault()\n          setDragging(false)\n        }}\n        onDrop={(event) => {\n          event.preventDefault()\n          setDragging(false)\n          if (disabled) return\n          assign(event.dataTransfer.files.length ? event.dataTransfer.files : null)\n        }}\n      >\n        <ArrowUpTrayIcon className=\"size-5 text-muted-foreground\" />\n        <div className=\"flex flex-col gap-0.5\">\n          <span className=\"text-sm font-medium text-foreground\">{label}</span>\n          <span className=\"text-xs text-muted-foreground\">{hint}</span>\n        </div>\n        <input\n          {...props}\n          ref={inputRef}\n          id={id}\n          type=\"file\"\n          accept={accept}\n          multiple={multiple}\n          disabled={disabled}\n          className=\"sr-only\"\n          onChange={(event) => assign(event.target.files)}\n        />\n      </label>\n      {names ? (\n        <div className=\"flex items-center gap-2 text-sm text-muted-foreground\">\n          <DocumentIcon className=\"size-4 shrink-0\" />\n          <span className=\"min-w-0 truncate\">{names}</span>\n          <Button\n            type=\"button\"\n            variant=\"ghost\"\n            size=\"sm\"\n            className=\"ml-auto\"\n            disabled={disabled}\n            onClick={() => {\n              assign(null)\n              if (inputRef.current) inputRef.current.value = \"\"\n            }}\n          >\n            Clear\n          </Button>\n        </div>\n      ) : null}\n    </div>\n  )\n}\n\nexport { FileUpload }\n",
+      "type": "registry:ui",
+      "target": "components/ui/file-upload.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

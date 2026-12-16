@@ -8,9 +8,9 @@ import {
 } from "@/components/site/docs-article"
 
 export const metadata: Metadata = {
-  title: "Showcase — Prometheus",
+  title: "Showcase — Mercury",
   description:
-    "A gallery of Prometheus components in short, interactive compositions.",
+    "A gallery of Mercury components in short, interactive compositions.",
 }
 
 const toc = [

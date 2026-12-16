@@ -1,6 +1,11 @@
-export const OWNER_REPO = "AustinTByrd/prometheus"
+export const OWNER_REPO = "AustinTByrd/mercury"
 
-export const categories = ["System", "Components", "Data display"] as const
+export const categories = [
+  "System",
+  "Components",
+  "Blocks",
+  "Data display",
+] as const
 
 export type CatalogCategory = (typeof categories)[number]
 
@@ -11,6 +16,8 @@ export type CatalogItem = {
   category: CatalogCategory
   /** Registry item to install when the docs slug is a page, not a package. */
   registry?: string
+  /** Omit from the docs sidebar (the page and llms.txt entry still exist). Use while a page has no real content. */
+  hideFromNav?: boolean
 }
 
 export type DocsNavItem = {
@@ -28,10 +35,14 @@ export type TocItem = {
 /** Registry items that have a dedicated docs page instead of `/component/[slug]`. */
 export const dedicatedSlugs = new Set([
   "elevated",
-  "smooth-corners",
   "motion",
   "fluid-hover",
+  "scroll-fade",
   "accordion",
+  "alert",
+  "combobox",
+  "pagination",
+  "progress",
   "faq",
   "list",
   "button",
@@ -40,6 +51,7 @@ export const dedicatedSlugs = new Set([
   "checkbox-group",
   "switch",
   "radio-group",
+  "select",
   "input",
   "textarea",
   "table",
@@ -51,6 +63,7 @@ export const dedicatedSlugs = new Set([
   "highlight",
   "tooltip",
   "toast",
+  "feedback-pop",
   "lightbox",
   "menu",
   "popover",
@@ -61,298 +74,328 @@ export const dedicatedSlugs = new Set([
   "badge",
   "avatar",
   "card",
+  "date-picker",
+  "file-upload",
   "data-foundations",
   "sheet",
+  "dialog",
+  "drawer",
   "sidebar",
 ])
 
 export const catalog: CatalogItem[] = [
   {
-    slug: "app-shell",
-    title: "App Shell",
-    description:
-      "Sidebar, top bar, scrolling main, and a one-row footer. App screens start here. The root layout stays fonts and PrometheusProvider.",
-    category: "System",
-  },
-  {
     slug: "fluid-hover",
     title: "Fluid Hover",
     description:
-      "One highlight that glides from item to item under the pointer instead of blinking between them. List, Sidebar, Checkbox group, and Radio group already use it.",
+      "One highlight that glides between items instead of blinking.",
+    category: "System",
+  },
+  {
+    slug: "scroll-fade",
+    title: "Scroll Fade",
+    description:
+      "Mask only the overflow edge that still has content behind it.",
     category: "System",
   },
   {
     slug: "motion",
     title: "Motion",
     description:
-      "Shared durations, easing, and the height spring. Import these instead of inventing a second curve.",
-    category: "System",
-  },
-  {
-    slug: "prometheus-provider",
-    title: "Prometheus Provider",
-    description:
-      "App provider for isMobile, theme, tooltips, and the surface ladder. Wrap the root instead of adding a breakpoint hook beside every overlay.",
-    category: "System",
-  },
-  {
-    slug: "smooth-corners",
-    title: "Smooth Corners",
-    description:
-      "Lisse squircles aligned to Prometheus radius tokens (smoothing 1). Elevated and overlays already use them; reach for useCornerRef on custom panels and Base UI popups. Pill and circle stay CSS rounded-full.",
+      "Import durations, easing, and the height spring instead of inventing a second curve.",
     category: "System",
   },
   {
     slug: "elevated",
     title: "Surfaces",
     description:
-      "Eight nested surface levels. Overlays read their substrate and lift so dialogs and menus stay visible in light and dark mode. Panels use Lisse smooth corners by default.",
+      "Overlays read their substrate and lift. Surface-1 is the canvas; elevation starts at 2.",
     category: "System",
   },
   {
     slug: "theme",
     title: "Theme",
     description:
-      "Portable extension tokens derived from the host theme. Ships hover washes and Tailwind bridges so components work without this app’s globals.css.",
+      "Hover washes and Tailwind bridges derived from the host theme.",
     category: "System",
+    hideFromNav: true,
   },
   {
     slug: "accordion",
     title: "Accordion",
     description:
-      "Base UI accordion with single or multi-expand, smooth height and indicator motion, keyboard navigation, and hidden=\"until-found\" enabled by default so browser find-in-page opens matching answers.",
+      "Find-in-page opens a matching answer. Single or multi-expand.",
+    category: "Components",
+  },
+  {
+    slug: "alert",
+    title: "Alert",
+    description: "An inline banner. Not a full-page Error state.",
     category: "Components",
   },
   {
     slug: "button",
     title: "Button",
     description:
-      "Base UI button on Prometheus tokens: an elevated default plus five fallback variants, control-height sizes, inline icons, and the shared focus ring.",
-    category: "Components",
-  },
-  {
-    slug: "card",
-    title: "Card",
-    description:
-      "Composable elevated Card primitives and layout blocks: a macOS history-deck CardStack with configurable depth, cycling, and spring fan-out, plus CardGrid, CardBento, CardSplit, and CardMetric.",
+      "An elevated default. Primary is the one action a view is about.",
     category: "Components",
   },
   {
     slug: "checkbox",
     title: "Checkbox",
     description:
-      "A hairline square. Checked, it fills with foreground and a surface-colored Heroicons check. Pair with Field.",
+      "A hairline square that fills with foreground and a surface-colored check.",
     category: "Components",
   },
   {
     slug: "checkbox-group",
     title: "Checkbox group",
     description:
-      "Checkbox rows with Fluid Hover and contiguous selections that merge into one background. Each row uses a filled check.",
+      "Contiguous selections merge into one Fluid Hover background.",
+    category: "Components",
+  },
+  {
+    slug: "date-picker",
+    title: "Date picker",
+    description: "A popover day field, plus Calendar for a custom layout.",
+    category: "Components",
+  },
+  {
+    slug: "combobox",
+    title: "Combobox",
+    description: "A searchable select that lifts two surface steps.",
     category: "Components",
   },
   {
     slug: "dialog",
     title: "Dialog",
-    description:
-      "Base UI dialog that lifts four surface steps off its substrate and uses Lisse smooth corners.",
+    description: "A modal that lifts four surface steps.",
     category: "Components",
   },
   {
     slug: "drawer",
     title: "Drawer",
-    description:
-      "Base UI drawer that lifts on the same surface ladder as Dialog, with smooth corners on the free edge.",
-    category: "Components",
-  },
-  {
-    slug: "empty",
-    title: "Empty",
-    description:
-      "Static empty views and composable fix-flow takeovers that move from idle through loading, syncing, and success into the revealed content.",
-    category: "Components",
-  },
-  {
-    slug: "error",
-    title: "Error",
-    description:
-      "Error state with an icon slot, a title, one sentence, and actions.",
-    category: "Components",
-  },
-  {
-    slug: "faq",
-    title: "FAQ",
-    description:
-      "Composable Q/A FAQ block built on Accordion with hairline, contained, and separated framing, category tabs or grouped sections, and find-in-page expansion.",
-    category: "Components",
-  },
-  {
-    slug: "form",
-    title: "Form",
-    description:
-      "react-hook-form and zod. Field errors, a root error, and a submit button that shows Spinner while pending.",
+    description: "A swipe panel on the same surface ladder as Dialog.",
     category: "Components",
   },
   {
     slug: "highlight",
     title: "Highlight",
     description:
-      "Inline SVG text highlights behind prose or display copy: marker, brush, underline, and circle variants. Isolated stacking keeps marks above parent backgrounds, wraps across lines, and draws in while respecting reduced motion.",
+      "Inline SVG marks — marker, brush, underline, circle — that wrap with the text.",
     category: "Components",
   },
   {
     slug: "input",
     title: "Input",
     description:
-      "Base UI text input on Prometheus tokens: a bordered default or a filled muted wash, control-height sizes, start and end slots, a pending check, and invalid, read-only, and disabled states. Form wires it up as FormInput.",
-    category: "Components",
-  },
-  {
-    slug: "lightbox",
-    title: "Lightbox",
-    description:
-      "ramka lightbox on Prometheus tokens: a morph from the thumbnail, swipe, pinch to zoom, pull to dismiss, and Button controls, plus a gallery that builds the whole viewer from an array of images.",
+      "A bordered or filled field at control height, with start and end slots.",
     category: "Components",
   },
   {
     slug: "list",
     title: "List",
-    description:
-      "Rows of links between hairline rules, with a title on the left and a detail on the right. One Fluid Hover fill glides from row to row.",
+    description: "Link rows with one Fluid Hover fill that glides between them.",
     category: "Components",
   },
   {
     slug: "menu",
     title: "Menu",
     description:
-      "Base UI menu that lifts two surface steps off its substrate, with Lisse smooth corners, radio and checkbox items, and nested submenus.",
+      "Actions that lift two surface steps, including radio, checkbox, and submenus.",
+    category: "Components",
+  },
+  {
+    slug: "pagination",
+    title: "Pagination",
+    description: "Previous, next, and page links on ghost buttons.",
     category: "Components",
   },
   {
     slug: "popover",
     title: "Popover",
     description:
-      "Base UI popover that lifts two surface steps off its substrate, with Lisse smooth corners, hover-or-click source-chip preview cards, and anchored interactive panels.",
+      "An anchored panel that lifts two surface steps, including hover-or-click source chips.",
+    category: "Components",
+  },
+  {
+    slug: "progress",
+    title: "Progress",
+    description: "A determinate bar with a label and a formatted value.",
     category: "Components",
   },
   {
     slug: "radio-group",
     title: "Radio group",
     description:
-      "Radio rows styled like Checkbox group: Fluid Hover, a muted selection fill, and a filled control with a surface-colored dot. One option at a time.",
+      "One option at a time, with the same Fluid Hover rows as Checkbox group.",
     category: "Components",
   },
   {
     slug: "select",
     title: "Select",
     description:
-      "Base UI select whose menu lifts two surface steps off its substrate, so it stays visible inside a dialog.",
+      "One option, no search. The menu lifts two steps so it stays visible in a dialog.",
     category: "Components",
   },
   {
     slug: "sheet",
     title: "Sheet",
     description:
-      "Base UI sheet that lifts four surface steps off its substrate, inset 8px from the window edge with smooth corners all round and an optional cursor-following drag handle.",
+      "Side detail that lifts four steps, inset 8px, with an optional drag handle.",
     category: "Components",
   },
   {
     slug: "sidebar",
     title: "Sidebar",
     description:
-      "Collapsible sidebar that follows usePrometheus().isMobile and becomes a sheet on a narrow viewport. Drag the rail to resize: open to one fixed width, or learn the width you keep choosing and snap to it. Prefer App Shell for the app frame.",
+      "Becomes a sheet below breakpoints.md. Default resize to none.",
     category: "Components",
   },
   {
     slug: "skeleton",
     title: "Skeleton",
     description:
-      "Skullet skeletons in Prometheus tokens. Wrap the loaded view; the skeleton is measured from it, so nothing moves when the data lands.",
+      "Page loading measured from the loaded view, so nothing moves when data lands.",
     category: "Components",
   },
   {
     slug: "slider",
     title: "Slider",
     description:
-      "One slider, two ladder steps: the default step's pip/scrubber design, and the compact step's dense design with track fill, range mode, and value display.",
+      "A pip scrubber by default. The compact step adds track fill, range, and a value.",
     category: "Components",
   },
   {
     slug: "switch",
     title: "Switch",
     description:
-      "A labeled toggle. The thumb stretches on hover and press, springs across the track, and can be dragged past the midpoint to flip.",
+      "A thumb that stretches, springs across the track, and flips past the midpoint.",
     category: "Components",
   },
   {
     slug: "table",
     title: "Table",
-    description:
-      "TanStack Table and Virtual, with cells that split, stretch, and snap as the container widens. Merged values strain toward their column, then click into place.",
+    description: "Cells split, stretch, and snap as the container widens.",
     category: "Components",
   },
   {
     slug: "tabs",
     title: "Tabs",
     description:
-      "Horizontal pill tabs with a raised default-button selection indicator, gliding hover wash, optional active-label collapse, and manual keyboard activation.",
+      "A raised selection pill that glides, with manual keyboard activation.",
     category: "Components",
   },
   {
     slug: "textarea",
     title: "Textarea",
-    description:
-      "Multi-line text field on the Input tokens: grows with the text between rows and maxRows, a character or word count, an optional grab handle, and invalid, read-only, and disabled states. Form wires it up as FormTextarea.",
+    description: "Grows with the text between rows and maxRows.",
     category: "Components",
   },
   {
     slug: "toggle-button",
     title: "Toggle button",
-    description:
-      "Base UI toggle on the default Button: raised when off, flat on a muted fill when selected. Control-height sizes, inline icons, and a group for single or multiple selection.",
+    description: "Raised when off, flat on a muted fill when selected.",
     category: "Components",
   },
   {
     slug: "tooltip",
     title: "Tooltip",
     description:
-      "Base UI tooltip that lifts two surface steps off its substrate, with Lisse smooth corners, collision-aware positioning, and composable parts for custom layouts.",
+      "A read-only label that lifts two surface steps. Never put a control inside it.",
     category: "Components",
   },
   {
     slug: "toast",
     title: "Toast",
     description:
-      "Base UI toast stack on the surface ladder: a deck that fans out on hover, four variants, optional description, action, and dismiss, swipe to close, and a live region screen readers announce.",
+      "A deck that fans out on hover and announces itself to screen readers.",
+    category: "Components",
+  },
+  {
+    slug: "feedback-pop",
+    title: "Feedback pop",
+    description:
+      "Bare text or icon at the click — rise floats away; bounce springs in and out.",
     category: "Components",
   },
   {
     slug: "avatar",
     title: "Avatar",
     description:
-      "Image or initials avatar and a see-through AvatarStack. Every dimension derives from --avatar-size, and stacked neighbours are cut with a real CSS mask so any background shows through the gaps.",
+      "Image or initials, and a stack whose gaps are a real CSS mask.",
     category: "Components",
+  },
+  {
+    slug: "app-shell",
+    title: "App Shell",
+    description: "Sidebar, top bar, scrolling main, and a one-row footer.",
+    category: "Blocks",
+  },
+  {
+    slug: "card",
+    title: "Card",
+    description:
+      "Card and CardGrid for everyday layouts. Stack, bento, split, and metric are advanced.",
+    category: "Blocks",
+  },
+  {
+    slug: "empty",
+    title: "Empty",
+    description:
+      "A static empty view. EmptyState is only an onboarding or fix-flow takeover.",
+    category: "Blocks",
+  },
+  {
+    slug: "error",
+    title: "Error",
+    description: "A failed view: icon, title, one sentence, and actions.",
+    category: "Blocks",
+  },
+  {
+    slug: "faq",
+    title: "FAQ",
+    description: "Questions on Accordion. A la carte, not in the starter.",
+    category: "Blocks",
+  },
+  {
+    slug: "file-upload",
+    title: "File upload",
+    description: "A styled file input with optional drag-and-drop.",
+    category: "Blocks",
+  },
+  {
+    slug: "form",
+    title: "Form",
+    description:
+      "Zod field errors, a root error, and a submit button that spins while pending.",
+    category: "Blocks",
+  },
+  {
+    slug: "lightbox",
+    title: "Lightbox",
+    description: "A gallery that morphs from the thumbnail. A la carte.",
+    category: "Blocks",
   },
   {
     slug: "data-foundations",
     title: "Data Foundations",
     description:
-      "Six pastels for charts, in an order that keeps neighbouring series apart under protanopia, deuteranopia, and tritanopia, with the pairs to keep apart.",
+      "Six pastels ordered so neighboring series stay apart under color-vision deficiency.",
     category: "Data display",
     registry: "chart-palette",
   },
   {
     slug: "badge",
     title: "Badge",
-    description:
-      "Soft pill labels on the Data Foundations pastel palette, plus a neutral muted default. A translucent tint sits over the local surface so the wash stays stable on any parent.",
+    description: "Soft pastel pills, or a muted default when color is omitted.",
     category: "Data display",
   },
   {
     slug: "bar-chart",
     title: "Bar chart",
     description:
-      "A standard bar chart on a hairline grid, one bar per category, with an optional insight under the title. Cards use Elevated (Lisse corners and surface shadow). Pastel fills with a deeper stroke, and a value tag on hover.",
+      "One bar per category on a hairline grid, with a value tag on hover.",
     category: "Data display",
     registry: "data-display",
   },
@@ -360,7 +403,7 @@ export const catalog: CatalogItem[] = [
     slug: "line-chart",
     title: "Line chart",
     description:
-      "A monochrome line chart on the same hairline grid and Elevated card as the bar chart, with an optional insight under the title. Solid markers, a soft area wash, and a value tag on hover.",
+      "A monochrome line on the same grid as the bar chart, with a value tag on hover.",
     category: "Data display",
     registry: "data-display",
   },
@@ -368,7 +411,7 @@ export const catalog: CatalogItem[] = [
 
 function navItemsFor(category: CatalogCategory) {
   return catalog
-    .filter((item) => item.category === category)
+    .filter((item) => item.category === category && !item.hideFromNav)
     .map((item) => ({
       title: item.title,
       url: `/component/${item.slug}`,
@@ -387,9 +430,17 @@ export function getDocsNav(): DocsNavItem[] {
         { title: "Quick start", url: "/" },
         { title: "Showcase", url: "/showcase" },
         { title: "Design guidelines", url: "/guidelines" },
-        { title: "Foundations", url: "/foundations" },
-        { title: "Typography", url: "/typography" },
-        { title: "State machines", url: "/state-machines" },
+      ],
+    },
+    {
+      title: "Foundations",
+      url: "/foundations/color",
+      items: [
+        { title: "Color", url: "/foundations/color" },
+        { title: "Typography", url: "/foundations/typography" },
+        { title: "Breakpoints", url: "/foundations/breakpoints" },
+        { title: "Space", url: "/foundations/space" },
+        { title: "Shape", url: "/foundations/shape" },
       ],
     },
     {
@@ -401,6 +452,11 @@ export function getDocsNav(): DocsNavItem[] {
       title: "Components",
       url: firstUrl("Components"),
       items: navItemsFor("Components"),
+    },
+    {
+      title: "Blocks",
+      url: firstUrl("Blocks"),
+      items: navItemsFor("Blocks"),
     },
     {
       title: "Data display",
@@ -423,5 +479,5 @@ export function installCommand(slug: string) {
 }
 
 export function initCommand() {
-  return `npx shadcn@latest create -n my-app -t next https://prometheus-ui-rust.vercel.app/r/starter.json`
+  return `npx shadcn@latest create -n my-app -t next https://mercury-ui-rust.vercel.app/r/starter.json`
 }

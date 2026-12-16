@@ -7,11 +7,10 @@ import {
   DocsProse,
   DocsSection,
 } from "@/components/site/docs-article"
-import { MachineSections, statesToc } from "@/components/site/machine-sections"
-import { getCatalogItem } from "@/lib/catalog"
+import { getCatalogItem, installCommand } from "@/lib/catalog"
 
 export const metadata: Metadata = {
-  title: "App Shell — Prometheus",
+  title: "App Shell — Mercury",
   description:
     "Sidebar, top bar, scrolling main, and a one-row footer. App screens start here.",
 }
@@ -42,15 +41,13 @@ export default function AppShellPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={[...toc, ...statesToc("app-shell")]}>
+    <DocsArticle install={installCommand(item.slug)} lede={item.description} title={item.title} toc={toc}>
       <DocsSection id="frame" title="Frame">
         <DocsProse>
-          Collapsible sidebar, top bar with the sidebar trigger, a scrolling
-          main, and a one-row footer. Below <code>breakpoints.md</code> the
-          sidebar becomes a sheet. Pass navigation through <code>nav</code>.
-          Set <code>resize</code> to make the sidebar edge draggable; the
-          frame below uses <code>resize=&quot;learn&quot;</code>, described on{" "}
-          <Link href="/component/sidebar#resize">Sidebar</Link>.
+          Sidebar, top bar, scrolling main, one-row footer. Below{" "}
+          <code>breakpoints.md</code> the sidebar becomes a sheet.{" "}
+          <code>resize</code> stays off unless you set it. See{" "}
+          <Link href="/component/sidebar">Sidebar</Link>.
         </DocsProse>
         <div className="overflow-x-auto rounded-xl border border-border">
           <iframe
@@ -63,7 +60,7 @@ export default function AppShellPage() {
       <DocsSection id="placement" title="Placement">
         <DocsProse>
           Put <code>AppShell</code> on an app route layout. Leave the root
-          layout to fonts and <code>PrometheusProvider</code>. Skip the shell
+          layout to fonts and <code>MercuryProvider</code>. Skip the shell
           only for a single-task or marketing screen.
         </DocsProse>
         <CodeBlock>{sample}</CodeBlock>
@@ -72,7 +69,6 @@ export default function AppShellPage() {
           <Link href="/preview/app-shell">/preview/app-shell</Link>.
         </DocsProse>
       </DocsSection>
-      <MachineSections slug="app-shell" />
     </DocsArticle>
   )
 }

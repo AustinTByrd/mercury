@@ -5,22 +5,27 @@ import {
   DocsArticle,
   DocsProse,
   DocsSection,
+  DocsSubsection,
   DocsTable,
 } from "@/components/site/docs-article"
-import { MachineSections, statesToc } from "@/components/site/machine-sections"
-import { getCatalogItem } from "@/lib/catalog"
+import { getCatalogItem, installCommand } from "@/lib/catalog"
 
 export const metadata: Metadata = {
-  title: "Sheet — Prometheus",
+  title: "Sheet — Mercury",
   description:
     "Base UI sheet that lifts four surface steps off its substrate, inset 8px from the window edge with smooth corners all round and an optional cursor-following drag handle.",
 }
 
 const toc = [
   { id: "overview", title: "Overview" },
-  { id: "drag-handle", title: "Drag handle" },
+  {
+    id: "anatomy",
+    title: "Anatomy",
+    items: [
+      { id: "drag-handle", title: "Drag handle" },
+    ],
+  },
   { id: "api", title: "API" },
-  ...statesToc("sheet"),
 ]
 
 export default function SheetPage() {
@@ -28,29 +33,20 @@ export default function SheetPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={toc}>
-      <DocsSection id="drag-handle" title="Drag handle">
-        <DocsProse>
-          Add <code>resizable</code> or <code>showDragHandle</code> to{" "}
-          <code>SheetContent</code> to place a cursor-following grip along the
-          sheet&apos;s inner free edge. On fine pointers, the grip rests
-          centered and glides smoothly under the cursor on hover and drag,
-          clamped inside the edge corners. On touch and coarse pointers it stays
-          fixed and centered. Under <code>prefers-reduced-motion: reduce</code>,
-          the indicator snaps directly without trailing motion.
-        </DocsProse>
-        <DocsProse>
-          With <code>resizable</code>, dragging resizes the sheet between{" "}
-          <code>minSize</code> and <code>maxSize</code> with rubber-band
-          resistance past the bounds; double-click resets to{" "}
-          <code>defaultSize</code>. Focusing the handle enables keyboard
-          resizing with arrow keys (<code>Shift</code> for 8px steps),{" "}
-          <code>Home</code>, <code>End</code>, and <code>Enter</code> to reset.
-          With <code>showDragHandle</code> alone, pulling toward the docked edge
-          dismisses the sheet and pressing <code>Enter</code> or{" "}
-          <code>Space</code> closes it.
-        </DocsProse>
-        <SheetDragHandleDemo />
+    <DocsArticle install={installCommand(item.slug)} lede={item.description} title={item.title} toc={toc}>
+      <DocsSection id="anatomy" title="Anatomy">
+        <DocsSubsection id="drag-handle" title="Drag handle">
+          <DocsProse>
+            The grip follows the pointer on the free edge. Touch keeps it
+            centered. Reduced motion snaps.
+          </DocsProse>
+          <DocsProse>
+            <code>resizable</code> drags between <code>minSize</code> and{" "}
+            <code>maxSize</code>. Double-click resets.{" "}
+            <code>showDragHandle</code> alone dismisses toward the docked edge.
+          </DocsProse>
+          <SheetDragHandleDemo />
+        </DocsSubsection>
       </DocsSection>
 
       <DocsSection id="api" title="API">
@@ -109,8 +105,6 @@ export default function SheetPage() {
           ]}
         />
       </DocsSection>
-
-      <MachineSections slug="sheet" />
     </DocsArticle>
   )
 }

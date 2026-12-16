@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "focus-context",
+  "title": "Focus",
+  "description": "Keyboard focus style: match-hover (default wash) or classic ring. FocusProvider sets data-focus-style; components use in-data-[focus-style=ring] helpers from theme.",
+  "registryDependencies": [
+    "AustinTByrd/mercury/theme"
+  ],
+  "files": [
+    {
+      "path": "registry/lib/focus-context.tsx",
+      "content": "// @mercury 0.3.0\n\"use client\"\n\nimport * as React from \"react\"\n\nexport type FocusStyle = \"match-hover\" | \"ring\"\n\ntype FocusContextValue = {\n  focusStyle: FocusStyle\n  setFocusStyle: (focusStyle: FocusStyle) => void\n}\n\nconst FocusContext = React.createContext<FocusContextValue | null>(null)\n\n/** Resolve focus style: explicit prop → provider → match-hover. */\nexport function useFocusStyle(override?: FocusStyle | null): FocusStyle {\n  const ctx = React.useContext(FocusContext)\n  return override ?? ctx?.focusStyle ?? \"match-hover\"\n}\n\nexport function useFocusContext() {\n  const ctx = React.useContext(FocusContext)\n  if (!ctx) throw new Error(\"useFocusContext must be used within a FocusProvider\")\n  return ctx\n}\n\n/**\n * Pins keyboard focus treatment for a tree.\n * Sets `data-focus-style` so components can opt into the classic ring via\n * `in-data-[focus-style=ring]:…` utilities. Default is match-hover (wash only).\n */\nexport function FocusProvider({\n  children,\n  focusStyle,\n  defaultFocusStyle = \"match-hover\",\n}: {\n  children: React.ReactNode\n  focusStyle?: FocusStyle\n  defaultFocusStyle?: FocusStyle\n}) {\n  const [internal, setInternal] = React.useState<FocusStyle>(defaultFocusStyle)\n  const isControlled = focusStyle !== undefined\n  const resolved = focusStyle ?? internal\n\n  const setFocusStyle = React.useCallback(\n    (next: FocusStyle) => {\n      if (isControlled) return\n      setInternal(next)\n    },\n    [isControlled]\n  )\n\n  const value = React.useMemo(\n    () => ({ focusStyle: resolved, setFocusStyle }),\n    [resolved, setFocusStyle]\n  )\n\n  return (\n    <FocusContext.Provider value={value}>\n      <div className=\"contents\" data-focus-style={resolved}>\n        {children}\n      </div>\n    </FocusContext.Provider>\n  )\n}\n",
+      "type": "registry:lib",
+      "target": "lib/focus-context.tsx"
+    }
+  ],
+  "type": "registry:lib"
+}

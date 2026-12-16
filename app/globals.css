@@ -25,6 +25,8 @@
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-info: var(--info);
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
   --color-muted-foreground: var(--muted-foreground);
@@ -57,20 +59,23 @@
   --shadow-surface-6: var(--shadow-6);
   --shadow-surface-7: var(--shadow-7);
   --shadow-surface-8: var(--shadow-8);
-  --radius-xs: calc(var(--radius) - 6px);
-  --radius-sm: calc(var(--radius) - 4px);
+  --radius-xs: max(2px, calc(var(--radius) - 6px));
+  --radius-sm: max(2px, calc(var(--radius) - 4px));
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 2px);
   --radius-2xl: calc(var(--radius) + 6px);
   --radius-3xl: calc(var(--radius) + 10px);
   /* Concentric nested radius. Keep in sync with registry/lib (concentric-radius). */
-  --radius-concentric: max(
-    0px,
-    calc(
-      var(--concentric-radius, var(--radius)) -
-        var(--concentric-padding, 0px) -
-        var(--concentric-border, 0px)
+  --radius-concentric: min(
+    var(--concentric-radius, var(--radius)),
+    max(
+      var(--concentric-min-radius, var(--radius)),
+      calc(
+        var(--concentric-radius, var(--radius)) -
+          var(--concentric-padding, 0px) -
+          var(--concentric-border, 0px)
+      )
     )
   );
   --duration-instant: 120ms;
@@ -84,40 +89,35 @@
 
   /*
    * Type ramp. Keep in sync with registry/lib/typography.ts.
-   * Each step sets size, line-height, and tracking. The ramp ends at 5xl.
-   * Larger steps stay available and only carry tracking.
+   * Each step sets size, line-height, and opsz. The ramp ends at 5xl.
    */
   --text-xs: 0.75rem;
   --text-xs--line-height: 1rem;
-  --text-xs--letter-spacing: 0.02em;
+  --text-xs--opsz: 12;
   --text-sm: 0.875rem;
   --text-sm--line-height: 1.25rem;
-  --text-sm--letter-spacing: 0.01em;
+  --text-sm--opsz: 14;
   --text-base: 1rem;
   --text-base--line-height: 1.5rem;
-  --text-base--letter-spacing: 0em;
+  --text-base--opsz: 16;
   --text-lg: 1.125rem;
   --text-lg--line-height: 1.75rem;
-  --text-lg--letter-spacing: -0.01em;
+  --text-lg--opsz: 18;
   --text-xl: 1.25rem;
   --text-xl--line-height: 1.75rem;
-  --text-xl--letter-spacing: -0.02em;
+  --text-xl--opsz: 20;
   --text-2xl: 1.5rem;
   --text-2xl--line-height: 2rem;
-  --text-2xl--letter-spacing: -0.025em;
+  --text-2xl--opsz: 24;
   --text-3xl: 1.875rem;
   --text-3xl--line-height: 2.25rem;
-  --text-3xl--letter-spacing: -0.03em;
+  --text-3xl--opsz: 30;
   --text-4xl: 2.25rem;
   --text-4xl--line-height: 2.75rem;
-  --text-4xl--letter-spacing: -0.03em;
+  --text-4xl--opsz: 36;
   --text-5xl: 3rem;
   --text-5xl--line-height: 3.5rem;
-  --text-5xl--letter-spacing: -0.035em;
-  --text-6xl--letter-spacing: -0.04em;
-  --text-7xl--letter-spacing: -0.04em;
-  --text-8xl--letter-spacing: -0.04em;
-  --text-9xl--letter-spacing: -0.04em;
+  --text-5xl--opsz: 48;
 
   /* Viewport widths. Keep in sync with registry/lib/breakpoints.ts. */
   --breakpoint-sm: 40rem;
@@ -128,7 +128,7 @@
 
 :root,
 .light {
-  --radius: 0.75rem;
+  --radius: 0.875rem;
   --duration-instant: 120ms;
   --duration-fast: 160ms;
   --duration-exit: 180ms;
@@ -139,31 +139,31 @@
   --ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
   --text-xs: 0.75rem;
   --text-xs--line-height: 1rem;
-  --text-xs--letter-spacing: 0.02em;
+  --text-xs--opsz: 12;
   --text-sm: 0.875rem;
   --text-sm--line-height: 1.25rem;
-  --text-sm--letter-spacing: 0.01em;
+  --text-sm--opsz: 14;
   --text-base: 1rem;
   --text-base--line-height: 1.5rem;
-  --text-base--letter-spacing: 0em;
+  --text-base--opsz: 16;
   --text-lg: 1.125rem;
   --text-lg--line-height: 1.75rem;
-  --text-lg--letter-spacing: -0.01em;
+  --text-lg--opsz: 18;
   --text-xl: 1.25rem;
   --text-xl--line-height: 1.75rem;
-  --text-xl--letter-spacing: -0.02em;
+  --text-xl--opsz: 20;
   --text-2xl: 1.5rem;
   --text-2xl--line-height: 2rem;
-  --text-2xl--letter-spacing: -0.025em;
+  --text-2xl--opsz: 24;
   --text-3xl: 1.875rem;
   --text-3xl--line-height: 2.25rem;
-  --text-3xl--letter-spacing: -0.03em;
+  --text-3xl--opsz: 30;
   --text-4xl: 2.25rem;
   --text-4xl--line-height: 2.75rem;
-  --text-4xl--letter-spacing: -0.03em;
+  --text-4xl--opsz: 36;
   --text-5xl: 3rem;
   --text-5xl--line-height: 3.5rem;
-  --text-5xl--letter-spacing: -0.035em;
+  --text-5xl--opsz: 48;
   --breakpoint-sm: 40rem;
   --breakpoint-md: 48rem;
   --breakpoint-lg: 64rem;
@@ -222,7 +222,7 @@
   --button-primary-foreground: #fbf9f4;
   --secondary: #eae5dc;
   --secondary-foreground: #1f1d1a;
-  --muted: #eae5dc;
+  --muted: #ece8df;
   --muted-foreground: #5f5950;
   /* Hover washes. Keep in sync with registry/lib (theme) cssVars. */
   /* Dark hover (8%): empty surfaces. Light hover (4%): over existing fills. */
@@ -234,6 +234,9 @@
   --accent: #eae5dc;
   --accent-foreground: #1f1d1a;
   --destructive: #b43427;
+  /* Status palettes. Keep in sync with registry/lib (theme) cssVars. */
+  --success: #2f6b3a;
+  --info: #2f5fb3;
   --border: #ddd7cb;
   --input: #cfc8ba;
   --ring: #2b2622;
@@ -309,7 +312,7 @@
   --button-primary-foreground: #3b2a21;
   --secondary: #fef1df1a;
   --secondary-foreground: #fef1df;
-  --muted: #fef1df1a;
+  --muted: #fef1df15;
   --muted-foreground: #9a928a;
   /* Hover washes. Keep in sync with registry/lib (theme) cssVars. */
   /* Dark hover (8%): empty surfaces. Light hover (4%): over existing fills. */
@@ -321,6 +324,9 @@
   --accent: #fef1df1a;
   --accent-foreground: #fef1df;
   --destructive: oklch(0.704 0.191 22.216);
+  /* Status palettes. Keep in sync with registry/lib (theme) cssVars. */
+  --success: #7fc08a;
+  --info: #8db4f2;
   --border: #ffffff14;
   --input: #ffffff1f;
   --ring: #fef1df;
@@ -356,12 +362,13 @@
   }
   body {
     @apply bg-background text-foreground;
+    font-optical-sizing: auto;
   }
   .prose {
     max-width: 65ch;
     font-size: var(--text-base);
     line-height: var(--text-base--line-height);
-    letter-spacing: var(--text-base--letter-spacing);
+    font-variation-settings: "opsz" var(--text-base--opsz);
     color: var(--foreground);
   }
   .prose > * + * {
@@ -376,7 +383,6 @@
   .prose :where(h1) {
     font-size: var(--text-4xl);
     line-height: var(--text-4xl--line-height);
-    letter-spacing: var(--text-4xl--letter-spacing);
   }
   .prose > * + :where(h1) {
     margin-top: 0;
@@ -384,7 +390,6 @@
   .prose :where(h2) {
     font-size: var(--text-2xl);
     line-height: var(--text-2xl--line-height);
-    letter-spacing: var(--text-2xl--letter-spacing);
   }
   .prose > * + :where(h2) {
     margin-top: 1.5em;
@@ -392,7 +397,6 @@
   .prose :where(h3) {
     font-size: var(--text-xl);
     line-height: var(--text-xl--line-height);
-    letter-spacing: var(--text-xl--letter-spacing);
   }
   .prose > * + :where(h3) {
     margin-top: 1.25em;
@@ -465,6 +469,32 @@
     font-family: var(--font-mono), ui-monospace, monospace;
     font-size: 0.875em;
   }
+  /* Docs code samples. Soft token colors from the Mercury chart/status ramp. */
+  .code-block .code-token-tag {
+    color: color-mix(in oklab, var(--chart-4) 88%, var(--foreground));
+  }
+  .code-block .code-token-attr {
+    color: color-mix(in oklab, var(--chart-3) 82%, var(--info));
+  }
+  .code-block .code-token-string {
+    color: color-mix(in oklab, var(--chart-2) 78%, var(--success));
+  }
+  .code-block .code-token-keyword {
+    color: var(--info);
+  }
+  .code-block .code-token-comment {
+    color: color-mix(in oklab, var(--muted-foreground) 72%, transparent);
+    font-style: italic;
+  }
+  .code-block .code-token-property {
+    color: color-mix(in oklab, var(--chart-4) 88%, var(--foreground));
+  }
+  .code-block .code-token-number {
+    color: color-mix(in oklab, var(--chart-5) 70%, var(--foreground));
+  }
+  .code-block .code-token-punctuation {
+    color: color-mix(in oklab, var(--foreground) 48%, transparent);
+  }
   /* Drop cap. Keep in sync with registry/lib (typography) css. */
   .drop-cap,
   .drop-cap-3,
@@ -494,6 +524,24 @@
     margin-right: 0.1em;
     padding-top: 0;
     color: var(--foreground);
+  }
+  /* Opt-in TeX justify. Keep in sync with registry/lib (prose-justify) css. */
+  .prose-justify {
+    position: relative;
+    font-variant-ligatures: none;
+  }
+  .prose-justify[data-slot="prose-justify"] {
+    text-wrap: unset;
+  }
+  .prose-justify [data-slot="prose-justify-line"] {
+    display: block;
+    white-space: nowrap;
+  }
+  .prose-justify [data-slot="prose-justify-probe"] {
+    position: absolute;
+    visibility: hidden;
+    white-space: pre;
+    pointer-events: none;
   }
 }
 
@@ -548,14 +596,46 @@
 }
 
 @layer utilities {
+  /* Type ramp opsz. Keep in sync with registry/lib/typography.ts. */
+  .text-xs {
+    font-variation-settings: "opsz" var(--text-xs--opsz);
+  }
+  .text-sm {
+    font-variation-settings: "opsz" var(--text-sm--opsz);
+  }
+  .text-base {
+    font-variation-settings: "opsz" var(--text-base--opsz);
+  }
+  .text-lg {
+    font-variation-settings: "opsz" var(--text-lg--opsz);
+  }
+  .text-xl {
+    font-variation-settings: "opsz" var(--text-xl--opsz);
+  }
+  .text-2xl {
+    font-variation-settings: "opsz" var(--text-2xl--opsz);
+  }
+  .text-3xl {
+    font-variation-settings: "opsz" var(--text-3xl--opsz);
+  }
+  .text-4xl {
+    font-variation-settings: "opsz" var(--text-4xl--opsz);
+  }
+  .text-5xl {
+    font-variation-settings: "opsz" var(--text-5xl--opsz);
+  }
+
   /* Ensure rounded-concentric overrides component default rounded-xs / rounded-sm classes. */
   .rounded-concentric {
-    border-radius: max(
-      0px,
-      calc(
-        var(--concentric-radius, var(--radius)) -
-          var(--concentric-padding, 0px) -
-          var(--concentric-border, 0px)
+    border-radius: min(
+      var(--concentric-radius, var(--radius)),
+      max(
+        var(--concentric-min-radius, var(--radius)),
+        calc(
+          var(--concentric-radius, var(--radius)) -
+            var(--concentric-padding, 0px) -
+            var(--concentric-border, 0px)
+        )
       )
     );
   }
@@ -612,6 +692,23 @@ html[data-kit-hover="instant"] {
   --duration-fast: 0ms;
 }
 
+.article-rule::after {
+  content: "";
+  display: block;
+  pointer-events: none;
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 1px;
+  background-image: linear-gradient(
+    to right,
+    transparent 0,
+    color-mix(in oklab, var(--foreground) 8%, var(--background)) 80px,
+    color-mix(in oklab, var(--foreground) 8%, var(--background)) calc(100% - 80px),
+    transparent 100%
+  );
+}
+
 .article-rail {
   background-image: linear-gradient(
     to bottom,
@@ -620,4 +717,346 @@ html[data-kit-hover="instant"] {
     color-mix(in oklab, var(--foreground) 8%, var(--background)) calc(100% - 80px),
     transparent 100%
   );
+}
+
+/* Scroll fades. Keep in sync with registry/lib (scroll-fade). */
+@property --scroll-fade-start {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --scroll-fade-end {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes scroll-fade-start {
+  from {
+    --scroll-fade-start: 0px;
+  }
+  to {
+    --scroll-fade-start: var(--scroll-fade, 2.5rem);
+  }
+}
+
+@keyframes scroll-fade-end {
+  from {
+    --scroll-fade-end: var(--scroll-fade, 2.5rem);
+  }
+  to {
+    --scroll-fade-end: 0px;
+  }
+}
+
+/* Number, not opacity: opacity on an ancestor traps backdrop-filter. */
+@property --scroll-fade-blur-opacity {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@keyframes scroll-fade-blur-in {
+  from {
+    --scroll-fade-blur-opacity: 0;
+  }
+  to {
+    --scroll-fade-blur-opacity: 1;
+  }
+}
+
+@keyframes scroll-fade-blur-out {
+  from {
+    --scroll-fade-blur-opacity: 1;
+  }
+  to {
+    --scroll-fade-blur-opacity: 0;
+  }
+}
+
+@layer utilities {
+  .scroll-fade-y,
+  .scroll-fade-x {
+    --scroll-fade-direction: to bottom;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+    -webkit-mask-image: linear-gradient(
+      var(--scroll-fade-direction),
+      transparent,
+      black var(--scroll-fade-start),
+      black calc(100% - var(--scroll-fade-end)),
+      transparent
+    );
+    mask-image: linear-gradient(
+      var(--scroll-fade-direction),
+      transparent,
+      black var(--scroll-fade-start),
+      black calc(100% - var(--scroll-fade-end)),
+      transparent
+    );
+  }
+
+  .scroll-fade-y {
+    --scroll-fade-direction: to bottom;
+  }
+
+  .scroll-fade-x {
+    --scroll-fade-direction: to right;
+  }
+
+  .scroll-fade-x:where([dir="rtl"], [dir="rtl"] *) {
+    --scroll-fade-direction: to left;
+  }
+
+  .scroll-fade-blur {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+  }
+
+  .scroll-fade-frame[data-axis="y"] .scroll-fade-blur[data-edge="start"] {
+    inset-inline: 0;
+    inset-block-start: 0;
+    height: var(--scroll-fade, 2.5rem);
+  }
+
+  .scroll-fade-frame[data-axis="y"] .scroll-fade-blur[data-edge="end"] {
+    inset-inline: 0;
+    inset-block-end: 0;
+    height: var(--scroll-fade, 2.5rem);
+  }
+
+  .scroll-fade-frame[data-axis="x"] .scroll-fade-blur[data-edge="start"] {
+    inset-block: 0;
+    inset-inline-start: 0;
+    width: var(--scroll-fade, 2.5rem);
+  }
+
+  .scroll-fade-frame[data-axis="x"] .scroll-fade-blur[data-edge="end"] {
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: var(--scroll-fade, 2.5rem);
+  }
+
+  .scroll-fade-blur-layer {
+    position: absolute;
+    inset: 0;
+    -webkit-mask-repeat: no-repeat;
+    mask-repeat: no-repeat;
+    -webkit-mask-size: 100% 100%;
+    mask-size: 100% 100%;
+  }
+
+  .scroll-fade-frame[data-axis="y"]
+    .scroll-fade-blur[data-edge="start"]
+    .scroll-fade-blur-layer {
+    -webkit-mask-image: linear-gradient(
+      to top,
+      transparent var(--scroll-fade-blur-start, 0%),
+      black var(--scroll-fade-blur-end, 30%)
+    );
+    mask-image: linear-gradient(
+      to top,
+      transparent var(--scroll-fade-blur-start, 0%),
+      black var(--scroll-fade-blur-end, 30%)
+    );
+  }
+
+  .scroll-fade-frame[data-axis="y"]
+    .scroll-fade-blur[data-edge="end"]
+    .scroll-fade-blur-layer {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent var(--scroll-fade-blur-start, 0%),
+      black var(--scroll-fade-blur-end, 30%)
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent var(--scroll-fade-blur-start, 0%),
+      black var(--scroll-fade-blur-end, 30%)
+    );
+  }
+
+  .scroll-fade-frame[data-axis="x"]
+    .scroll-fade-blur[data-edge="start"]
+    .scroll-fade-blur-layer {
+    -webkit-mask-image: linear-gradient(
+      to left,
+      transparent var(--scroll-fade-blur-start, 0%),
+      black var(--scroll-fade-blur-end, 30%)
+    );
+    mask-image: linear-gradient(
+      to left,
+      transparent var(--scroll-fade-blur-start, 0%),
+      black var(--scroll-fade-blur-end, 30%)
+    );
+  }
+
+  .scroll-fade-frame[data-axis="x"]
+    .scroll-fade-blur[data-edge="end"]
+    .scroll-fade-blur-layer {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent var(--scroll-fade-blur-start, 0%),
+      black var(--scroll-fade-blur-end, 30%)
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent var(--scroll-fade-blur-start, 0%),
+      black var(--scroll-fade-blur-end, 30%)
+    );
+  }
+
+  .scroll-fade-frame[data-axis="x"]:where([dir="rtl"], [dir="rtl"] *)
+    .scroll-fade-blur[data-edge="start"]
+    .scroll-fade-blur-layer {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent var(--scroll-fade-blur-start, 0%),
+      black var(--scroll-fade-blur-end, 30%)
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent var(--scroll-fade-blur-start, 0%),
+      black var(--scroll-fade-blur-end, 30%)
+    );
+  }
+
+  .scroll-fade-frame[data-axis="x"]:where([dir="rtl"], [dir="rtl"] *)
+    .scroll-fade-blur[data-edge="end"]
+    .scroll-fade-blur-layer {
+    -webkit-mask-image: linear-gradient(
+      to left,
+      transparent var(--scroll-fade-blur-start, 0%),
+      black var(--scroll-fade-blur-end, 30%)
+    );
+    mask-image: linear-gradient(
+      to left,
+      transparent var(--scroll-fade-blur-start, 0%),
+      black var(--scroll-fade-blur-end, 30%)
+    );
+  }
+}
+
+@supports (animation-timeline: scroll()) {
+  .scroll-fade-y,
+  .scroll-fade-x {
+    animation:
+      scroll-fade-start 1ms linear both,
+      scroll-fade-end 1ms linear both;
+    animation-range:
+      0 var(--scroll-fade-range, 2.5rem),
+      calc(100% - var(--scroll-fade-range, 2.5rem)) 100%;
+  }
+
+  .scroll-fade-y {
+    animation-timeline: scroll(self y);
+  }
+
+  .scroll-fade-x {
+    animation-timeline: scroll(self x);
+  }
+
+  .scroll-fade-x:where([dir="rtl"], [dir="rtl"] *) {
+    animation-timeline: scroll(self inline);
+  }
+
+  .scroll-fade-frame {
+    timeline-scope: --scroll-fade;
+  }
+
+  .scroll-fade-frame > .scroll-fade-y {
+    scroll-timeline: --scroll-fade y;
+  }
+
+  .scroll-fade-frame > .scroll-fade-x {
+    scroll-timeline: --scroll-fade x;
+  }
+
+  .scroll-fade-frame > .scroll-fade-x:where([dir="rtl"], [dir="rtl"] *) {
+    scroll-timeline: --scroll-fade inline;
+  }
+
+  .scroll-fade-blur[data-edge="start"] {
+    animation: scroll-fade-blur-in 1ms linear both;
+    animation-timeline: --scroll-fade;
+    animation-range: 0 var(--scroll-fade-range, 2.5rem);
+  }
+
+  .scroll-fade-blur[data-edge="end"] {
+    animation: scroll-fade-blur-out 1ms linear both;
+    animation-timeline: --scroll-fade;
+    animation-range: calc(100% - var(--scroll-fade-range, 2.5rem)) 100%;
+  }
+}
+
+@supports not (animation-timeline: scroll()) {
+  .scroll-fade-y,
+  .scroll-fade-x {
+    --scroll-fade-start: var(--scroll-fade, 2.5rem);
+    --scroll-fade-end: var(--scroll-fade, 2.5rem);
+  }
+
+  .scroll-fade-blur {
+    --scroll-fade-blur-opacity: 1;
+  }
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .scroll-fade-blur {
+    display: none;
+  }
+}
+
+/* Docs page enter. New page sections blur in one after another; see
+   app/(docs)/template.tsx. */
+@keyframes docs-page-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    translate: 0 6px;
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    translate: 0 0;
+  }
+}
+
+.docs-page-enter article > :not(.article-rail) {
+  --docs-enter-index: 0;
+  animation: docs-page-in var(--duration-standard, 240ms)
+    var(--ease-enter, cubic-bezier(0.16, 1, 0.3, 1)) backwards;
+  animation-delay: calc(60ms + var(--docs-enter-index) * 30ms);
+}
+
+.docs-page-enter article > :not(.article-rail):nth-child(3) {
+  --docs-enter-index: 1;
+}
+.docs-page-enter article > :not(.article-rail):nth-child(4) {
+  --docs-enter-index: 2;
+}
+.docs-page-enter article > :not(.article-rail):nth-child(5) {
+  --docs-enter-index: 3;
+}
+.docs-page-enter article > :not(.article-rail):nth-child(6) {
+  --docs-enter-index: 4;
+}
+.docs-page-enter article > :not(.article-rail):nth-child(7) {
+  --docs-enter-index: 5;
+}
+.docs-page-enter article > :not(.article-rail):nth-child(8) {
+  --docs-enter-index: 6;
+}
+.docs-page-enter article > :not(.article-rail):nth-child(n + 9) {
+  --docs-enter-index: 7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-page-enter article > :not(.article-rail) {
+    animation: none;
+  }
 }

@@ -17,30 +17,48 @@ import {
   DocsArticle,
   DocsProse,
   DocsSection,
+  DocsSubsection,
   DocsTable,
 } from "@/components/site/docs-article"
-import { MachineSections, statesToc } from "@/components/site/machine-sections"
-import { getCatalogItem } from "@/lib/catalog"
+import { getCatalogItem, installCommand } from "@/lib/catalog"
 
 export const metadata: Metadata = {
-  title: "Slider — Prometheus",
+  title: "Slider — Mercury",
   description:
     "One slider, two ladder steps: the default step's pip/scrubber design, and the compact step's dense design with track fill, range mode, and value display.",
 }
 
 const toc = [
   { id: "overview", title: "Overview" },
-  { id: "compact", title: "Compact" },
+  {
+    id: "variants",
+    title: "Variants",
+    items: [
+      { id: "compact", title: "Compact" },
+      { id: "default", title: "Default" },
+      { id: "scrubber", title: "Scrubber" },
+    ],
+  },
   { id: "range", title: "Range" },
   { id: "steps", title: "Steps" },
   { id: "non-uniform", title: "Non-uniform steps" },
   { id: "value-display", title: "Value display" },
-  { id: "format", title: "Format" },
-  { id: "disabled", title: "Disabled" },
-  { id: "default", title: "Default" },
-  { id: "scrubber", title: "Default — Scrubber" },
-  { id: "default-format", title: "Default — Format" },
-  { id: "default-disabled", title: "Default — Disabled" },
+  {
+    id: "format",
+    title: "Format",
+    items: [
+      { id: "format-compact", title: "Compact" },
+      { id: "format-default", title: "Default" },
+    ],
+  },
+  {
+    id: "state",
+    title: "State",
+    items: [
+      { id: "disabled-compact", title: "Compact" },
+      { id: "disabled-default", title: "Default" },
+    ],
+  },
   { id: "api", title: "API" },
 ]
 
@@ -50,17 +68,35 @@ export default function SliderPage() {
 
   return (
     <DocsArticle
+      install={installCommand(item.slug)}
       lede="One slider, two ladder steps: the default step's pip/scrubber design, and the compact step's dense design with track fill, range mode, and value display."
       title={item.title}
-      toc={[...toc, ...statesToc("slider")]}
+      toc={toc}
     >
-      <DocsSection id="compact" title="Compact">
-        <DocsProse>
-          Dense thumb on a pill track. Value sits beside the track and is
-          click-to-edit.
-        </DocsProse>
-        <SliderCompactDemo />
+      <DocsSection id="variants" title="Variants">
+        <DocsSubsection id="compact" title="Compact">
+          <DocsProse>
+            Dense thumb on a pill track. Value sits beside the track and is
+            click-to-edit.
+          </DocsProse>
+          <SliderCompactDemo />
+        </DocsSubsection>
+        <DocsSubsection id="default" title="Default">
+          <DocsProse>
+            Pip row: label and value in a bordered 32px control, one dot per
+            step, springing fill.
+          </DocsProse>
+          <SliderDefaultDemo />
+        </DocsSubsection>
+
+        <DocsSubsection id="scrubber" title="Scrubber">
+          <DocsProse>
+            Continuous drag across the row; fill sticks to the pointer.
+          </DocsProse>
+          <SliderScrubberDemo />
+        </DocsSubsection>
       </DocsSection>
+
       <DocsSection id="range" title="Range">
         <DocsProse>
           Pass a two-number array for two thumbs that cannot cross. Always
@@ -95,43 +131,27 @@ export default function SliderPage() {
         <DocsProse>
           <code>formatValue</code> shapes every label and tooltip.
         </DocsProse>
-        <SliderFormatDemo />
+        <DocsSubsection id="format-compact" title="Compact">
+          <SliderFormatDemo />
+        </DocsSubsection>
+        <DocsSubsection id="format-default" title="Default">
+          <SliderDefaultFormatDemo />
+        </DocsSubsection>
       </DocsSection>
 
-      <DocsSection id="disabled" title="Disabled">
-        <SliderDisabledDemo />
-      </DocsSection>
-
-      <DocsSection id="default" title="Default">
-        <DocsProse>
-          Pip row: label and value in a bordered 32px control, one dot per
-          step, springing fill.
-        </DocsProse>
-        <SliderDefaultDemo />
-      </DocsSection>
-
-      <DocsSection id="scrubber" title="Default — Scrubber">
-        <DocsProse>
-          Continuous drag across the row; fill sticks to the pointer.
-        </DocsProse>
-        <SliderScrubberDemo />
-      </DocsSection>
-
-      <DocsSection id="default-format" title="Default — Format">
-        <SliderDefaultFormatDemo />
-      </DocsSection>
-
-      <DocsSection id="default-disabled" title="Default — Disabled">
-        <SliderDefaultDisabledDemo />
+      <DocsSection id="state" title="State">
+        <DocsSubsection id="disabled-compact" title="Compact">
+          <SliderDisabledDemo />
+        </DocsSubsection>
+        <DocsSubsection id="disabled-default" title="Default">
+          <SliderDefaultDisabledDemo />
+        </DocsSubsection>
       </DocsSection>
 
       <DocsSection id="api" title="API">
         <DocsProse>
-          One component: the default step renders the pip/scrubber design, the
-          compact step the dense one. Compact-only props (an array value,{" "}
-          <code>steps</code>, <code>showSteps</code>, <code>showValue</code>,{" "}
-          <code>valuePosition</code>, track styling) always render the compact
-          design so no capability is lost.
+          Default is the pip scrubber. Compact is the dense track. Compact-only
+          props always render the compact design.
         </DocsProse>
         <DocsTable
           headers={["Prop", "Type", "Default"]}
@@ -177,7 +197,6 @@ export default function SliderPage() {
           ]}
         />
       </DocsSection>
-      <MachineSections slug="slider" />
     </DocsArticle>
   )
 }

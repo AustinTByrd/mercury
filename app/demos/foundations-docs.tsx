@@ -3,7 +3,7 @@
 import * as React from "react"
 import type { CSSProperties } from "react"
 import { MagnifyingGlassIcon } from "@heroicons/react/16/solid"
-import { useTheme } from "next-themes"
+import { useTheme } from "@/lib/theme-mode"
 
 import { DocsTable } from "@/components/site/docs-article"
 import { useKitSettings } from "@/components/site/kit-settings-provider"
@@ -25,6 +25,7 @@ import {
   concentricRadius,
   concentricStyle,
   RADIUS_TOKENS,
+  useConcentricMinRadius,
   type RadiusToken,
 } from "@/lib/concentric-radius"
 import { Elevated } from "@/lib/elevated"
@@ -60,6 +61,8 @@ const BACKGROUNDS = [
   { label: "bg-accent", className: "bg-accent" },
   { label: "bg-primary", className: "bg-primary" },
   { label: "bg-destructive", className: "bg-destructive" },
+  { label: "bg-success", className: "bg-success" },
+  { label: "bg-info", className: "bg-info" },
   { label: "bg-surface-1", className: "bg-surface-1" },
   { label: "bg-surface-3", className: "bg-surface-3" },
   { label: "bg-surface-5", className: "bg-surface-5" },
@@ -171,7 +174,7 @@ const PALETTE_SWATCH_SPECIMENS = [
     summary: "15.0:1 AAA ink · 6.2:1 AA muted · 5.4:1 AA danger",
     canvas: "#f5f2eb",
     card: "#fdfcf8",
-    muted: "#eae5dc",
+    muted: "#ece8df",
     border: "#ddd7cb",
     input: "#cfc8ba",
     ink: "#1f1d1a",
@@ -183,7 +186,7 @@ const PALETTE_SWATCH_SPECIMENS = [
       { label: "bg", hex: "#f5f2eb" },
       { label: "s-2", hex: "#faf8f3" },
       { label: "card", hex: "#fdfcf8" },
-      { label: "muted", hex: "#eae5dc" },
+      { label: "muted", hex: "#ece8df" },
       { label: "border", hex: "#ddd7cb" },
       { label: "input", hex: "#cfc8ba" },
       { label: "fg", hex: "#1f1d1a" },
@@ -261,11 +264,18 @@ const PAPER_TOKEN_TABLE: readonly {
     note: "6.2:1 AA on bg · 6.8:1 AA on card · 5.5:1 AA on muted",
   },
   {
-    token: "--secondary / --muted / --accent / --sidebar-accent",
+    token: "--secondary / --accent / --sidebar-accent",
     lightHex: "#eae5dc",
     darkHex: "#fef1df1a",
     darkChip: "#332f2c",
-    note: "Warm stone wash for pills, filled inputs, and active rows",
+    note: "Warm stone wash for pills, and active rows",
+  },
+  {
+    token: "--muted",
+    lightHex: "#ece8df",
+    darkHex: "#fef1df15",
+    darkChip: "#332f2c",
+    note: "Filled inputs and selected rows. Sits 20% closer to the background than --secondary / --accent / --sidebar-accent",
   },
   {
     token: "--border / --sidebar-border",
@@ -313,6 +323,18 @@ const PAPER_TOKEN_TABLE: readonly {
     darkHex: "oklch(0.704 0.191 22.216)",
     darkChip: "#f06e5c",
     note: "5.4:1 AA on bg · 5.9:1 AA on card · 5.1:1 AA on /10 tint",
+  },
+  {
+    token: "--success",
+    lightHex: "#2f6b3a",
+    darkHex: "#7fc08a",
+    note: "Status green for alerts and confirmations. Pair with /10 wash and /30 border",
+  },
+  {
+    token: "--info",
+    lightHex: "#2f5fb3",
+    darkHex: "#8db4f2",
+    note: "Status blue for notices and review prompts. Pair with /10 wash and /30 border",
   },
   {
     token: "--shadow-color",
@@ -596,21 +618,13 @@ export function FoundationsPaperTokens() {
   )
 }
 
-const SPACE_STEPS = [4, 8, 12, 16, 24, 32] as const
-
 const RADIUS_STEPS = [
-  { label: "xs", className: "rounded-xs", size: "6px" },
-  { label: "sm", className: "rounded-sm", size: "8px" },
-  { label: "md", className: "rounded-md", size: "10px" },
-  { label: "lg", className: "rounded-lg", size: "12px" },
-  { label: "xl", className: "rounded-xl", size: "14px" },
-  { label: "2xl", className: "rounded-2xl", size: "18px" },
-] as const
-
-const CONTROL_SIZES = [
-  { label: "sm", className: "h-7 text-[0.8rem]", size: "28px" },
-  { label: "default", className: "h-8 text-sm", size: "32px" },
-  { label: "lg", className: "h-9 text-sm", size: "36px" },
+  { label: "xs", className: "rounded-xs", size: "8px" },
+  { label: "sm", className: "rounded-sm", size: "10px" },
+  { label: "md", className: "rounded-md", size: "12px" },
+  { label: "lg", className: "rounded-lg", size: "14px" },
+  { label: "xl", className: "rounded-xl", size: "16px" },
+  { label: "2xl", className: "rounded-2xl", size: "20px" },
 ] as const
 
 function remPx(rem: string) {
@@ -713,66 +727,286 @@ export function FoundationsDropCap() {
   )
 }
 
-export function FoundationsBreakpoints() {
-  const widest = breakpoints.xl.px
+/** Studio Display default UI resolution — windows scale against this canvas. */
+const DISPLAY_CSS_WIDTH = 2560
 
+/**
+ * Screen overlay inset for `public/docs/studio-display.png` (1024×787).
+ * Wallpaper is baked into the asset; this only positions menu/windows/dock.
+ */
+const SCREEN_INSET = {
+  left: "2.246%",
+  top: "2.922%",
+  right: "2.246%",
+  bottom: "27.192%",
+} as const
+
+type BreakpointName = keyof typeof breakpoints
+
+const BREAKPOINT_STEPS = Object.entries(breakpoints) as [
+  BreakpointName,
+  (typeof breakpoints)[BreakpointName],
+][]
+
+const DOCK_ICONS = [
+  { from: "#64d2ff", to: "#0a84ff" },
+  { from: "#5e5ce6", to: "#bf5af2" },
+  { from: "#30d158", to: "#248a3d" },
+  { from: "#ffd60a", to: "#ff9f0a" },
+  { from: "#ff6482", to: "#ff375f" },
+  { from: "#ac8e68", to: "#8e8e93" },
+] as const
+
+function MacTrafficLights() {
   return (
-    <PreviewWell className="flex flex-col gap-4 p-6">
-      {(
-        Object.entries(breakpoints) as [
-          keyof typeof breakpoints,
-          (typeof breakpoints)[keyof typeof breakpoints],
-        ][]
-      ).map(([name, step]) => (
-        <div className="grid grid-cols-[2.5rem_1fr] items-center gap-x-3 gap-y-1" key={name}>
-          <span className="font-mono text-xs text-muted-foreground">{name}</span>
-          <span className="h-2 overflow-hidden rounded-full bg-foreground/10">
-            <span
-              className="block h-2 rounded-full bg-foreground/40"
-              style={{ width: `${(step.px / widest) * 100}%` }}
-            />
-          </span>
-          <span className="col-start-2 text-sm text-muted-foreground">
-            {step.rem} · {step.px}px. {step.role}
-          </span>
-        </div>
-      ))}
-    </PreviewWell>
+    <div className="flex items-center gap-[3px]">
+      <span className="size-[5px] rounded-full bg-[#ff5f57] shadow-[inset_0_0_0_0.5px_rgb(0_0_0/22%)]" />
+      <span className="size-[5px] rounded-full bg-[#febc2e] shadow-[inset_0_0_0_0.5px_rgb(0_0_0/22%)]" />
+      <span className="size-[5px] rounded-full bg-[#28c840] shadow-[inset_0_0_0_0.5px_rgb(0_0_0/22%)]" />
+    </div>
   )
 }
 
-export function FoundationsSpacing() {
+type WindowOffset = { x: number; y: number }
+
+const INITIAL_WINDOW_OFFSETS = Object.fromEntries(
+  BREAKPOINT_STEPS.map(([name]) => [name, { x: 0, y: 0 }])
+) as Record<BreakpointName, WindowOffset>
+
+export function FoundationsBreakpoints() {
+  const [active, setActive] = React.useState<BreakpointName | null>(null)
+  const [offsets, setOffsets] = React.useState(INITIAL_WINDOW_OFFSETS)
+  const [stack, setStack] = React.useState<BreakpointName[]>(() =>
+    [...BREAKPOINT_STEPS].reverse().map(([name]) => name)
+  )
+  const desktopRef = React.useRef<HTMLDivElement>(null)
+  const dragRef = React.useRef<{
+    name: BreakpointName
+    pointerId: number
+    startX: number
+    startY: number
+    originX: number
+    originY: number
+  } | null>(null)
+  const [dragging, setDragging] = React.useState<BreakpointName | null>(null)
+  const windows = [...BREAKPOINT_STEPS].reverse()
+
+  const bringToFront = React.useCallback((name: BreakpointName) => {
+    setStack((prev) => [...prev.filter((item) => item !== name), name])
+  }, [])
+
+  const onTitlePointerDown = (
+    event: React.PointerEvent<HTMLDivElement>,
+    name: BreakpointName
+  ) => {
+    if (event.button !== 0) return
+    event.preventDefault()
+    event.currentTarget.setPointerCapture(event.pointerId)
+    const offset = offsets[name]
+    dragRef.current = {
+      name,
+      pointerId: event.pointerId,
+      startX: event.clientX,
+      startY: event.clientY,
+      originX: offset.x,
+      originY: offset.y,
+    }
+    setDragging(name)
+    setActive(name)
+    bringToFront(name)
+  }
+
+  const onTitlePointerMove = (event: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current
+    if (!drag || drag.pointerId !== event.pointerId) return
+    const desktop = desktopRef.current
+    if (!desktop) return
+
+    const nextX = drag.originX + (event.clientX - drag.startX)
+    const nextY = drag.originY + (event.clientY - drag.startY)
+    const bounds = desktop.getBoundingClientRect()
+    // Keep the title bar reachable inside the desktop (below menu, above dock).
+    const maxX = bounds.width * 0.42
+    const maxY = bounds.height * 0.28
+    setOffsets((prev) => ({
+      ...prev,
+      [drag.name]: {
+        x: Math.min(maxX, Math.max(-maxX, nextX)),
+        y: Math.min(maxY, Math.max(-maxY, nextY)),
+      },
+    }))
+  }
+
+  const endDrag = (event: React.PointerEvent<HTMLDivElement>) => {
+    const drag = dragRef.current
+    if (!drag || drag.pointerId !== event.pointerId) return
+    if (event.currentTarget.hasPointerCapture(event.pointerId)) {
+      event.currentTarget.releasePointerCapture(event.pointerId)
+    }
+    dragRef.current = null
+    setDragging(null)
+  }
+
+  return (
+    <PlaygroundFigure>
+      <div className="flex flex-col gap-6 p-4 sm:p-8">
+        <div className="relative w-full">
+          {/* eslint-disable-next-line @next/next/no-img-element -- local docs asset */}
+          <img
+            alt="Apple Studio Display"
+            className="relative z-0 w-full select-none"
+            draggable={false}
+            src="/docs/studio-display.png?v=3"
+          />
+
+          <div
+            aria-hidden="true"
+            className="absolute z-10 overflow-hidden"
+            ref={desktopRef}
+            style={SCREEN_INSET}
+          >
+            {/* Menu bar */}
+            <div className="absolute inset-x-0 top-0 z-30 flex h-[5.2%] items-center justify-between bg-[rgb(255_255_255/55%)] px-[1.5%] text-[rgb(0_0_0/85%)] shadow-[inset_0_-0.5px_0_rgb(0_0_0/14%)] backdrop-blur-[8px]">
+              <div className="flex items-center gap-[0.6em] font-['SF_Pro_Text',ui-sans-serif,system-ui,sans-serif] text-[7px] font-medium leading-none tracking-[-0.01em]">
+                <span className="text-[8.5px] leading-none"></span>
+                <span className="font-semibold">Finder</span>
+                <span>File</span>
+                <span>Edit</span>
+                <span>View</span>
+                <span>Go</span>
+              </div>
+              <div className="flex items-center gap-[0.55em] font-['SF_Pro_Text',ui-sans-serif,system-ui,sans-serif] text-[7px] font-medium leading-none tabular-nums">
+                <span>Mon 3:41</span>
+              </div>
+            </div>
+
+            {/* Windows */}
+            {windows.map(([name, step]) => {
+              const widthPct = (step.px / DISPLAY_CSS_WIDTH) * 100
+              const isActive = active === name
+              const dimmed = active !== null && !isActive
+              const offset = offsets[name]
+              const zIndex = stack.indexOf(name) + 1
+              return (
+                <div
+                  className={cn(
+                    "absolute top-[51%] left-1/2 flex flex-col overflow-hidden rounded-[7px] bg-[#ffffff] transition-[opacity,box-shadow] duration-(--duration-standard) ease-(--ease-enter)",
+                    isActive
+                      ? "shadow-[0_22px_48px_rgb(0_0_0/48%),0_0_0_0.5px_rgb(0_0_0/30%)]"
+                      : "shadow-[0_12px_32px_rgb(0_0_0/36%),0_0_0_0.5px_rgb(0_0_0/22%)]",
+                    dimmed && "opacity-40",
+                    dragging === name && "transition-none"
+                  )}
+                  key={name}
+                  onMouseEnter={() => {
+                    if (!dragging) setActive(name)
+                  }}
+                  onMouseLeave={() => {
+                    if (!dragging) setActive(null)
+                  }}
+                  style={{
+                    width: `${widthPct}%`,
+                    aspectRatio: "4 / 3",
+                    zIndex,
+                    transform: `translate(calc(-50% + ${offset.x}px), calc(-50% + ${offset.y}px))`,
+                  }}
+                >
+                  <div
+                    className="relative flex h-[15px] shrink-0 cursor-default items-center bg-linear-to-b from-[#f6f6f6] to-[#ececec] px-[7px] shadow-[inset_0_1px_0_rgb(255_255_255/80%),inset_0_-0.5px_0_rgb(0_0_0/10%)]"
+                    onPointerCancel={endDrag}
+                    onPointerDown={(event) => onTitlePointerDown(event, name)}
+                    onPointerMove={onTitlePointerMove}
+                    onPointerUp={endDrag}
+                  >
+                    <MacTrafficLights />
+                    <span className="pointer-events-none absolute inset-x-0 text-center font-['SF_Pro_Text',ui-sans-serif,system-ui,sans-serif] text-[7px] font-medium tracking-[-0.01em] text-[rgb(0_0_0/52%)]">
+                      {name}
+                    </span>
+                  </div>
+                  <div className="min-h-0 flex-1 bg-[#fafafa]" />
+                </div>
+              )
+            })}
+
+            {/* Dock */}
+            <div className="absolute bottom-[1.8%] left-1/2 z-30 flex h-[8%] -translate-x-1/2 items-end gap-[4px] rounded-[12px] bg-[rgb(255_255_255/22%)] px-[6px] py-[4px] shadow-[inset_0_0_0_0.5px_rgb(255_255_255/55%),0_10px_24px_rgb(0_0_0/30%)] backdrop-blur-[10px]">
+              {DOCK_ICONS.map((icon) => (
+                <span
+                  className="aspect-square h-full rounded-[22%] shadow-[inset_0_0.5px_0_rgb(255_255_255/65%),0_1px_2px_rgb(0_0_0/28%)]"
+                  key={icon.from}
+                  style={{
+                    backgroundImage: `linear-gradient(180deg, ${icon.from}, ${icon.to})`,
+                  }}
+                />
+              ))}
+            </div>
+          </div>
+        </div>
+
+        <p className="text-center text-xs text-muted-foreground">
+          Window widths on a Studio Display at 2560×1440
+        </p>
+
+        <ul className="flex flex-col gap-3">
+          {BREAKPOINT_STEPS.map(([name, step]) => {
+            const isActive = active === name
+            return (
+              <li key={name}>
+                <button
+                  className={cn(
+                    "grid w-full grid-cols-[2.5rem_1fr] items-center gap-x-3 gap-y-1 rounded-sm text-left transition-colors duration-(--duration-standard) ease-(--ease-enter)",
+                    isActive ? "text-foreground" : "text-muted-foreground hover:text-foreground"
+                  )}
+                  onBlur={() => setActive(null)}
+                  onFocus={() => setActive(name)}
+                  onMouseEnter={() => setActive(name)}
+                  onMouseLeave={() => setActive(null)}
+                  type="button"
+                >
+                  <span className="font-mono text-xs">{name}</span>
+                  <span
+                    className={cn(
+                      "h-1.5 overflow-hidden rounded-full bg-foreground/10 transition-opacity duration-(--duration-standard)",
+                      active !== null && !isActive && "opacity-40"
+                    )}
+                  >
+                    <span
+                      className={cn(
+                        "block h-1.5 rounded-full transition-[width,background-color] duration-(--duration-standard)",
+                        isActive ? "bg-foreground/55" : "bg-foreground/30"
+                      )}
+                      style={{
+                        width: `${(step.px / DISPLAY_CSS_WIDTH) * 100}%`,
+                      }}
+                    />
+                  </span>
+                  <span className="col-start-2 text-sm">
+                    {step.rem} · {step.px}px. {step.role}
+                  </span>
+                </button>
+              </li>
+            )
+          })}
+        </ul>
+      </div>
+    </PlaygroundFigure>
+  )
+}
+
+export function FoundationsSpacing({
+  steps,
+}: {
+  steps: readonly number[]
+}) {
   return (
     <PreviewWell className="flex flex-wrap items-end gap-4 p-6">
-      {SPACE_STEPS.map((px) => (
+      {steps.map((px) => (
         <div className="flex flex-col items-center gap-2" key={px}>
           <div
             className="bg-foreground/20"
             style={{ width: px, height: px }}
           />
           <span className="font-mono text-xs text-muted-foreground">{px}</span>
-        </div>
-      ))}
-    </PreviewWell>
-  )
-}
-
-export function FoundationsControlSizes() {
-  return (
-    <PreviewWell className="flex flex-col gap-3 p-6">
-      {CONTROL_SIZES.map((size) => (
-        <div className="flex items-center gap-3" key={size.label}>
-          <span
-            className={cn(
-              "inline-flex items-center rounded-sm bg-secondary px-2.5 font-medium text-secondary-foreground",
-              size.className
-            )}
-          >
-            {size.label}
-          </span>
-          <span className="font-mono text-xs text-muted-foreground">
-            {size.size}
-          </span>
         </div>
       ))}
     </PreviewWell>
@@ -808,25 +1042,32 @@ const CONCENTRIC_CONTEXTS = [
 
 type ConcentricContext = (typeof CONCENTRIC_CONTEXTS)[number]["value"]
 
-const CONCENTRIC_TOKEN_PRESETS: readonly {
-  value: RadiusToken
-  label: string
-  px: number
-}[] = [
-  { value: "lg", label: "lg · 12", px: RADIUS_TOKENS.lg.px },
-  { value: "xl", label: "xl · 14", px: RADIUS_TOKENS.xl.px },
-  { value: "2xl", label: "2xl · 18", px: RADIUS_TOKENS["2xl"].px },
-  { value: "3xl", label: "3xl · 22", px: RADIUS_TOKENS["3xl"].px },
+// The --radius-* ladder in app/globals.css as offsets from --radius. Token
+// px move with the kit's Radius setting, so these are not fixed values.
+const RADIUS_OFFSETS: Record<RadiusToken, number> = {
+  xs: -6,
+  sm: -4,
+  md: -2,
+  lg: 0,
+  xl: 2,
+  "2xl": 6,
+  "3xl": 10,
+}
+
+const CONCENTRIC_TOKEN_PRESETS: readonly RadiusToken[] = [
+  "lg",
+  "xl",
+  "2xl",
+  "3xl",
 ]
 
-function radiusUtilityFor(px: number): string {
-  const match = (
-    Object.entries(RADIUS_TOKENS) as [
-      RadiusToken,
-      (typeof RADIUS_TOKENS)[RadiusToken],
-    ][]
-  ).find(([, token]) => token.px === px)
-  return match ? match[1].className : `concentric-radius-[${px}px]`
+function radiusUtilityFor(px: number, floor: number): string {
+  const token = (Object.keys(RADIUS_OFFSETS) as RadiusToken[]).find(
+    (t) => floor + RADIUS_OFFSETS[t] === px
+  )
+  return token
+    ? RADIUS_TOKENS[token].className
+    : `concentric-radius-[${px}px]`
 }
 
 function paddingUtilityFor(px: number): string {
@@ -839,14 +1080,18 @@ function ConcentricSpecimen({
   context,
   outer,
   padding,
+  floor,
 }: {
   mode: "naive" | "concentric"
   context: ConcentricContext
   outer: number
   padding: number
+  floor: number
 }) {
   const isConcentric = mode === "concentric"
-  const inner = isConcentric ? concentricRadius(outer, padding) : outer
+  const inner = isConcentric
+    ? concentricRadius(outer, padding, 0, floor)
+    : outer
   const outerStyle: CSSProperties = isConcentric
     ? concentricStyle({ radius: outer, padding, applyPadding: true })
     : ({
@@ -863,7 +1108,7 @@ function ConcentricSpecimen({
 
   return (
     <div className="flex min-w-0 flex-col gap-2.5">
-      <div className="flex flex-wrap items-baseline justify-between gap-2">
+      <div className="flex flex-col gap-2">
         <span
           className={cn(
             "text-xs font-medium",
@@ -874,7 +1119,7 @@ function ConcentricSpecimen({
         </span>
         <span className="font-mono text-xs text-muted-foreground tabular-nums">
           {isConcentric
-            ? `max(0, ${outer} − ${padding}) = ${inner}px`
+            ? `min(${outer}, max(${floor}, ${outer} − ${padding})) = ${inner}px`
             : `inner = ${outer}px`}
         </span>
       </div>
@@ -918,7 +1163,7 @@ function ConcentricSpecimen({
             <Input
               aria-label={isConcentric ? "Concentric input" : "Naive input"}
               className={controlRadiusClass}
-              defaultValue="prometheus.dev"
+              defaultValue="mercury.dev"
               readOnly
             />
             <div className="flex items-center justify-end gap-2">
@@ -997,10 +1242,15 @@ export function FoundationsConcentricRadius() {
   const [outer, setOuter] = React.useState(22)
   const [padding, setPadding] = React.useState(10)
   const [context, setContext] = React.useState<ConcentricContext>("card")
+  const floor = useConcentricMinRadius()
 
-  const radiusClass = radiusUtilityFor(outer)
+  const radiusClass = radiusUtilityFor(outer, floor)
   const paddingClass = paddingUtilityFor(padding)
-  const matchedPreset = CONCENTRIC_TOKEN_PRESETS.find((p) => p.px === outer)
+  const presets = CONCENTRIC_TOKEN_PRESETS.map((token) => {
+    const px = floor + RADIUS_OFFSETS[token]
+    return { value: token, px, label: `${token} · ${px}` }
+  })
+  const matchedPreset = presets.find((p) => p.px === outer)
 
   const code =
     context === "card"
@@ -1009,7 +1259,7 @@ export function FoundationsConcentricRadius() {
 </div>`
       : context === "input"
         ? `<div className="${radiusClass} ${paddingClass} bg-surface-3 shadow-surface-3">
-  <Input className="rounded-concentric" placeholder="prometheus.dev" />
+  <Input className="rounded-concentric" placeholder="mercury.dev" />
 </div>`
         : context === "media"
           ? `<div className="${radiusClass} ${paddingClass} bg-surface-3 shadow-surface-3">
@@ -1025,12 +1275,14 @@ export function FoundationsConcentricRadius() {
         <div className="grid w-full gap-6 sm:grid-cols-2">
           <ConcentricSpecimen
             context={context}
+            floor={floor}
             mode="naive"
             outer={outer}
             padding={padding}
           />
           <ConcentricSpecimen
             context={context}
+            floor={floor}
             mode="concentric"
             outer={outer}
             padding={padding}
@@ -1048,6 +1300,7 @@ export function FoundationsConcentricRadius() {
           }}
           step={1}
           value={outer}
+          variant="scrubber"
         />
         <Slider
           formatValue={(v) => `${v}px`}
@@ -1059,11 +1312,12 @@ export function FoundationsConcentricRadius() {
           }}
           step={1}
           value={padding}
+          variant="scrubber"
         />
       </div>
       <PlaygroundRow label="Token">
         <div className="flex w-full flex-wrap gap-1">
-          {CONCENTRIC_TOKEN_PRESETS.map((preset) => {
+          {presets.map((preset) => {
             const active = matchedPreset?.value === preset.value
             return (
               <button
@@ -1102,8 +1356,11 @@ export function FoundationsFocus() {
       <span className="inline-flex h-8 items-center rounded-sm border border-border bg-background px-2.5 text-sm font-medium">
         Rest
       </span>
+      <span className="relative isolate inline-flex h-8 items-center rounded-sm border border-transparent bg-background px-2.5 text-sm font-medium before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-hover before:opacity-100">
+        <span className="relative z-[1]">Focus (match hover)</span>
+      </span>
       <span className="inline-flex h-8 items-center rounded-sm border border-ring bg-background px-2.5 text-sm font-medium outline-none ring-3 ring-ring/50">
-        Focus
+        Focus (ring)
       </span>
     </PreviewWell>
   )

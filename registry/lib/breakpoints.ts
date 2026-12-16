@@ -1,8 +1,8 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
 
 /**
  * Viewport widths. Theme variables `--breakpoint-*` are the same widths in
- * rem (a 16px root). Below `md`, usePrometheus().isMobile is true.
+ * rem (a 16px root). Below `md`, useMercury().isMobile is true.
  */
 export const breakpoints = {
   sm: {

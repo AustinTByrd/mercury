@@ -10,23 +10,29 @@ import {
   DocsArticle,
   DocsProse,
   DocsSection,
+  DocsSubsection,
   DocsTable,
 } from "@/components/site/docs-article"
-import { MachineSections, statesToc } from "@/components/site/machine-sections"
-import { getCatalogItem } from "@/lib/catalog"
+import { getCatalogItem, installCommand } from "@/lib/catalog"
 
 export const metadata: Metadata = {
-  title: "Tabs — Prometheus",
+  title: "Tabs — Mercury",
   description:
     "Horizontal pill tabs with a raised default-button selection indicator, gliding hover wash, optional active-label collapse, and manual keyboard activation.",
 }
 
 const toc = [
   { id: "overview", title: "Overview" },
-  { id: "default", title: "Default" },
-  { id: "icons", title: "With icons" },
-  { id: "active-label", title: "Active label" },
-  { id: "size", title: "Size" },
+  {
+    id: "variants",
+    title: "Variants",
+    items: [
+      { id: "default", title: "Default" },
+      { id: "icons", title: "With icons" },
+      { id: "active-label", title: "Active label" },
+      { id: "size", title: "Size" },
+    ],
+  },
   { id: "api", title: "API" },
 ]
 
@@ -35,53 +41,46 @@ export default function TabsPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={[...toc, ...statesToc("tabs")]}>
-      <DocsSection id="default" title="Default">
-        <DocsProse>
-          The selected tab wears the default Button surface and tactile shadow
-          in a full pill, springing across tabs on <code>spring.moderate</code>.
-          Hovering an unselected tab brings in a soft wash that glides between
-          neighbors on the same side and fades in fresh past the selected pill
-          rather than crossing over it. Keyboard arrows move focus while Enter
-          or Space selects.
-        </DocsProse>
-        <TabsDefaultDemo />
-      </DocsSection>
+    <DocsArticle install={installCommand(item.slug)} lede={item.description} title={item.title} toc={toc}>
+      <DocsSection id="variants" title="Variants">
+        <DocsSubsection id="default" title="Default">
+          <DocsProse>
+            The selected tab is the default Button surface, in a pill. Hover
+            washes glide between unselected tabs and do not cross the selected
+            one. Arrows move focus. Enter or Space selects.
+          </DocsProse>
+          <TabsDefaultDemo />
+        </DocsSubsection>
 
-      <DocsSection id="icons" title="With icons">
-        <DocsProse>
-          Pass a Heroicons component (<code>@heroicons/react/16/solid</code>) or
-          element to <code>icon</code>. Active and inactive tabs share the same{" "}
-          <code>font-medium</code> weight and transition only in color.
-        </DocsProse>
-        <TabsIconsDemo />
-      </DocsSection>
+        <DocsSubsection id="icons" title="With icons">
+          <DocsProse>
+            Pass a Heroicons <code>16/solid</code> icon to <code>icon</code>.
+            Weight stays <code>font-medium</code>. Only color changes.
+          </DocsProse>
+          <TabsIconsDemo />
+        </DocsSubsection>
 
-      <DocsSection id="active-label" title="Active label">
-        <DocsProse>
-          Set <code>activeLabel</code> when every tab has an icon. Inactive tabs
-          collapse to circular icon targets while keeping their accessible name
-          via <code>aria-label</code>, and the selected tab expands smoothly to
-          its measured width.
-        </DocsProse>
-        <TabsActiveLabelDemo />
-      </DocsSection>
+        <DocsSubsection id="active-label" title="Active label">
+          <DocsProse>
+            <code>activeLabel</code> collapses inactive tabs to the icon. The
+            selected tab expands to its measured width. Keep the name on{" "}
+            <code>aria-label</code>.
+          </DocsProse>
+          <TabsActiveLabelDemo />
+        </DocsSubsection>
 
-      <DocsSection id="size" title="Size">
-        <DocsProse>
-          Sizes match Button and Input (<code>sm</code> 28px,{" "}
-          <code>default</code> 32px, <code>lg</code> 36px), so a tab bar lines
-          up cleanly beside controls of the same height.
-        </DocsProse>
-        <TabsSizeDemo />
+        <DocsSubsection id="size" title="Size">
+          <DocsProse>
+            <code>sm</code> 28px, <code>default</code> 32px, <code>lg</code> 36px,
+            so a tab bar lines up with Button and Input.
+          </DocsProse>
+          <TabsSizeDemo />
+        </DocsSubsection>
       </DocsSection>
 
       <DocsSection id="api" title="API">
         <DocsProse>
-          <code>Tabs</code> wraps Base UI <code>Tabs.Root</code> and{" "}
-          <code>Tabs.List</code> with manual activation (
-          <code>activateOnFocus=&#123;false&#125;</code>), roving tabindex, and
-          Arrow/Home/End navigation.
+          Manual activation: arrows move focus, Enter or Space selects.
         </DocsProse>
         <DocsTable
           headers={["Component / Prop", "Type", "Default"]}
@@ -114,7 +113,6 @@ export default function TabsPage() {
           ]}
         />
       </DocsSection>
-      <MachineSections slug="tabs" />
     </DocsArticle>
   )
 }

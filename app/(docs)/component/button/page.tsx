@@ -14,23 +14,35 @@ import {
   DocsArticle,
   DocsProse,
   DocsSection,
+  DocsSubsection,
   DocsTable,
 } from "@/components/site/docs-article"
-import { MachineSections, statesToc } from "@/components/site/machine-sections"
-import { getCatalogItem } from "@/lib/catalog"
+import { getCatalogItem, installCommand } from "@/lib/catalog"
 
 export const metadata: Metadata = {
-  title: "Button — Prometheus",
+  title: "Button — Mercury",
   description:
-    "Base UI button on Prometheus tokens: an elevated default plus five fallback variants, control-height sizes, inline icons, and the shared focus ring.",
+    "Base UI button on Mercury tokens: an elevated default plus five fallback variants, control-height sizes, inline icons, and the shared focus ring.",
 }
 
 const toc = [
   { id: "overview", title: "Overview" },
-  { id: "variant", title: "Variant" },
-  { id: "size", title: "Size" },
-  { id: "pill", title: "Pill" },
-  { id: "icon", title: "Icon" },
+  {
+    id: "anatomy",
+    title: "Anatomy",
+    items: [
+      { id: "icon", title: "Icon" },
+    ],
+  },
+  {
+    id: "variants",
+    title: "Variants",
+    items: [
+      { id: "variant", title: "Style" },
+      { id: "size", title: "Size" },
+      { id: "pill", title: "Pill" },
+    ],
+  },
   { id: "state", title: "State" },
   { id: "link", title: "Buttons and links" },
   { id: "api", title: "API" },
@@ -41,87 +53,78 @@ export default function ButtonPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={[...toc, ...statesToc("button")]}>
-      <DocsSection id="variant" title="Variant">
-        <DocsProse>
-          Reach for Default first. It is a white surface one short shadow above
-          the page, and most actions belong in it. The other variants are
-          fallbacks for the hierarchy: Primary is a dark brown gradient for the
-          one action a view is about, brightening a touch on hover and dimming
-          as it presses in. Outlined draws a border with no fill for actions
-          beside a Default, and ghost carries quiet actions in toolbars and
-          rows. Destructive is only for actions that remove something. Link
-          points outside the app.
-        </DocsProse>
-        <ButtonVariantDemo />
-      </DocsSection>
-      <DocsSection id="size" title="Size">
-        <DocsProse>
-          Heights follow the{" "}
-          <Link href="/foundations#controls">control sizes</Link>, so a button
-          lines up with an input of the same size. Each size has a square icon
-          counterpart. Keep adjacent controls on the same size.
-        </DocsProse>
-        <ButtonSizeDemo />
+    <DocsArticle install={installCommand(item.slug)} lede={item.description} title={item.title} toc={toc}>
+      <DocsSection id="anatomy" title="Anatomy">
+        <DocsSubsection id="icon" title="Icon">
+          <DocsProse>
+            <code>data-icon=&quot;inline-start&quot;</code> or{" "}
+            <code>&quot;inline-end&quot;</code> trims that side so the label stays
+            centered. Icon-only buttons need an <code>aria-label</code>. Icons
+            are Heroicons <code>16/solid</code>.
+          </DocsProse>
+          <ButtonIconDemo />
+        </DocsSubsection>
       </DocsSection>
 
-      <DocsSection id="pill" title="Pill">
-        <DocsProse>
-          <code>pill</code> rounds any variant and size fully. Text buttons gain
-          a little padding on each side, so the label sits clear of the curve
-          instead of crowding it. Icon-only sizes become circles.
-        </DocsProse>
-        <ButtonPillDemo />
-      </DocsSection>
+      <DocsSection id="variants" title="Variants">
+        <DocsSubsection id="variant" title="Style">
+          <DocsProse>
+            Default first: a white surface, one short shadow above the page.
+            Primary is the one action a view is about. Outlined sits beside a
+            Default. Ghost is for toolbars. Destructive removes something. Link
+            leaves the app.
+          </DocsProse>
+          <ButtonVariantDemo />
+        </DocsSubsection>
+        <DocsSubsection id="size" title="Size">
+          <DocsProse>
+            Heights follow the{" "}
+            <Link href="/foundations/space#controls">control sizes</Link>, so a
+            button lines up with an input. Keep adjacent controls on the same
+            size.
+          </DocsProse>
+          <ButtonSizeDemo />
+        </DocsSubsection>
 
-      <DocsSection id="icon" title="Icon">
-        <DocsProse>
-          Mark an icon with <code>data-icon=&quot;inline-start&quot;</code> or{" "}
-          <code>&quot;inline-end&quot;</code> and the button trims its padding
-          on that side to keep the label optically centered. Icon-only buttons
-          need an <code>aria-label</code>. Icons come from Heroicons&apos; 16px
-          solid set, <code>@heroicons/react/16/solid</code>, which is drawn for
-          control sizes.
-        </DocsProse>
-        <ButtonIconDemo />
+        <DocsSubsection id="pill" title="Pill">
+          <DocsProse>
+            <code>pill</code> rounds any variant, with extra side padding so the
+            label clears the curve. Icon-only sizes become circles. In a group,
+            tighten the gap one step.
+          </DocsProse>
+          <ButtonPillDemo />
+        </DocsSubsection>
       </DocsSection>
 
       <DocsSection id="state" title="State">
         <DocsProse>
-          Disabled buttons fade to half opacity and stop taking pointer events.
-          For pending work, disable the button and swap in a{" "}
-          <code>Spinner</code> as the start icon so the width barely moves.
+          Disabled fades to half opacity and ignores the pointer. Pending work
+          swaps in a <code>Spinner</code> and stays disabled, so the width barely
+          moves.
         </DocsProse>
         <DocsProse>
-          When the content changes, whether the text, an icon, or a loading
-          state, the old content slides down, fades, and blurs out while the new
-          content drops in from above, and the width eases to fit. The swap
-          takes 220ms on <code>cubic-bezier(0.23, 1, 0.32, 1)</code>, after{" "}
-          <a href="https://microinteractions.dev/text-swap/">
-            microinteractions.dev&apos;s text swap
-          </a>
-          . Under reduced motion the content crossfades in 150ms without
-          sliding, blurring, or resizing. Nothing animates on first render.
+          A label, icon, or loading change swaps in place and the width eases to
+          fit. Timing follows <Link href="/component/motion">Motion</Link>.
+          Reduced motion crossfades. Nothing animates on first render.
         </DocsProse>
         <ButtonStateDemo />
       </DocsSection>
 
       <DocsSection id="link" title="Buttons and links">
         <DocsProse>
-          Buttons route within the app: they take an action or move to another
-          screen of the same product. Links leave it. The <code>link</code>{" "}
-          variant is for external destinations, opens in a new tab, and ends
-          with an arrow so the exit reads before the click.
+          Buttons stay in the app. <code>link</code> leaves it, in a new tab,
+          with an arrow.
         </DocsProse>
         <DocsProse>
           For an internal route, render a Next <code>Link</code> through{" "}
-          <code>Button</code> with <code>nativeButton=&#123;false&#125;</code>{" "}
-          so it keeps the elevated default surface, link semantics, and
-          prefetching. Reach for <code>buttonVariants</code> only when you are
-          styling something that is not a <code>Button</code>.
+          <code>Button</code> with <code>nativeButton=&#123;false&#125;</code>.{" "}
+          For bare markup that is not a <code>Button</code>, import{" "}
+          <code>buttonVariants</code> from{" "}
+          <code>@/components/ui/button-variants</code> (server-safe; calling it
+          from the client <code>button</code> module fails in RSCs).
         </DocsProse>
         <ButtonLinkDemo />
-        <CodeBlock>{`<Button nativeButton={false} render={<Link href="/foundations" />}>
+        <CodeBlock>{`<Button nativeButton={false} render={<Link href="/foundations/color" />}>
   Read the foundations
   <ArrowRightIcon data-icon="inline-end" />
 </Button>
@@ -155,15 +158,7 @@ export default function ButtonPage() {
             [<code key="p">pill</code>, "boolean", <code key="d">false</code>],
           ]}
         />
-        <DocsProse>
-          Prefer <code>render</code> with <code>nativeButton=&#123;false&#125;</code>{" "}
-          when the control should be a link. <code>buttonVariants</code> takes
-          the same <code>variant</code>, <code>size</code>, and{" "}
-          <code>pill</code> for one-off styling, but the default elevated
-          surface only lands when you go through <code>Button</code>.
-        </DocsProse>
       </DocsSection>
-      <MachineSections slug="button" />
     </DocsArticle>
   )
 }

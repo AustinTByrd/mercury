@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "mercury-provider",
+  "title": "Mercury Provider",
+  "description": "App provider for Mercury. Supplies isMobile, light/dark theme (Activity-safe), size/shape/focus ladders, TooltipProvider, and SurfaceProvider (substrate 1) once at the root. Use useMercury() instead of adding a second breakpoint hook beside every dialog or menu. Import useTheme from @/lib/theme-mode.",
+  "registryDependencies": [
+    "AustinTByrd/mercury/tooltip",
+    "AustinTByrd/mercury/elevated",
+    "AustinTByrd/mercury/breakpoints",
+    "AustinTByrd/mercury/theme",
+    "AustinTByrd/mercury/theme-mode",
+    "AustinTByrd/mercury/size-context",
+    "AustinTByrd/mercury/shape-context",
+    "AustinTByrd/mercury/focus-context"
+  ],
+  "files": [
+    {
+      "path": "registry/components/mercury-provider.tsx",
+      "content": "// @mercury 0.3.0\n\"use client\"\n\nimport * as React from \"react\"\n\nimport { TooltipProvider } from \"@/components/ui/tooltip\"\nimport { breakpoints } from \"@/lib/breakpoints\"\nimport {\n  FocusProvider,\n  type FocusStyle,\n} from \"@/lib/focus-context\"\nimport {\n  ShapeProvider,\n  type ShapeVariant,\n} from \"@/lib/shape-context\"\nimport {\n  SizeProvider,\n  type SizeVariant,\n} from \"@/lib/size-context\"\nimport { SurfaceProvider } from \"@/lib/surface-context\"\nimport { ThemeProvider } from \"@/lib/theme-mode\"\n\ntype MercuryContextValue = {\n  isMobile: boolean\n}\n\nconst MercuryContext = React.createContext<MercuryContextValue | null>(\n  null\n)\n\nexport function useMercury() {\n  const context = React.useContext(MercuryContext)\n\n  if (!context) {\n    throw new Error(\"useMercury must be used within MercuryProvider.\")\n  }\n\n  return context\n}\n\nexport function MercuryProvider({\n  children,\n  breakpoint = breakpoints.md.px,\n  isMobile: isMobileProp,\n  defaultTheme = \"dark\",\n  enableSystem = true,\n  forcedTheme,\n  size = \"default\",\n  shape = \"rounded\",\n  focusStyle = \"match-hover\",\n}: {\n  children: React.ReactNode\n  breakpoint?: number\n  isMobile?: boolean\n  defaultTheme?: \"light\" | \"dark\" | \"system\"\n  enableSystem?: boolean\n  forcedTheme?: \"light\" | \"dark\"\n  size?: SizeVariant\n  shape?: ShapeVariant\n  focusStyle?: FocusStyle\n}) {\n  const [isMobileDetected, setIsMobileDetected] = React.useState(false)\n\n  React.useEffect(() => {\n    const media = window.matchMedia(`(max-width: ${breakpoint - 1}px)`)\n    const update = () => setIsMobileDetected(media.matches)\n\n    update()\n    media.addEventListener(\"change\", update)\n    return () => media.removeEventListener(\"change\", update)\n  }, [breakpoint])\n\n  const isMobile = isMobileProp ?? isMobileDetected\n\n  return (\n    <ThemeProvider\n      attribute=\"class\"\n      // Snap palette changes together. Without this, controls that transition\n      // background-color fade while the page snaps (reads as a flash).\n      // Theme mode uses a shared external store so Next.js cacheComponents /\n      // Activity cannot re-apply a stale light/dark class from a hidden tree.\n      disableTransitionOnChange\n      defaultTheme={defaultTheme}\n      enableSystem={enableSystem}\n      forcedTheme={forcedTheme}\n    >\n      <SizeProvider size={size}>\n        <ShapeProvider shape={shape}>\n          <FocusProvider focusStyle={focusStyle}>\n            <TooltipProvider>\n              <MercuryContext.Provider value={{ isMobile }}>\n                <SurfaceProvider value={1}>{children}</SurfaceProvider>\n              </MercuryContext.Provider>\n            </TooltipProvider>\n          </FocusProvider>\n        </ShapeProvider>\n      </SizeProvider>\n    </ThemeProvider>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "components/mercury-provider.tsx"
+    }
+  ],
+  "type": "registry:component"
+}

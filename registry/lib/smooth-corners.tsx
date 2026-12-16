@@ -1,8 +1,9 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
 "use client"
 
 import {
   useCallback,
+  useEffect,
   useMemo,
   useState,
   type Ref,
@@ -18,7 +19,7 @@ import {
   type UseEffectsOptions,
 } from "@lisse/react"
 
-/** Prometheus default: Lisse squircle at full smoothing. */
+/** Mercury default: Lisse squircle at full smoothing. */
 export const SQUIRCLE = {
   curve: "squircle",
   smoothing: 1,
@@ -29,31 +30,104 @@ function corner(radius: number): CornerConfig {
 }
 
 /**
- * Radius presets aligned to Prometheus `--radius*` tokens
- * (`--radius: 0.75rem` → lg = 12px).
+ * Radius presets aligned to Mercury `--radius*` tokens
+ * (`--radius: 0.875rem` → lg = 14px).
  *
  * Always Lisse squircle with smoothing `1`.
  */
 export const CORNERS = {
-  xs: corner(6),
-  sm: corner(8),
-  md: corner(10),
-  lg: corner(12),
-  xl: corner(14),
-  "2xl": corner(18),
+  xs: corner(8),
+  sm: corner(10),
+  md: corner(12),
+  lg: corner(14),
+  xl: corner(16),
+  "2xl": corner(20),
 } as const satisfies Record<string, CornerConfig>
 
 export type CornerSize = keyof typeof CORNERS
 
-/** Conventional sizes used by Prometheus overlays. */
+/** Conventional sizes used by Mercury overlays. Tokens, so they follow `--radius`. */
 export const OVERLAY_CORNERS = {
-  menu: CORNERS.lg,
-  popover: CORNERS.lg,
-  tooltip: CORNERS.sm,
-  toast: CORNERS.lg,
-  dialog: CORNERS.xl,
-  panel: CORNERS.xl,
-} as const
+  menu: "lg",
+  popover: "lg",
+  tooltip: "sm",
+  toast: "lg",
+  dialog: "xl",
+  panel: "xl",
+} as const satisfies Record<string, CornerSize>
+
+/** Each `--radius-*` token as an offset from `--radius`, mirroring `app/globals.css`. */
+const TOKEN_DELTA_PX: Record<CornerSize, number> = {
+  xs: -6,
+  sm: -4,
+  md: -2,
+  lg: 0,
+  xl: 2,
+  "2xl": 6,
+}
+
+/** Floors that clamp small tokens (`max(2px, ...)` in `globals.css`). */
+const TOKEN_FLOOR_PX: Partial<Record<CornerSize, number>> = { xs: 2, sm: 2 }
+
+/** Fallback keeps the expression valid when the host app hasn't set `--radius`. */
+const RADIUS_VAR = "var(--radius, 0.875rem)"
+
+/** CSS for a token, so `--concentric-radius` and first paint track the live `--radius`. */
+function tokenCssRadius(size: CornerSize): string {
+  const delta = TOKEN_DELTA_PX[size]
+  const sum =
+    delta === 0
+      ? RADIUS_VAR
+      : `calc(${RADIUS_VAR} ${delta < 0 ? "-" : "+"} ${Math.abs(delta)}px)`
+  const floor = TOKEN_FLOOR_PX[size]
+  return floor === undefined ? sum : `max(${floor}px, ${sum})`
+}
+
+/** Lisse needs a number, so resolve a token against the measured `--radius` in px. */
+function liveTokenRadius(size: CornerSize, radiusPx: number): number {
+  return Math.max(TOKEN_FLOOR_PX[size] ?? 0, radiusPx + TOKEN_DELTA_PX[size])
+}
+
+/**
+ * The live `--radius` in CSS px. Lisse builds its clip-path in JavaScript from
+ * a number, so this measures a probe and re-reads it when the kit changes
+ * `--radius` on `<html>`. Starts at the Soft `lg` value so SSR has a sane value.
+ */
+export function useRadiusPx(): number {
+  const [px, setPx] = useState<number>(CORNERS.lg.radius)
+
+  useEffect(() => {
+    const probe = document.createElement("div")
+    probe.style.cssText = `position:absolute;visibility:hidden;pointer-events:none;height:0;width:${RADIUS_VAR}`
+    document.body.appendChild(probe)
+
+    const read = () => setPx(probe.getBoundingClientRect().width)
+    read()
+
+    const observer = new MutationObserver(read)
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["style", "class"],
+    })
+
+    return () => {
+      observer.disconnect()
+      probe.remove()
+    }
+  }, [])
+
+  return px
+}
+
+function resolveLiveCorners(
+  corners: SmoothCornerOptions | CornerSize,
+  radiusPx: number
+): SmoothCornerOptions {
+  if (typeof corners === "string") {
+    return { ...SQUIRCLE, radius: liveTokenRadius(corners, radiusPx) }
+  }
+  return resolveCorners(corners)
+}
 
 export type EdgeSide = "top" | "right" | "bottom" | "left"
 
@@ -104,6 +178,7 @@ export function resolveCorners(
 export function cornersCssRadius(
   corners: SmoothCornerOptions | CornerSize = OVERLAY_CORNERS.panel
 ): string {
+  if (typeof corners === "string") return tokenCssRadius(corners)
   return cornerOptionsToBorderRadius(resolveCorners(corners))
 }
 
@@ -184,8 +259,12 @@ export function useCorners(
   corners: SmoothCornerOptions | CornerSize = OVERLAY_CORNERS.panel,
   effectsOptions?: UseEffectsOptions
 ) {
+  const radiusPx = useRadiusPx()
   const key = cornersKey(corners)
-  const resolved = useMemo(() => resolveCorners(corners), [key, corners])
+  const resolved = useMemo(
+    () => resolveLiveCorners(corners, radiusPx),
+    [key, corners, radiusPx]
+  )
   const fallbackBorderRadius = useMemo(
     () => cornerOptionsToBorderRadius(resolved),
     [resolved]

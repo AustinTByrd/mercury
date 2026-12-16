@@ -1,35 +1,33 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "base",
-  "title": "Prometheus Base",
-  "description": "Prometheus design-system defaults for a new app. Locks Base UI, Geist, Heroicons, warm paper tokens, the type ramp, breakpoint tokens, and the @prometheus namespace. Install this with shadcn init instead of composing a theme by hand.",
+  "title": "Mercury Base",
+  "description": "Mercury design-system defaults for a new app. Locks Base UI, Geist, Heroicons, warm paper tokens, the type ramp, breakpoint tokens, and the @mercury namespace. Install this with shadcn init instead of composing a theme by hand.",
   "dependencies": [
     "class-variance-authority",
     "clsx",
     "tailwind-merge",
     "tw-animate-css",
     "@heroicons/react",
-    "next-themes",
     "@base-ui/react"
   ],
   "registryDependencies": [
     "utils",
     "font-geist",
-    "AustinTByrd/prometheus/typography",
-    "AustinTByrd/prometheus/breakpoints",
-    "AustinTByrd/prometheus/concentric-radius",
-    "AustinTByrd/prometheus/agent",
-    "AustinTByrd/prometheus/elevated",
-    "AustinTByrd/prometheus/prometheus-provider",
-    "AustinTByrd/prometheus/app-shell",
-    "AustinTByrd/prometheus/changelog",
-    "AustinTByrd/prometheus/theme"
+    "AustinTByrd/mercury/typography",
+    "AustinTByrd/mercury/breakpoints",
+    "AustinTByrd/mercury/concentric-radius",
+    "AustinTByrd/mercury/agent",
+    "AustinTByrd/mercury/elevated",
+    "AustinTByrd/mercury/mercury-provider",
+    "AustinTByrd/mercury/changelog",
+    "AustinTByrd/mercury/theme"
   ],
   "cssVars": {
     "theme": {
       "font-sans": "Geist, Geist Fallback, ui-sans-serif, system-ui, sans-serif",
       "font-mono": "Geist Mono, Geist Mono Fallback, ui-monospace, monospace",
-      "radius": "0.75rem",
+      "radius": "0.875rem",
       "color-hover": "var(--hover)",
       "color-hover-light": "var(--hover-light)"
     },
@@ -44,7 +42,7 @@
       "primary-foreground": "#fbf9f4",
       "secondary": "#eae5dc",
       "secondary-foreground": "#1f1d1a",
-      "muted": "#eae5dc",
+      "muted": "#ece8df",
       "muted-foreground": "#5f5950",
       "hover": "rgb(from var(--foreground) r g b / 8%)",
       "accent": "#eae5dc",
@@ -79,7 +77,7 @@
       "primary-foreground": "#73574A",
       "secondary": "#FEF1DF1A",
       "secondary-foreground": "#FEF1DF",
-      "muted": "#FEF1DF1A",
+      "muted": "#FEF1DF15",
       "muted-foreground": "#9A928A",
       "accent": "#FEF1DF1A",
       "accent-foreground": "#FEF1DF",
@@ -112,9 +110,9 @@
     "tailwind": {
       "baseColor": "neutral"
     },
-    "iconLibrary": "lucide",
+    "iconLibrary": "heroicons",
     "registries": {
-      "@prometheus": "https://prometheus-ui-rust.vercel.app/r/{name}.json"
+      "@mercury": "https://mercury-ui-rust.vercel.app/r/{name}.json"
     }
   }
 }

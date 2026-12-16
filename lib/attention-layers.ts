@@ -32,14 +32,14 @@ export const ATTENTION_LAYERS: readonly AttentionLayerSpec[] = [
     offset: 0,
     offsetLabel: "0",
     shadowLevel: 1,
-    shadowLabel: "none",
+    shadowLabel: "border-border",
     zIndex: "z-0",
     backdrop: "None",
     focus: "Free on page",
     focusBackdropSummary: "Free · no backdrop",
     motion: "Resting",
     guidance:
-      "The ground plane holds persistent content. Resting cards step to surface-2 without competing for attention.",
+      "The ground plane holds persistent content — surface-1 with a hairline border, no elevation shadow. Resting cards step to surface-2 without competing for attention.",
     components: [{ label: "Elevated", href: "/component/elevated" }],
   },
   {

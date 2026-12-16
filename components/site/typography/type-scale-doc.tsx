@@ -5,7 +5,7 @@ import { useState } from "react"
 import { TypeScaleChart } from "@/components/site/typography/type-scale-chart"
 import {
   formatRatio,
-  formatTracking,
+  formatOpsz,
   getLineHeightRatio,
   TYPE_SCALE,
   type TypeScaleMetric,
@@ -57,14 +57,14 @@ export function TypeScaleDoc({
 
       {/* Screen-reader accessible tabular representation of the scale */}
       <table className="sr-only">
-        <caption>Prometheus type ramp</caption>
+        <caption>Mercury type ramp</caption>
         <thead>
           <tr>
             <th scope="col">Step</th>
             <th scope="col">Font size</th>
             <th scope="col">Line height</th>
             <th scope="col">Ratio</th>
-            <th scope="col">Letter spacing</th>
+            <th scope="col">opsz</th>
           </tr>
         </thead>
         <tbody>
@@ -74,7 +74,7 @@ export function TypeScaleDoc({
               <td>{step.size}px</td>
               <td>{step.lineHeight}px</td>
               <td>{formatRatio(getLineHeightRatio(step))}</td>
-              <td>{formatTracking(step.tracking, true)}</td>
+              <td>{formatOpsz(step.opsz)}</td>
             </tr>
           ))}
         </tbody>

@@ -1,4 +1,4 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
 
 /** Shallow copy of `object` without `keys`. */
 export function omit<T extends object, K extends keyof T>(

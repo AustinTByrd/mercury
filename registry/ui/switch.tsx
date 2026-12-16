@@ -1,8 +1,9 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
 "use client"
 
 import * as React from "react"
 import { Switch as SwitchPrimitive } from "@base-ui/react/switch"
+import { useFocusStyle } from "@/lib/focus-context"
 import { cn } from "@/lib/utils"
 
 const TRACK_WIDTH = 34
@@ -36,9 +37,13 @@ function Switch({
   ...props
 }: SwitchProps) {
   const labelId = React.useId()
+  const focusStyle = useFocusStyle()
   const mounted = React.useRef(false)
   const [hovered, setHovered] = React.useState(false)
+  const [keyboardFocused, setKeyboardFocused] = React.useState(false)
   const [pressed, setPressed] = React.useState(false)
+  const activeHover =
+    hovered || (focusStyle === "match-hover" && keyboardFocused)
   const [thumbX, setThumbX] = React.useState(
     checked ? THUMB_OFFSET + THUMB_TRAVEL : THUMB_OFFSET,
   )
@@ -53,7 +58,7 @@ function Switch({
 
   const thumbWidth = pressed
     ? THUMB_SIZE + PRESS_EXTEND
-    : hovered
+    : activeHover
       ? THUMB_SIZE + PILL_EXTEND
       : THUMB_SIZE
   const thumbHeight = pressed ? THUMB_SIZE - PRESS_SHRINK : THUMB_SIZE
@@ -160,23 +165,29 @@ function Switch({
         checked={checked}
         className={cn(
           "relative shrink-0 cursor-pointer rounded-full outline-none transition-colors duration-80",
-          "focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:ring-offset-2 focus-visible:ring-offset-background",
+          "in-data-[focus-style=ring]:focus-visible:ring-3 in-data-[focus-style=ring]:focus-visible:ring-ring/50 in-data-[focus-style=ring]:focus-visible:ring-offset-2 in-data-[focus-style=ring]:focus-visible:ring-offset-background",
           // --switch-checked stays umber in both themes so the white thumb
           // keeps contrast (bg-primary flips to cream in dark).
           checked
-            ? hovered
+            ? activeHover
               ? "bg-[color-mix(in_oklab,var(--switch-checked),black_8%)]"
               : "bg-(--switch-checked)"
-            : hovered
+            : activeHover
               ? "bg-[color-mix(in_oklab,var(--accent),var(--foreground)_10%)]"
               : "bg-accent",
         )}
         disabled={disabled}
+        onBlur={() => setKeyboardFocused(false)}
         onCheckedChange={() => {
           if (didDrag.current) return
           onToggle()
         }}
         onClick={(event) => event.stopPropagation()}
+        onFocus={(event) => {
+          if (event.currentTarget.matches(":focus-visible")) {
+            setKeyboardFocused(true)
+          }
+        }}
         style={{ width: TRACK_WIDTH, height: TRACK_HEIGHT }}
         tabIndex={0}
       >

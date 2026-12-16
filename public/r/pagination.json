@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pagination",
+  "title": "Pagination",
+  "description": "Composable pagination nav with previous and next controls, page links on Button ghost styling, and an ellipsis row.",
+  "dependencies": [
+    "@heroicons/react"
+  ],
+  "registryDependencies": [
+    "utils",
+    "AustinTByrd/mercury/button",
+    "AustinTByrd/mercury/theme"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/pagination.tsx",
+      "content": "// @mercury 0.3.0\nimport * as React from \"react\"\nimport { ChevronLeftIcon, ChevronRightIcon, EllipsisHorizontalIcon } from \"@heroicons/react/16/solid\"\nimport { cn } from \"@/lib/utils\"\nimport { buttonVariants } from \"@/components/ui/button-variants\"\n\nfunction Pagination({\n  className,\n  ...props\n}: React.ComponentProps<\"nav\">) {\n  return (\n    <nav\n      role=\"navigation\"\n      aria-label=\"pagination\"\n      data-slot=\"pagination\"\n      className={cn(\"mx-auto flex w-full justify-center\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction PaginationContent({\n  className,\n  ...props\n}: React.ComponentProps<\"ul\">) {\n  return (\n    <ul\n      data-slot=\"pagination-content\"\n      className={cn(\"flex flex-row items-center gap-1\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction PaginationItem({\n  className,\n  ...props\n}: React.ComponentProps<\"li\">) {\n  return (\n    <li data-slot=\"pagination-item\" className={cn(className)} {...props} />\n  )\n}\n\ntype PaginationLinkProps = {\n  isActive?: boolean\n} & Pick<React.ComponentProps<\"a\">, \"href\"> &\n  React.ComponentProps<\"button\">\n\nfunction PaginationLink({\n  className,\n  isActive,\n  children,\n  href,\n  ...props\n}: PaginationLinkProps) {\n  const shared = cn(\n    buttonVariants({ variant: isActive ? \"outlined\" : \"ghost\", size: \"icon-sm\" }),\n    isActive && \"pointer-events-none border-foreground/20\",\n    className,\n  )\n\n  if (href != null) {\n    return (\n      <a\n        data-slot=\"pagination-link\"\n        data-active={isActive}\n        aria-current={isActive ? \"page\" : undefined}\n        className={shared}\n        href={href}\n      >\n        {children}\n      </a>\n    )\n  }\n\n  return (\n    <button\n      type=\"button\"\n      data-slot=\"pagination-link\"\n      data-active={isActive}\n      aria-current={isActive ? \"page\" : undefined}\n      className={shared}\n      {...props}\n    >\n      {children}\n    </button>\n  )\n}\n\nfunction PaginationPrevious({\n  className,\n  ...props\n}: React.ComponentProps<typeof PaginationLink>) {\n  return (\n    <PaginationLink\n      aria-label=\"Go to previous page\"\n      className={cn(\"gap-1 pl-2.5!\", className)}\n      {...props}\n    >\n      <ChevronLeftIcon className=\"size-4\" />\n      <span className=\"sr-only\">Previous</span>\n    </PaginationLink>\n  )\n}\n\nfunction PaginationNext({\n  className,\n  ...props\n}: React.ComponentProps<typeof PaginationLink>) {\n  return (\n    <PaginationLink\n      aria-label=\"Go to next page\"\n      className={cn(\"gap-1 pr-2.5!\", className)}\n      {...props}\n    >\n      <span className=\"sr-only\">Next</span>\n      <ChevronRightIcon className=\"size-4\" />\n    </PaginationLink>\n  )\n}\n\nfunction PaginationEllipsis({\n  className,\n  ...props\n}: React.ComponentProps<\"span\">) {\n  return (\n    <span\n      aria-hidden\n      data-slot=\"pagination-ellipsis\"\n      className={cn(\n        \"flex size-7 items-center justify-center text-muted-foreground\",\n        className,\n      )}\n      {...props}\n    >\n      <EllipsisHorizontalIcon className=\"size-4\" />\n      <span className=\"sr-only\">More pages</span>\n    </span>\n  )\n}\n\nexport {\n  Pagination,\n  PaginationContent,\n  PaginationEllipsis,\n  PaginationItem,\n  PaginationLink,\n  PaginationNext,\n  PaginationPrevious,\n}",
+      "type": "registry:ui",
+      "target": "components/ui/pagination.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

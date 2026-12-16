@@ -1,7 +1,9 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
 "use client"
 
 import * as React from "react"
+
+import { concentricRadius } from "@/lib/concentric-radius"
 
 export type ShapeVariant = "sharp" | "rounded" | "pill"
 
@@ -48,16 +50,16 @@ export const shapeMap: Record<ShapeVariant, ShapeClasses> = {
   },
   sharp: {
     variant: "sharp",
-    item: "rounded-[1px]",
-    bg: "rounded-[1px]",
-    focusRing: "rounded-[3px]",
-    mergedBg: "rounded-[1px]",
-    container: "rounded-[1px]",
-    button: "rounded-[1px]",
-    input: "rounded-[1px]",
-    bgRadius: 1,
-    containerRadius: 1,
-    mergedRadius: 1,
+    item: "rounded-[2px]",
+    bg: "rounded-[2px]",
+    focusRing: "rounded-[4px]",
+    mergedBg: "rounded-[2px]",
+    container: "rounded-[2px]",
+    button: "rounded-[2px]",
+    input: "rounded-[2px]",
+    bgRadius: 2,
+    containerRadius: 2,
+    mergedRadius: 2,
   },
 }
 
@@ -115,7 +117,8 @@ export function ShapeProvider({
 export function nestedRadius(
   outerRadius: number,
   inset: number,
-  borderWidth = 0
+  borderWidth = 0,
+  floor?: number
 ) {
-  return Math.max(0, outerRadius - inset - borderWidth)
+  return concentricRadius(outerRadius, inset, borderWidth, floor)
 }

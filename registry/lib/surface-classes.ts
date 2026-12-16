@@ -1,4 +1,4 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
 /**
  * Static lookup tables for surface tokens.
  *
@@ -55,18 +55,27 @@ function clampLevel(level: number) {
   return Math.round(Math.max(1, Math.min(8, level)))
 }
 
+/**
+ * Canvas is surface-1: fill + hairline border, no elevation shadow.
+ * Elevation (`shadow-surface-*`) starts at level 2.
+ * Escape hatch: compose `SURFACE_BG` / `SURFACE_SHADOW` yourself.
+ */
 export function surfaceClasses(
   bgLevel: number,
   shadowLevel: number = bgLevel
 ): string {
-  return `${SURFACE_BG[clampLevel(bgLevel)]} ${SURFACE_SHADOW[clampLevel(shadowLevel)]}`
+  const bg = clampLevel(bgLevel)
+  if (bg === 1) return `${SURFACE_BG[1]} border border-border`
+  return `${SURFACE_BG[bg]} ${SURFACE_SHADOW[clampLevel(shadowLevel)]}`
 }
 
 export function surfaceHoverClasses(
   bgLevel: number,
   shadowLevel: number = bgLevel
 ): string {
-  return `${SURFACE_HOVER_BG[clampLevel(bgLevel)]} ${SURFACE_HOVER_SHADOW[clampLevel(shadowLevel)]}`
+  const bg = clampLevel(bgLevel)
+  if (bg === 1) return `${SURFACE_HOVER_BG[1]}`
+  return `${SURFACE_HOVER_BG[bg]} ${SURFACE_HOVER_SHADOW[clampLevel(shadowLevel)]}`
 }
 
 /** Conventional lift above the current substrate. */

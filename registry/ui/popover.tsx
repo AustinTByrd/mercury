@@ -1,4 +1,4 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
 "use client"
 
 import {
@@ -91,7 +91,7 @@ function PopoverSourceChip<Payload = unknown>({
       delay={delay}
       closeDelay={closeDelay}
       className={cn(
-        "inline-flex cursor-pointer items-center gap-1 rounded-full border border-border/80 bg-muted/80 px-2 py-0.5 align-baseline text-xs font-medium text-foreground/80 transition-[background-color,color,border-color] duration-(--duration-fast) ease-(--ease-standard) outline-none select-none hover:border-foreground/20 hover:bg-hover hover:text-foreground focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50 data-popup-open:border-foreground/25 data-popup-open:bg-hover data-popup-open:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3",
+        "inline-flex cursor-pointer items-center gap-1 rounded-full border border-border/80 bg-muted/80 px-2 py-0.5 align-baseline text-xs font-medium text-foreground/80 transition-[background-color,color,border-color] duration-(--duration-fast) ease-(--ease-standard) outline-none select-none hover:border-foreground/20 hover:bg-hover hover:text-foreground focus-visible:border-foreground/20 focus-visible:bg-hover focus-visible:text-foreground in-data-[focus-style=ring]:focus-visible:border-ring in-data-[focus-style=ring]:focus-visible:bg-muted/80 in-data-[focus-style=ring]:hover:bg-hover in-data-[focus-style=ring]:focus-visible:ring-3 in-data-[focus-style=ring]:focus-visible:ring-ring/50 data-popup-open:border-foreground/25 data-popup-open:bg-hover data-popup-open:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-3",
         className,
       )}
       {...props}

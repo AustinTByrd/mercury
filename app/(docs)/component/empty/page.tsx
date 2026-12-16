@@ -11,23 +11,26 @@ import {
   DocsArticle,
   DocsProse,
   DocsSection,
+  DocsSubsection,
   DocsTable,
 } from "@/components/site/docs-article"
-import { MachineSections, statesToc } from "@/components/site/machine-sections"
-import { getCatalogItem } from "@/lib/catalog"
+import { getCatalogItem, installCommand } from "@/lib/catalog"
 
 export const metadata: Metadata = {
-  title: "Empty — Prometheus",
+  title: "Empty — Mercury",
   description:
-    "Static empty views and composable fix-flow takeovers that move from idle through loading, syncing, and success into the revealed content.",
+    "Static empty views with icon, title, sentence, and actions. EmptyState is an advanced fix-flow takeover for onboarding.",
 }
 
 const toc = [
   { id: "overview", title: "Overview" },
-  { id: "fix-flow", title: "Fix-flow takeover" },
-  { id: "single-icon", title: "Single-icon flow" },
+  { id: "anatomy", title: "Anatomy" },
+  {
+    id: "fix-flow",
+    title: "Fix-flow takeover (advanced)",
+    items: [{ id: "single-icon", title: "Single-icon flow" }],
+  },
   { id: "reduced-motion", title: "Reduced motion" },
-  { id: "static", title: "Static empty" },
   { id: "api", title: "API" },
 ]
 
@@ -44,59 +47,42 @@ export default function EmptyPage() {
 
   return (
     <DocsArticle
+      install={installCommand(item.slug)}
       lede={item.description}
       title={item.title}
-      toc={[...toc, ...statesToc("empty")]}
+      toc={toc}
     >
-      <DocsSection id="fix-flow" title="Fix-flow takeover">
+      <DocsSection id="anatomy" title="Anatomy">
         <DocsProse>
-          When an empty view can be resolved in place — connecting a calendar,
-          syncing a workspace, or importing records — compose{" "}
-          <code>EmptyState</code> with a <code>status</code> prop (
-          <code>idle</code>, <code>loading</code>, <code>syncing</code>,{" "}
-          <code>success</code>, <code>revealed</code>). Pressing the action
-          swaps the label in place to a centered <code>Spinner</code>, collapses
-          the action row to cede focus as the bridge draws closer and streams
-          data, pops a sage check on completion, and dissolves cleanly into{" "}
-          <code>EmptyStateContent</code> with focus handoff and polite{" "}
-          <code>aria-live</code> announcements.
+          Icon, title, one sentence, actions. Icons are Heroicons{" "}
+          <code>24/outline</code>. <code>EmptyState</code> is only an onboarding
+          or fix-flow takeover.
         </DocsProse>
-        <EmptyFixFlowDemo />
+        <EmptyDemo />
+        <CodeBlock>{staticSample}</CodeBlock>
       </DocsSection>
 
-      <DocsSection id="single-icon" title="Single-icon flow">
+      <DocsSection id="fix-flow" title="Fix-flow takeover (advanced)">
         <DocsProse>
-          Use <code>EmptyStateVisual</code> instead of{" "}
-          <code>EmptyStateBridge</code> when a fix-flow does not connect two
-          endpoints. The tile holds an outline icon while idle, swaps to a
-          spinner while syncing, and springs into a sage check before revealing
-          content.
+          <code>status</code> runs idle, loading, syncing, success, revealed.
+          The action becomes a spinner, then a sage check, then the content,
+          and focus moves with it.
         </DocsProse>
-        <EmptyVisualFlowDemo />
+        <EmptyFixFlowDemo />
+        <DocsSubsection id="single-icon" title="Single-icon flow">
+          <DocsProse>
+            <code>EmptyStateVisual</code> when the flow has one icon, not two
+            endpoints. Idle, spinner, sage check, then the content.
+          </DocsProse>
+          <EmptyVisualFlowDemo />
+        </DocsSubsection>
       </DocsSection>
 
       <DocsSection id="reduced-motion" title="Reduced motion">
         <DocsProse>
-          <code>EmptyState</code> reads{" "}
-          <code>prefers-reduced-motion</code> automatically and accepts an
-          optional <code>reducedMotion</code> prop. When reduced motion is
-          active, vertical push travel, blur, scale, and looping stream
-          animations collapse to fast opacity fades while keeping every state
-          indicator legible.
+          Reduced motion keeps every state and drops the travel. It fades.
         </DocsProse>
         <EmptyReducedMotionDemo />
-      </DocsSection>
-
-      <DocsSection id="static" title="Static empty">
-        <DocsProse>
-          For straightforward empty views with no inline takeover, use{" "}
-          <code>Empty</code>. Icon, title, one sentence, and actions. Leave
-          sizing to the component and pass icons from{" "}
-          <code>@heroicons/react/24/outline</code>, since the slot renders at
-          32px.
-        </DocsProse>
-        <EmptyDemo />
-        <CodeBlock>{staticSample}</CodeBlock>
       </DocsSection>
 
       <DocsSection id="api" title="API">
@@ -182,8 +168,6 @@ export default function EmptyPage() {
           ]}
         />
       </DocsSection>
-
-      <MachineSections slug="empty" />
     </DocsArticle>
   )
 }

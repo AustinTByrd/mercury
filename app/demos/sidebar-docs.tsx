@@ -20,6 +20,9 @@ import { Button } from "@/components/ui/button"
 import {
   SIDEBAR_SNAP_RADIUS,
   Sidebar,
+  SidebarCollapsible,
+  SidebarCollapsibleContent,
+  SidebarCollapsibleTrigger,
   SidebarContent,
   SidebarGroup,
   SidebarHeader,
@@ -28,12 +31,16 @@ import {
   SidebarMenuBadge,
   SidebarMenuButton,
   SidebarMenuItem,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
   SidebarProvider,
   SidebarRail,
   SidebarTrigger,
   sidebarSampleWeights,
   sidebarWidthDensity,
   useSidebar,
+  useSidebarSections,
 } from "@/components/ui/sidebar"
 
 const MODES = [
@@ -315,7 +322,7 @@ export function SidebarResizeDemo() {
           maxWidth={340}
           minWidth={180}
           resize={mode}
-          storageKey="prometheus-docs-sidebar-resize"
+          storageKey="mercury-docs-sidebar-resize"
         >
           <WidthChart />
           <div className="relative flex h-80 transform-gpu overflow-hidden">
@@ -362,5 +369,82 @@ export function SidebarResizeDemo() {
         </PlaygroundRow>
       </PlaygroundFigure>
     </>
+  )
+}
+
+const SECTIONS = [
+  { id: "apps", label: "Apps", items: ["Editor", "Notes", "Calendar", "Mail"] },
+  { id: "projects", label: "Projects", items: ["Website", "Branding", "Docs"] },
+  { id: "archive", label: "Archive", items: ["2025", "2024"] },
+] as const
+
+const SECTION_IDS = SECTIONS.map((section) => section.id)
+
+export function SidebarCollapsibleDemo() {
+  const sections = useSidebarSections(SECTION_IDS, ["apps"])
+  const [active, setActive] = React.useState("Editor")
+
+  return (
+    <PlaygroundFigure
+      code={`const sections = useSidebarSections(ids, ["apps"])
+
+<SidebarCollapsible {...sections.getProps("apps")}>
+  <SidebarCollapsibleTrigger>Apps</SidebarCollapsibleTrigger>
+  <SidebarCollapsibleContent>
+    <SidebarMenuSub>
+      <SidebarMenuSubItem>
+        <SidebarMenuSubButton render={<a href="/editor" />}>Editor</SidebarMenuSubButton>
+      </SidebarMenuSubItem>
+    </SidebarMenuSub>
+  </SidebarCollapsibleContent>
+</SidebarCollapsible>`}
+    >
+      <div className="flex min-h-72 flex-col gap-2 bg-sidebar p-3">
+        <div className="flex gap-1">
+          <Button
+            disabled={sections.allOpen}
+            onClick={sections.expandAll}
+            size="sm"
+            variant="outlined"
+          >
+            Expand all
+          </Button>
+          <Button
+            disabled={sections.allClosed}
+            onClick={sections.collapseAll}
+            size="sm"
+            variant="outlined"
+          >
+            Collapse all
+          </Button>
+        </div>
+        <ul className="flex w-56 flex-col">
+          {SECTIONS.map((section) => (
+            <SidebarCollapsible
+              key={section.id}
+              render={<li />}
+              {...sections.getProps(section.id)}
+            >
+              <SidebarCollapsibleTrigger>{section.label}</SidebarCollapsibleTrigger>
+              <SidebarCollapsibleContent>
+                <SidebarMenuSub>
+                  {section.items.map((item) => (
+                    <SidebarMenuSubItem key={item}>
+                      <SidebarMenuSubButton
+                        isActive={item === active}
+                        onClick={() => setActive(item)}
+                        render={<button type="button" />}
+                      >
+                        <span>{item}</span>
+                      </SidebarMenuSubButton>
+                    </SidebarMenuSubItem>
+                  ))}
+                </SidebarMenuSub>
+              </SidebarCollapsibleContent>
+            </SidebarCollapsible>
+          ))}
+        </ul>
+      </div>
+    </PlaygroundFigure>
   )
 }

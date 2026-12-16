@@ -1,20 +1,15 @@
 import type { Metadata } from "next"
-import { Geist, Geist_Mono } from "next/font/google"
+import { GeistMono } from "geist/font/mono"
+import { GeistSans } from "geist/font/sans"
 import localFont from "next/font/local"
 
 import { Providers } from "@/components/providers"
 
 import "./globals.css"
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-})
+const geistSans = GeistSans
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-})
+const geistMono = GeistMono
 
 const geistSerif = localFont({
   src: "../node_modules/geist/dist/fonts/geist-serif/GeistSerifVF.woff2",
@@ -26,7 +21,7 @@ const geistSerif = localFont({
 
 export const metadata: Metadata = {
   title: "My app",
-  description: "Built with Prometheus.",
+  description: "Built with Mercury.",
 }
 
 export default function RootLayout({

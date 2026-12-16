@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 
 import { MotionDurationDemo } from "@/app/demos/motion-docs"
 import {
@@ -8,11 +7,11 @@ import {
   DocsSection,
   DocsTable,
 } from "@/components/site/docs-article"
-import { getCatalogItem } from "@/lib/catalog"
+import { getCatalogItem, installCommand } from "@/lib/catalog"
 import { ease, spring } from "@/lib/motion"
 
 export const metadata: Metadata = {
-  title: "Motion — Prometheus",
+  title: "Motion — Mercury",
   description:
     "Shared durations, easing, and the height spring. Import these instead of inventing a second curve.",
 }
@@ -30,18 +29,22 @@ export default function MotionPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={toc}>
+    <DocsArticle install={installCommand(item.slug)} lede={item.description} title={item.title} toc={toc}>
+      <DocsProse>
+        The same names are CSS variables, such as{" "}
+        <code>var(--duration-fast)</code>.
+      </DocsProse>
       <DocsSection id="duration" title="Duration">
         <DocsProse>
-          Durations live in <code>@/lib/motion</code>. The same names are CSS
-          variables, such as <code>var(--duration-fast)</code>.
+          Named steps from instant through slow. Prefer these over ad-hoc
+          milliseconds so components stay in sync.
         </DocsProse>
         <MotionDurationDemo />
       </DocsSection>
       <DocsSection id="easing" title="Easing">
         <DocsProse>
-          Easing lives in <code>@/lib/motion</code>. The same names are CSS
-          variables, such as <code>var(--ease-enter)</code>.
+          Enter, standard, and exit curves. Import <code>ease</code> from the
+          motion item.
         </DocsProse>
         <DocsTable
           headers={["Token", "Values", "Use it for"]}
@@ -67,7 +70,6 @@ export default function MotionPage() {
 
       <DocsSection id="springs" title="Springs">
         <DocsProse>
-          Springs live in <code>@/lib/motion</code> and install with Motion.{" "}
           <code>springHeight</code> runs <code>spring.smooth</code> and returns
           the height to auto when it settles.
         </DocsProse>

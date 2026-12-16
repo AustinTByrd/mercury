@@ -1,4 +1,4 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
 "use client"
 
 import * as React from "react"
@@ -215,8 +215,8 @@ export type FluidHoverHighlightProps = Omit<
   /** Use `li` inside a list. */
   as?: "div" | "li" | "span"
   /**
-   * Light hover (4%) when the row already has a fill. Default is Dark hover
-   * (8%) for empty surfaces.
+   * Light hover (4%) when the row already has a fill. Default is the primary
+   * wash (`bg-primary/4`) for empty surfaces.
    */
   onFill?: boolean
 }
@@ -241,7 +241,7 @@ export function FluidHoverHighlight({
       data-visible={visible && rect ? "" : undefined}
       className={cn(
         "pointer-events-none absolute z-[1] rounded-sm opacity-0 data-visible:opacity-100",
-        onFill ? "bg-hover-light" : "bg-hover",
+        onFill ? "bg-hover-light" : "bg-primary/4",
         glide
           ? "motion-safe:transition-[top,left,width,height,opacity,border-radius,background-color] motion-safe:duration-(--duration-fast) motion-safe:ease-(--ease-standard)"
           : "motion-safe:transition-[opacity,border-radius,background-color] motion-safe:duration-(--duration-fast) motion-safe:ease-(--ease-standard)",

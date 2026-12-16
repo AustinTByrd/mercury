@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 
 import { CheckboxDemo } from "@/app/demos/checkbox-docs"
 import {
@@ -8,18 +7,17 @@ import {
   DocsSection,
   DocsTable,
 } from "@/components/site/docs-article"
-import { MachineSections, statesToc } from "@/components/site/machine-sections"
-import { getCatalogItem } from "@/lib/catalog"
+import { getCatalogItem, installCommand } from "@/lib/catalog"
 
 export const metadata: Metadata = {
-  title: "Checkbox — Prometheus",
+  title: "Checkbox — Mercury",
   description:
     "A hairline square. Checked, it fills with foreground and a surface-colored Heroicons check. Pair with Field.",
 }
 
 const toc = [
   { id: "overview", title: "Overview" },
-  { id: "usage", title: "Usage" },
+  { id: "anatomy", title: "Anatomy" },
   { id: "api", title: "API" },
 ]
 
@@ -28,14 +26,11 @@ export default function CheckboxPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={[...toc, ...statesToc("checkbox")]}>
-      <DocsSection id="usage" title="Usage">
+    <DocsArticle install={installCommand(item.slug)} lede={item.description} title={item.title} toc={toc}>
+      <DocsSection id="anatomy" title="Anatomy">
         <DocsProse>
-          The square is 16px with a hairline border. Checked, it fills with
-          foreground and shows a surface-colored Heroicons check. An{" "}
-          <code>indeterminate</code> box fills the same way with a minus, for a
-          select-all over a partial set. Clicking it reports{" "}
-          <code>true</code>.
+          16px. <code>indeterminate</code> is the select-all over a partial set.
+          Clicking it reports <code>true</code>.
         </DocsProse>
         <CheckboxDemo />
       </DocsSection>
@@ -65,7 +60,6 @@ export default function CheckboxPage() {
           ]}
         />
       </DocsSection>
-      <MachineSections slug="checkbox" />
     </DocsArticle>
   )
 }

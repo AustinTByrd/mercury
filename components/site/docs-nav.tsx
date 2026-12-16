@@ -2,25 +2,75 @@
 
 import * as React from "react"
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import {
+  ArrowRightIcon,
   ArrowUpRightIcon,
   MagnifyingGlassIcon,
   MoonIcon,
   SunIcon,
 } from "@heroicons/react/16/solid"
-import { useTheme } from "next-themes"
+import { useTheme } from "@/lib/theme-mode"
 
-import { getDocsNav, type DocsNavItem } from "@/lib/catalog"
+import { getDocsNav } from "@/lib/catalog"
 import { useKitSettings } from "@/components/site/kit-settings-provider"
 import { Button } from "@/components/ui/button"
-import { Input } from "@/components/ui/input"
+import { Highlight } from "@/components/ui/highlight"
+import {
+  SidebarCollapsible,
+  SidebarCollapsibleContent,
+  SidebarCollapsibleTrigger,
+  SidebarInput,
+  SidebarMenuSub,
+  SidebarMenuSubButton,
+  SidebarMenuSubItem,
+  useSidebarSections,
+} from "@/components/ui/sidebar"
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipTrigger,
+} from "@/components/ui/tooltip"
 import {
   FluidHoverHighlight,
   fluidHoverTargetHasFill,
   useFluidHover,
 } from "@/lib/fluid-hover"
-import { cn } from "@/lib/utils"
+
+const CONTACT_EMAIL = "austinbyrd10@gmail.com"
+
+function matchesQuery(text: string, query: string) {
+  return text.toLowerCase().includes(query.toLowerCase())
+}
+
+/** Wrap each case-insensitive query hit in the Highlight mark. */
+function highlightMatches(text: string, query: string) {
+  const needle = query.trim()
+  if (!needle) return text
+
+  const lower = text.toLowerCase()
+  const needleLower = needle.toLowerCase()
+  const parts: React.ReactNode[] = []
+  let start = 0
+  let index = lower.indexOf(needleLower)
+  let key = 0
+
+  while (index !== -1) {
+    if (index > start) parts.push(text.slice(start, index))
+    const end = index + needle.length
+    parts.push(
+      <Highlight animate color="sand" key={key} variant="marker">
+        {text.slice(index, end)}
+      </Highlight>,
+    )
+    key += 1
+    start = end
+    index = lower.indexOf(needleLower, start)
+  }
+
+  if (start < text.length) parts.push(text.slice(start))
+  return parts
+}
 
 function DocsThemeToggle() {
   const { resolvedTheme } = useTheme()
@@ -49,171 +99,405 @@ function DocsThemeToggle() {
   )
 }
 
-type NavFillRect = {
-  top: number
-  left: number
-  width: number
-  height: number
-}
-
-function measureCurrentPage(container: HTMLElement): NavFillRect | null {
-  const item = container.querySelector<HTMLElement>('[aria-current="page"]')
-  if (!item) return null
-  const root = container.getBoundingClientRect()
-  const rect = item.getBoundingClientRect()
-  return {
-    top: rect.top - root.top + container.scrollTop,
-    left: rect.left - root.left + container.scrollLeft,
-    width: rect.width,
-    height: rect.height,
-  }
-}
-
-function sameRect(a: NavFillRect | null, b: NavFillRect | null) {
-  if (a === b) return true
-  if (!a || !b) return false
+/** Placeholder mark until the real one lands. */
+function DocsMark() {
   return (
-    a.top === b.top &&
-    a.left === b.left &&
-    a.width === b.width &&
-    a.height === b.height
+    <svg
+      aria-hidden="true"
+      className="size-5 text-foreground"
+      fill="currentColor"
+      viewBox="0 0 20 20"
+    >
+      <circle cx="10" cy="10" r="7.5" />
+    </svg>
   )
 }
 
-function filterNav(nav: DocsNavItem[], query: string) {
-  const normalized = query.trim().toLowerCase()
-  if (!normalized) return nav
+function ExpandAllIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="size-4"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.5"
+      viewBox="0 0 16 16"
+    >
+      <path d="M5.5 6 8 3.5 10.5 6" />
+      <path d="M5.5 10 8 12.5 10.5 10" />
+    </svg>
+  )
+}
 
-  return nav
-    .map((group) => {
-      const groupMatch = group.title.toLowerCase().includes(normalized)
-      const items = group.items?.filter(
-        (item) =>
-          groupMatch || item.title.toLowerCase().includes(normalized),
-      )
-      return { ...group, items }
-    })
-    .filter((group) => (group.items?.length ?? 0) > 0)
+function CollapseAllIcon() {
+  return (
+    <svg
+      aria-hidden="true"
+      className="size-4"
+      fill="none"
+      stroke="currentColor"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      strokeWidth="1.5"
+      viewBox="0 0 16 16"
+    >
+      <path d="M5.5 3.5 8 6l2.5-2.5" />
+      <path d="M5.5 12.5 8 10l2.5 2.5" />
+    </svg>
+  )
+}
+
+function ToolButton({
+  label,
+  shortcut,
+  onClick,
+  children,
+}: {
+  label: string
+  shortcut?: string
+  onClick: () => void
+  children: React.ReactNode
+}) {
+  return (
+    <Tooltip>
+      <TooltipTrigger
+        render={
+          <Button
+            aria-label={label}
+            onClick={onClick}
+            size="icon-xs"
+            variant="ghost"
+          />
+        }
+      >
+        {children}
+      </TooltipTrigger>
+      <TooltipContent size="sm">
+        {label}
+        {shortcut ? <kbd data-slot="kbd">{shortcut}</kbd> : null}
+      </TooltipContent>
+    </Tooltip>
+  )
+}
+
+function isEditableHotkeyTarget(target: EventTarget | null) {
+  if (!(target instanceof HTMLElement)) return false
+  if (target.isContentEditable) return true
+  const tag = target.tagName
+  return tag === "INPUT" || tag === "TEXTAREA" || tag === "SELECT"
 }
 
 export function DocsNav({ onNavigate }: { onNavigate?: () => void }) {
   const pathname = usePathname()
-  const navMain = React.useMemo(() => getDocsNav(), [])
-  const [query, setQuery] = React.useState("")
-  const deferredQuery = React.useDeferredValue(query)
-  const filtered = React.useMemo(
-    () => filterNav(navMain, deferredQuery),
-    [navMain, deferredQuery],
+  const router = useRouter()
+  const nav = React.useMemo(() => getDocsNav(), [])
+  const ids = React.useMemo(() => nav.map((group) => group.title), [nav])
+  const activeGroup = React.useMemo(
+    () =>
+      nav.find((group) => group.items?.some((item) => item.url === pathname))
+        ?.title,
+    [nav, pathname],
   )
+  const sections = useSidebarSections(ids, activeGroup ? [activeGroup] : [])
+  const [searchOpen, setSearchOpen] = React.useState(false)
+  const [query, setQuery] = React.useState("")
+  const searchRef = React.useRef<HTMLInputElement>(null)
+  const trimmedQuery = query.trim()
+
+  const visibleNav = React.useMemo(() => {
+    if (!trimmedQuery) return nav
+
+    return nav
+      .map((group) => {
+        const groupMatches = matchesQuery(group.title, trimmedQuery)
+        const items = group.items?.filter(
+          (item) =>
+            groupMatches || matchesQuery(item.title, trimmedQuery),
+        )
+        if (!items?.length) return null
+        return { ...group, items }
+      })
+      .filter((group): group is NonNullable<typeof group> => group != null)
+  }, [nav, trimmedQuery])
+
+  const firstMatch = React.useMemo(() => {
+    if (!trimmedQuery) return null
+    for (const group of visibleNav) {
+      const item = group.items?.[0]
+      if (item) return item
+    }
+    return null
+  }, [trimmedQuery, visibleNav])
+
+  const firstMatchId = firstMatch
+    ? `docs-nav-result-${firstMatch.url.replace(/[^\w]+/g, "-")}`
+    : null
+
+  // Open the section of the page you land on.
+  const [seenPath, setSeenPath] = React.useState(pathname)
+  if (seenPath !== pathname) {
+    setSeenPath(pathname)
+    if (activeGroup) sections.setOpen(activeGroup, true)
+  }
+
+  const openSearch = React.useCallback(() => {
+    setSearchOpen(true)
+  }, [])
+
+  const closeSearch = React.useCallback(() => {
+    setSearchOpen(false)
+    setQuery("")
+  }, [])
+
+  const handleNavigate = React.useCallback(() => {
+    closeSearch()
+    onNavigate?.()
+  }, [closeSearch, onNavigate])
+
+  const openFirstMatch = React.useCallback(() => {
+    if (!firstMatch) return false
+    if (firstMatch.external) {
+      window.open(firstMatch.url, "_blank", "noreferrer")
+      handleNavigate()
+      return true
+    }
+    router.push(firstMatch.url)
+    handleNavigate()
+    return true
+  }, [firstMatch, handleNavigate, router])
+
+  React.useEffect(() => {
+    if (!searchOpen) return
+    // Defer past the Search button's click focus so the field takes the caret.
+    const timer = window.setTimeout(() => {
+      searchRef.current?.focus()
+    }, 0)
+    return () => window.clearTimeout(timer)
+  }, [searchOpen])
+
+  // Keep matching sections open while filtering so hits stay visible.
+  const setSectionOpen = sections.setOpen
+  React.useEffect(() => {
+    if (!trimmedQuery) return
+    for (const group of visibleNav) {
+      setSectionOpen(group.title, true)
+    }
+  }, [setSectionOpen, trimmedQuery, visibleNav])
+
+  React.useEffect(() => {
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "k" && (event.metaKey || event.ctrlKey)) {
+        event.preventDefault()
+        setSearchOpen((open) => {
+          if (open) {
+            setQuery("")
+            return false
+          }
+          return true
+        })
+        return
+      }
+
+      if (
+        event.key.toLowerCase() === "f" &&
+        !event.metaKey &&
+        !event.ctrlKey &&
+        !event.altKey &&
+        !isEditableHotkeyTarget(event.target)
+      ) {
+        event.preventDefault()
+        openSearch()
+      }
+    }
+    window.addEventListener("keydown", onKeyDown)
+    return () => window.removeEventListener("keydown", onKeyDown)
+  }, [openSearch])
+
   const hover = useFluidHover<HTMLDivElement>({
     nearest: true,
     gapClick: false,
   })
-  const [activeRect, setActiveRect] = React.useState<NavFillRect | null>(null)
-
-  const measureActive = React.useCallback(() => {
-    const container = hover.ref.current
-    if (!container) return
-    const next = measureCurrentPage(container)
-    setActiveRect((prev) => (sameRect(prev, next) ? prev : next))
-  }, [hover.ref])
-
-  React.useLayoutEffect(() => {
-    measureActive()
-    const container = hover.ref.current
-    if (!container || typeof ResizeObserver === "undefined") return
-    const observer = new ResizeObserver(measureActive)
-    observer.observe(container)
-    for (const item of container.querySelectorAll("[data-fluid-hover-item]")) {
-      observer.observe(item)
-    }
-    return () => observer.disconnect()
-  }, [measureActive, hover.ref, pathname, filtered])
 
   return (
-    <nav className="flex flex-col gap-8">
-      <div className="flex items-center justify-between gap-2">
+    <nav className="flex flex-col gap-5">
+      <div className="flex items-center justify-between gap-2 px-2">
         <Link
-          className="text-sm font-medium text-foreground"
+          aria-label="Mercury home"
+          className="flex size-7 items-center"
           href="/"
-          onClick={onNavigate}
+          onClick={handleNavigate}
         >
-          Prometheus
+          <DocsMark />
         </Link>
         <DocsThemeToggle />
       </div>
-      <Input
-        aria-label="Search"
-        onChange={(event) => setQuery(event.currentTarget.value)}
-        placeholder="Search"
-        start={<MagnifyingGlassIcon />}
-        type="search"
-        value={query}
-        variant="filled"
-      />
+
+      <p className="px-2 text-base text-pretty text-muted-foreground lg:text-sm">
+        A component library made for AI agents—so they can build with taste,
+        and ship sooner.
+      </p>
+
+      <div className="px-2">
+        <Button
+          className="self-start"
+          nativeButton={false}
+          render={<a href={`mailto:${CONTACT_EMAIL}`} />}
+          size="sm"
+          variant="outlined"
+        >
+          Contact
+          <ArrowRightIcon data-icon="inline-end" />
+        </Button>
+      </div>
+
+      <div className="flex items-center gap-0.5 px-1">
+        <ToolButton label="Expand all" onClick={sections.expandAll}>
+          <ExpandAllIcon />
+        </ToolButton>
+        <ToolButton label="Collapse all" onClick={sections.collapseAll}>
+          <CollapseAllIcon />
+        </ToolButton>
+        <ToolButton
+          label={searchOpen ? "Close search" : "Search"}
+          onClick={() => (searchOpen ? closeSearch() : openSearch())}
+          shortcut="F"
+        >
+          <MagnifyingGlassIcon className="size-4" />
+        </ToolButton>
+      </div>
+
+      {searchOpen ? (
+        <div className="-mt-2 px-2">
+          <SidebarInput
+            aria-activedescendant={firstMatchId ?? undefined}
+            aria-autocomplete="list"
+            aria-controls={trimmedQuery ? "docs-nav-results" : undefined}
+            aria-expanded={Boolean(trimmedQuery)}
+            aria-label="Search pages"
+            onChange={(event) => setQuery(event.currentTarget.value)}
+            onKeyDown={(event) => {
+              if (
+                event.key === "Tab" &&
+                !event.shiftKey &&
+                firstMatchId
+              ) {
+                const target = document.getElementById(firstMatchId)
+                if (target instanceof HTMLElement) {
+                  event.preventDefault()
+                  target.focus()
+                  return
+                }
+              }
+              if (event.key === "Enter") {
+                if (!openFirstMatch()) return
+                event.preventDefault()
+                return
+              }
+              if (event.key !== "Escape") return
+              event.preventDefault()
+              if (query) setQuery("")
+              else closeSearch()
+            }}
+            placeholder="Search pages"
+            ref={searchRef}
+            role="combobox"
+            size="sm"
+            start={<MagnifyingGlassIcon />}
+            type="search"
+            value={query}
+          />
+        </div>
+      ) : null}
+
       <div
-        className="relative isolate flex flex-col gap-6"
+        className="relative isolate -mt-2"
         ref={hover.ref}
         {...hover.handlers}
       >
-        {activeRect ? (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute z-0 rounded-sm bg-muted"
-            style={{
-              top: activeRect.top,
-              left: activeRect.left,
-              width: activeRect.width,
-              height: activeRect.height,
-            }}
-          />
-        ) : null}
         <FluidHoverHighlight
           hover={hover}
           onFill={fluidHoverTargetHasFill(hover.ref.current)}
         />
-        {filtered.length ? (
-          filtered.map((group) => (
-            <div className="flex flex-col gap-1" key={group.title}>
-              <p className="text-xs text-foreground/70">{group.title}</p>
-              {group.items?.length ? (
-                <ul className="flex flex-col">
-                  {group.items.map((item) => {
-                    const isActive = pathname === item.url
-
-                    return (
-                      <li key={item.url}>
-                        <Link
-                          className={cn(
-                            "relative z-10 flex items-center justify-between gap-2 rounded-sm px-2 py-1.5 text-sm font-medium text-muted-foreground transition-[color,scale] duration-(--duration-fast) ease-(--ease-standard) hover:text-foreground motion-safe:active:scale-[0.97]",
-                            isActive && "text-foreground",
-                          )}
-                          data-fluid-hover-item=""
-                          href={item.url}
-                          aria-current={isActive ? "page" : undefined}
-                          onClick={onNavigate}
-                          rel={item.external ? "noreferrer" : undefined}
-                          target={item.external ? "_blank" : undefined}
-                        >
-                          <span className="min-w-0">{item.title}</span>
-                          {item.external ? (
-                            <ArrowUpRightIcon className="size-3.5 shrink-0 opacity-50" />
-                          ) : null}
-                        </Link>
-                      </li>
-                    )
-                  })}
-                </ul>
-              ) : null}
-            </div>
-          ))
+        {trimmedQuery && visibleNav.length === 0 ? (
+          <p className="px-2 py-1.5 text-base text-muted-foreground lg:text-sm">
+            No matches
+          </p>
         ) : (
-          <p className="px-2 text-sm text-muted-foreground">No matches</p>
+          <ul
+            className="flex flex-col gap-0.5"
+            id={trimmedQuery ? "docs-nav-results" : undefined}
+            role={trimmedQuery ? "listbox" : undefined}
+          >
+            {visibleNav.map((group) => (
+              <SidebarCollapsible
+                key={group.title}
+                render={<li />}
+                {...sections.getProps(group.title)}
+              >
+                <SidebarCollapsibleTrigger
+                  className="relative z-10 h-10 text-base lg:h-8 lg:text-sm"
+                  tabIndex={trimmedQuery ? -1 : undefined}
+                >
+                  {trimmedQuery
+                    ? highlightMatches(group.title, trimmedQuery)
+                    : group.title}
+                </SidebarCollapsibleTrigger>
+                <SidebarCollapsibleContent>
+                  <SidebarMenuSub>
+                    {group.items?.map((item) => {
+                      const isActive = pathname === item.url
+                      const isSearchTarget = firstMatch?.url === item.url
+                      const resultId = trimmedQuery
+                        ? `docs-nav-result-${item.url.replace(/[^\w]+/g, "-")}`
+                        : undefined
+
+                      return (
+                        <SidebarMenuSubItem key={item.url}>
+                          <SidebarMenuSubButton
+                            aria-current={isActive ? "page" : undefined}
+                            aria-selected={
+                              trimmedQuery ? isSearchTarget : undefined
+                            }
+                            className="relative z-10 h-9 justify-between text-foreground/80 data-[size=md]:text-base lg:h-7 lg:data-[size=md]:text-sm"
+                            id={resultId}
+                            isActive={
+                              trimmedQuery ? isSearchTarget : isActive
+                            }
+                            onClick={handleNavigate}
+                            render={
+                              <Link
+                                href={item.url}
+                                rel={item.external ? "noreferrer" : undefined}
+                                role={trimmedQuery ? "option" : undefined}
+                                target={item.external ? "_blank" : undefined}
+                              />
+                            }
+                          >
+                            <span className="min-w-0 truncate">
+                              {trimmedQuery
+                                ? highlightMatches(item.title, trimmedQuery)
+                                : item.title}
+                            </span>
+                            {item.external ? (
+                              <ArrowUpRightIcon className="size-4 shrink-0 opacity-50 lg:size-3.5" />
+                            ) : null}
+                          </SidebarMenuSubButton>
+                        </SidebarMenuSubItem>
+                      )
+                    })}
+                  </SidebarMenuSub>
+                </SidebarCollapsibleContent>
+              </SidebarCollapsible>
+            ))}
+          </ul>
         )}
       </div>
-      <div className="flex flex-col gap-3">
+
+      <div className="flex flex-col gap-3 px-2">
         <a
-          className="text-sm font-medium text-muted-foreground hover:text-foreground"
+          className="text-base font-medium text-muted-foreground hover:text-foreground lg:text-sm"
           href="/llms.txt"
           onClick={onNavigate}
           rel="noreferrer"
@@ -222,8 +506,8 @@ export function DocsNav({ onNavigate }: { onNavigate?: () => void }) {
           llms.txt
         </a>
         <a
-          className="text-sm font-medium text-muted-foreground hover:text-foreground"
-          href="https://github.com/AustinTByrd/prometheus"
+          className="text-base font-medium text-muted-foreground hover:text-foreground lg:text-sm"
+          href="https://github.com/AustinTByrd/mercury"
           onClick={onNavigate}
           rel="noreferrer"
           target="_blank"

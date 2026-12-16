@@ -30,19 +30,23 @@
       "name": "theme",
       "type": "registry:lib",
       "title": "Theme",
-      "description": "Portable Prometheus extension tokens derived from the host theme. Ships --hover / --hover-light / --active / --selected and Tailwind color bridges so Fluid Hover, Slider fills, and controls work without this app’s globals.css. Depends on motion and concentric-radius.",
+      "description": "Portable Mercury extension tokens derived from the host theme. Ships --hover / --hover-light / --active / --selected, Tailwind color bridges, and focus style class helpers (match-hover default; ring via data-focus-style). Depends on motion and concentric-radius.",
       "registryDependencies": [
-        "AustinTByrd/prometheus/motion",
-        "AustinTByrd/prometheus/concentric-radius"
+        "AustinTByrd/mercury/motion",
+        "AustinTByrd/mercury/concentric-radius"
       ],
       "cssVars": {
         "theme": {
           "color-hover": "var(--hover)",
           "color-hover-light": "var(--hover-light)",
           "color-active": "var(--active)",
-          "color-selected": "var(--selected)"
+          "color-selected": "var(--selected)",
+          "color-success": "var(--success)",
+          "color-info": "var(--info)"
         },
         "light": {
+          "success": "#2f6b3a",
+          "info": "#2f5fb3",
           "hover": "rgb(from var(--foreground) r g b / 8%)",
           "hover-light": "rgb(from var(--foreground) r g b / 4%)",
           "active": "rgb(from var(--foreground) r g b / 12%)",
@@ -50,6 +54,8 @@
           "focus-ring": "var(--ring)"
         },
         "dark": {
+          "success": "#7fc08a",
+          "info": "#8db4f2",
           "hover": "rgb(from var(--foreground) r g b / 8%)",
           "hover-light": "rgb(from var(--foreground) r g b / 4%)",
           "active": "rgb(from var(--foreground) r g b / 14%)",
@@ -69,40 +75,36 @@
       "name": "typography",
       "type": "registry:lib",
       "title": "Typography",
-      "description": "Type ramp from text-xs through text-5xl. Each step sets size, line-height, and tracking. Titles from text-xl use font-display. Long-form copy uses prose. Links in text use link-body (or link-body-scope on the parent). Marker highlights use highlight on a span or mark, with --highlight to set the color. Drop caps use drop-cap (2 lines), drop-cap-3, or drop-cap-4.",
+      "description": "Type ramp from text-xs through text-5xl. Each step sets size, line-height, and opsz for Geist optical sizing. Titles from text-xl use font-display. Long-form copy uses prose. Links in text use link-body (or link-body-scope on the parent). Marker highlights use highlight on a span or mark, with --highlight to set the color. Drop caps use drop-cap (2 lines), drop-cap-3, or drop-cap-4.",
       "cssVars": {
         "theme": {
           "text-xs": "0.75rem",
           "text-xs--line-height": "1rem",
-          "text-xs--letter-spacing": "0.02em",
+          "text-xs--opsz": "12",
           "text-sm": "0.875rem",
           "text-sm--line-height": "1.25rem",
-          "text-sm--letter-spacing": "0.01em",
+          "text-sm--opsz": "14",
           "text-base": "1rem",
           "text-base--line-height": "1.5rem",
-          "text-base--letter-spacing": "0em",
+          "text-base--opsz": "16",
           "text-lg": "1.125rem",
           "text-lg--line-height": "1.75rem",
-          "text-lg--letter-spacing": "-0.01em",
+          "text-lg--opsz": "18",
           "text-xl": "1.25rem",
           "text-xl--line-height": "1.75rem",
-          "text-xl--letter-spacing": "-0.02em",
+          "text-xl--opsz": "20",
           "text-2xl": "1.5rem",
           "text-2xl--line-height": "2rem",
-          "text-2xl--letter-spacing": "-0.025em",
+          "text-2xl--opsz": "24",
           "text-3xl": "1.875rem",
           "text-3xl--line-height": "2.25rem",
-          "text-3xl--letter-spacing": "-0.03em",
+          "text-3xl--opsz": "30",
           "text-4xl": "2.25rem",
           "text-4xl--line-height": "2.75rem",
-          "text-4xl--letter-spacing": "-0.03em",
+          "text-4xl--opsz": "36",
           "text-5xl": "3rem",
           "text-5xl--line-height": "3.5rem",
-          "text-5xl--letter-spacing": "-0.035em",
-          "text-6xl--letter-spacing": "-0.04em",
-          "text-7xl--letter-spacing": "-0.04em",
-          "text-8xl--letter-spacing": "-0.04em",
-          "text-9xl--letter-spacing": "-0.04em"
+          "text-5xl--opsz": "48"
         }
       },
       "css": {
@@ -116,7 +118,7 @@
             "max-width": "65ch",
             "font-size": "var(--text-base)",
             "line-height": "var(--text-base--line-height)",
-            "letter-spacing": "var(--text-base--letter-spacing)",
+            "font-variation-settings": "\"opsz\" var(--text-base--opsz)",
             "color": "var(--foreground)"
           },
           ".prose > * + *": {
@@ -130,24 +132,21 @@
           },
           ".prose :where(h1)": {
             "font-size": "var(--text-4xl)",
-            "line-height": "var(--text-4xl--line-height)",
-            "letter-spacing": "var(--text-4xl--letter-spacing)"
+            "line-height": "var(--text-4xl--line-height)"
           },
           ".prose > * + :where(h1)": {
             "margin-top": "0"
           },
           ".prose :where(h2)": {
             "font-size": "var(--text-2xl)",
-            "line-height": "var(--text-2xl--line-height)",
-            "letter-spacing": "var(--text-2xl--letter-spacing)"
+            "line-height": "var(--text-2xl--line-height)"
           },
           ".prose > * + :where(h2)": {
             "margin-top": "1.5em"
           },
           ".prose :where(h3)": {
             "font-size": "var(--text-xl)",
-            "line-height": "var(--text-xl--line-height)",
-            "letter-spacing": "var(--text-xl--letter-spacing)"
+            "line-height": "var(--text-xl--line-height)"
           },
           ".prose > * + :where(h3)": {
             "margin-top": "1.25em"
@@ -222,6 +221,35 @@
             "padding-top": "0",
             "color": "var(--foreground)"
           }
+        },
+        "@layer utilities": {
+          ".text-xs": {
+            "font-variation-settings": "\"opsz\" var(--text-xs--opsz)"
+          },
+          ".text-sm": {
+            "font-variation-settings": "\"opsz\" var(--text-sm--opsz)"
+          },
+          ".text-base": {
+            "font-variation-settings": "\"opsz\" var(--text-base--opsz)"
+          },
+          ".text-lg": {
+            "font-variation-settings": "\"opsz\" var(--text-lg--opsz)"
+          },
+          ".text-xl": {
+            "font-variation-settings": "\"opsz\" var(--text-xl--opsz)"
+          },
+          ".text-2xl": {
+            "font-variation-settings": "\"opsz\" var(--text-2xl--opsz)"
+          },
+          ".text-3xl": {
+            "font-variation-settings": "\"opsz\" var(--text-3xl--opsz)"
+          },
+          ".text-4xl": {
+            "font-variation-settings": "\"opsz\" var(--text-4xl--opsz)"
+          },
+          ".text-5xl": {
+            "font-variation-settings": "\"opsz\" var(--text-5xl--opsz)"
+          }
         }
       },
       "files": [
@@ -233,10 +261,51 @@
       ]
     },
     {
+      "name": "prose-justify",
+      "type": "registry:lib",
+      "title": "Prose Justify",
+      "description": "Opt-in TeX-quality paragraph justification. Wrap a reading paragraph with ProseJustify; the type ramp and prose class stay ragged. Depends on fast-justify.",
+      "dependencies": [
+        "fast-justify"
+      ],
+      "registryDependencies": [
+        "AustinTByrd/mercury/theme",
+        "AustinTByrd/mercury/typography"
+      ],
+      "css": {
+        "@layer base": {
+          ".prose-justify": {
+            "position": "relative",
+            "font-variant-ligatures": "none"
+          },
+          ".prose-justify[data-slot=\"prose-justify\"]": {
+            "text-wrap": "unset"
+          },
+          ".prose-justify [data-slot=\"prose-justify-line\"]": {
+            "display": "block",
+            "white-space": "nowrap"
+          },
+          ".prose-justify [data-slot=\"prose-justify-probe\"]": {
+            "position": "absolute",
+            "visibility": "hidden",
+            "white-space": "pre",
+            "pointer-events": "none"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "prose-justify.tsx",
+          "type": "registry:lib",
+          "target": "lib/prose-justify.tsx"
+        }
+      ]
+    },
+    {
       "name": "breakpoints",
       "type": "registry:lib",
       "title": "Breakpoints",
-      "description": "Viewport widths sm through xl. The app frame splits at md: below it, usePrometheus().isMobile is true and the sidebar is a sheet.",
+      "description": "Viewport widths sm through xl. The app frame splits at md: below it, useMercury().isMobile is true and the sidebar is a sheet.",
       "cssVars": {
         "theme": {
           "breakpoint-sm": "40rem",
@@ -257,10 +326,10 @@
       "name": "concentric-radius",
       "type": "registry:lib",
       "title": "Concentric Radius",
-      "description": "Concentric nested corner radius tokens and Tailwind v4 utilities computing inner = max(0px, outer - padding - border) across nested cards, inputs, media, and popovers.",
+      "description": "Concentric nested corner radius tokens and Tailwind v4 utilities computing inner = min(outer, max(--radius, outer - padding - border)) across nested cards, inputs, media, and popovers. JS helpers include useConcentricMinRadius() so nested layouts track the live --radius floor from Customize.",
       "cssVars": {
         "theme": {
-          "radius-concentric": "max(0px, calc(var(--concentric-radius, var(--radius)) - var(--concentric-padding, 0px) - var(--concentric-border, 0px)))"
+          "radius-concentric": "min(var(--concentric-radius, var(--radius)), max(var(--concentric-min-radius, var(--radius)), calc(var(--concentric-radius, var(--radius)) - var(--concentric-padding, 0px) - var(--concentric-border, 0px))))"
         }
       },
       "css": {
@@ -306,7 +375,7 @@
         },
         "@layer utilities": {
           ".rounded-concentric": {
-            "border-radius": "max(0px, calc(var(--concentric-radius, var(--radius)) - var(--concentric-padding, 0px) - var(--concentric-border, 0px)))"
+            "border-radius": "min(var(--concentric-radius, var(--radius)), max(var(--concentric-min-radius, var(--radius)), calc(var(--concentric-radius, var(--radius)) - var(--concentric-padding, 0px) - var(--concentric-border, 0px))))"
           }
         }
       },
@@ -322,7 +391,7 @@
       "name": "smooth-corners",
       "type": "registry:lib",
       "title": "Smooth Corners",
-      "description": "Lisse squircles for Prometheus panels and overlays. CORNERS match --radius* tokens. Squircle curve with smoothing 1 by default. Use useCornerRef on Base UI popups; Elevated and overlays already apply it. Pill and circle stay CSS rounded-full.",
+      "description": "Lisse squircles for Mercury panels and overlays. CORNERS match --radius* tokens. Squircle curve with smoothing 1 by default. Use useCornerRef on Base UI popups; Elevated and overlays already apply it. Pill and circle stay CSS rounded-full.",
       "dependencies": [
         "@lisse/react",
         "@lisse/core"
@@ -346,15 +415,15 @@
       "name": "elevated",
       "type": "registry:lib",
       "title": "Surfaces",
-      "description": "Eight nested surface levels from Fluid Functionalism. Overlays read their substrate and lift so dialogs, selects, and drawers stay visible at any depth in light and dark mode. PrometheusProvider starts the ladder at surface 1. Panels use Lisse smooth corners by default.",
+      "description": "Eight nested surface levels from Fluid Functionalism. Surface-1 is the canvas: surfaceClasses pairs it with border-border instead of a shadow; elevation (shadow-surface-*) starts at 2. Overlays read their substrate and lift so dialogs, selects, and drawers stay visible at any depth in light and dark mode. MercuryProvider starts the ladder at surface 1. Panels use Lisse smooth corners by default.",
       "dependencies": [
         "@lisse/react",
         "@lisse/core"
       ],
       "registryDependencies": [
         "utils",
-        "AustinTByrd/prometheus/smooth-corners",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/smooth-corners",
+        "AustinTByrd/mercury/theme"
       ],
       "cssVars": {
         "theme": {
@@ -450,8 +519,8 @@
       "description": "One highlight that glides from item to item under the pointer instead of blinking between them. List, Sidebar, Checkbox group, and Radio group already use it. Installs theme (hover tokens) and motion.",
       "registryDependencies": [
         "utils",
-        "AustinTByrd/prometheus/motion",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/motion",
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
@@ -462,14 +531,208 @@
       ]
     },
     {
+      "name": "scroll-fade",
+      "type": "registry:lib",
+      "title": "Scroll Fade",
+      "description": "A mask that dissolves the overflow edge of a scroller, and only the edge that still has content behind it. Resting edges hide the mask and blur so the first and last rows stay solid. The mask grows with scroll; optional progressive blur stays a fixed-size band and fades in via opacity. ScrollFade is the component; scroll-fade-y and scroll-fade-x are the classes.",
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/mercury/theme"
+      ],
+      "css": {
+        "@property --scroll-fade-start": {
+          "syntax": "\"<length-percentage>\"",
+          "inherits": "false",
+          "initial-value": "0px"
+        },
+        "@property --scroll-fade-end": {
+          "syntax": "\"<length-percentage>\"",
+          "inherits": "false",
+          "initial-value": "0px"
+        },
+        "@keyframes scroll-fade-start": {
+          "from": {
+            "--scroll-fade-start": "0px"
+          },
+          "to": {
+            "--scroll-fade-start": "var(--scroll-fade, 2.5rem)"
+          }
+        },
+        "@keyframes scroll-fade-end": {
+          "from": {
+            "--scroll-fade-end": "var(--scroll-fade, 2.5rem)"
+          },
+          "to": {
+            "--scroll-fade-end": "0px"
+          }
+        },
+        "@property --scroll-fade-blur-opacity": {
+          "syntax": "\"<number>\"",
+          "inherits": "true",
+          "initial-value": "0"
+        },
+        "@keyframes scroll-fade-blur-in": {
+          "from": {
+            "--scroll-fade-blur-opacity": "0"
+          },
+          "to": {
+            "--scroll-fade-blur-opacity": "1"
+          }
+        },
+        "@keyframes scroll-fade-blur-out": {
+          "from": {
+            "--scroll-fade-blur-opacity": "1"
+          },
+          "to": {
+            "--scroll-fade-blur-opacity": "0"
+          }
+        },
+        "@layer utilities": {
+          ".scroll-fade-y, .scroll-fade-x": {
+            "--scroll-fade-direction": "to bottom",
+            "-webkit-mask-repeat": "no-repeat",
+            "mask-repeat": "no-repeat",
+            "-webkit-mask-size": "100% 100%",
+            "mask-size": "100% 100%",
+            "-webkit-mask-image": "linear-gradient(var(--scroll-fade-direction), transparent, black var(--scroll-fade-start), black calc(100% - var(--scroll-fade-end)), transparent)",
+            "mask-image": "linear-gradient(var(--scroll-fade-direction), transparent, black var(--scroll-fade-start), black calc(100% - var(--scroll-fade-end)), transparent)"
+          },
+          ".scroll-fade-y": {
+            "--scroll-fade-direction": "to bottom"
+          },
+          ".scroll-fade-x": {
+            "--scroll-fade-direction": "to right"
+          },
+          ".scroll-fade-x:where([dir=\"rtl\"], [dir=\"rtl\"] *)": {
+            "--scroll-fade-direction": "to left"
+          },
+          ".scroll-fade-blur": {
+            "position": "absolute",
+            "z-index": "1",
+            "pointer-events": "none"
+          },
+          ".scroll-fade-frame[data-axis=\"y\"] .scroll-fade-blur[data-edge=\"start\"]": {
+            "inset-inline": "0",
+            "inset-block-start": "0",
+            "height": "var(--scroll-fade, 2.5rem)"
+          },
+          ".scroll-fade-frame[data-axis=\"y\"] .scroll-fade-blur[data-edge=\"end\"]": {
+            "inset-inline": "0",
+            "inset-block-end": "0",
+            "height": "var(--scroll-fade, 2.5rem)"
+          },
+          ".scroll-fade-frame[data-axis=\"x\"] .scroll-fade-blur[data-edge=\"start\"]": {
+            "inset-block": "0",
+            "inset-inline-start": "0",
+            "width": "var(--scroll-fade, 2.5rem)"
+          },
+          ".scroll-fade-frame[data-axis=\"x\"] .scroll-fade-blur[data-edge=\"end\"]": {
+            "inset-block": "0",
+            "inset-inline-end": "0",
+            "width": "var(--scroll-fade, 2.5rem)"
+          },
+          ".scroll-fade-blur-layer": {
+            "position": "absolute",
+            "inset": "0",
+            "-webkit-mask-repeat": "no-repeat",
+            "mask-repeat": "no-repeat",
+            "-webkit-mask-size": "100% 100%",
+            "mask-size": "100% 100%"
+          },
+          ".scroll-fade-frame[data-axis=\"y\"] .scroll-fade-blur[data-edge=\"start\"] .scroll-fade-blur-layer": {
+            "-webkit-mask-image": "linear-gradient(to top, transparent var(--scroll-fade-blur-start, 0%), black var(--scroll-fade-blur-end, 30%))",
+            "mask-image": "linear-gradient(to top, transparent var(--scroll-fade-blur-start, 0%), black var(--scroll-fade-blur-end, 30%))"
+          },
+          ".scroll-fade-frame[data-axis=\"y\"] .scroll-fade-blur[data-edge=\"end\"] .scroll-fade-blur-layer": {
+            "-webkit-mask-image": "linear-gradient(to bottom, transparent var(--scroll-fade-blur-start, 0%), black var(--scroll-fade-blur-end, 30%))",
+            "mask-image": "linear-gradient(to bottom, transparent var(--scroll-fade-blur-start, 0%), black var(--scroll-fade-blur-end, 30%))"
+          },
+          ".scroll-fade-frame[data-axis=\"x\"] .scroll-fade-blur[data-edge=\"start\"] .scroll-fade-blur-layer": {
+            "-webkit-mask-image": "linear-gradient(to left, transparent var(--scroll-fade-blur-start, 0%), black var(--scroll-fade-blur-end, 30%))",
+            "mask-image": "linear-gradient(to left, transparent var(--scroll-fade-blur-start, 0%), black var(--scroll-fade-blur-end, 30%))"
+          },
+          ".scroll-fade-frame[data-axis=\"x\"] .scroll-fade-blur[data-edge=\"end\"] .scroll-fade-blur-layer": {
+            "-webkit-mask-image": "linear-gradient(to right, transparent var(--scroll-fade-blur-start, 0%), black var(--scroll-fade-blur-end, 30%))",
+            "mask-image": "linear-gradient(to right, transparent var(--scroll-fade-blur-start, 0%), black var(--scroll-fade-blur-end, 30%))"
+          },
+          ".scroll-fade-frame[data-axis=\"x\"]:where([dir=\"rtl\"], [dir=\"rtl\"] *) .scroll-fade-blur[data-edge=\"start\"] .scroll-fade-blur-layer": {
+            "-webkit-mask-image": "linear-gradient(to right, transparent var(--scroll-fade-blur-start, 0%), black var(--scroll-fade-blur-end, 30%))",
+            "mask-image": "linear-gradient(to right, transparent var(--scroll-fade-blur-start, 0%), black var(--scroll-fade-blur-end, 30%))"
+          },
+          ".scroll-fade-frame[data-axis=\"x\"]:where([dir=\"rtl\"], [dir=\"rtl\"] *) .scroll-fade-blur[data-edge=\"end\"] .scroll-fade-blur-layer": {
+            "-webkit-mask-image": "linear-gradient(to left, transparent var(--scroll-fade-blur-start, 0%), black var(--scroll-fade-blur-end, 30%))",
+            "mask-image": "linear-gradient(to left, transparent var(--scroll-fade-blur-start, 0%), black var(--scroll-fade-blur-end, 30%))"
+          }
+        },
+        "@supports (animation-timeline: scroll())": {
+          ".scroll-fade-y, .scroll-fade-x": {
+            "animation": "scroll-fade-start 1ms linear both, scroll-fade-end 1ms linear both",
+            "animation-range": "0 var(--scroll-fade-range, 2.5rem), calc(100% - var(--scroll-fade-range, 2.5rem)) 100%"
+          },
+          ".scroll-fade-y": {
+            "animation-timeline": "scroll(self y)"
+          },
+          ".scroll-fade-x": {
+            "animation-timeline": "scroll(self x)"
+          },
+          ".scroll-fade-x:where([dir=\"rtl\"], [dir=\"rtl\"] *)": {
+            "animation-timeline": "scroll(self inline)"
+          },
+          ".scroll-fade-frame": {
+            "timeline-scope": "--scroll-fade"
+          },
+          ".scroll-fade-frame > .scroll-fade-y": {
+            "scroll-timeline": "--scroll-fade y"
+          },
+          ".scroll-fade-frame > .scroll-fade-x": {
+            "scroll-timeline": "--scroll-fade x"
+          },
+          ".scroll-fade-frame > .scroll-fade-x:where([dir=\"rtl\"], [dir=\"rtl\"] *)": {
+            "scroll-timeline": "--scroll-fade inline"
+          },
+          ".scroll-fade-blur[data-edge=\"start\"]": {
+            "animation": "scroll-fade-blur-in 1ms linear both",
+            "animation-timeline": "--scroll-fade",
+            "animation-range": "0 var(--scroll-fade-range, 2.5rem)"
+          },
+          ".scroll-fade-blur[data-edge=\"end\"]": {
+            "animation": "scroll-fade-blur-out 1ms linear both",
+            "animation-timeline": "--scroll-fade",
+            "animation-range": "calc(100% - var(--scroll-fade-range, 2.5rem)) 100%"
+          }
+        },
+        "@supports not (animation-timeline: scroll())": {
+          ".scroll-fade-y, .scroll-fade-x": {
+            "--scroll-fade-start": "var(--scroll-fade, 2.5rem)",
+            "--scroll-fade-end": "var(--scroll-fade, 2.5rem)"
+          },
+          ".scroll-fade-blur": {
+            "--scroll-fade-blur-opacity": "1"
+          }
+        },
+        "@media (prefers-reduced-transparency: reduce)": {
+          ".scroll-fade-blur": {
+            "display": "none"
+          }
+        }
+      },
+      "files": [
+        {
+          "path": "scroll-fade.tsx",
+          "type": "registry:lib",
+          "target": "lib/scroll-fade.tsx"
+        }
+      ]
+    },
+    {
       "name": "drag-handle",
       "type": "registry:lib",
       "title": "Drag Handle",
       "description": "Pointer-following grip indicator for resize rails and sheet or drawer edges. Clamps smoothly along the track on hover and drag, falls back to a centered grip on touch/coarse pointers and keyboard focus, and respects reduced motion.",
       "registryDependencies": [
         "utils",
-        "AustinTByrd/prometheus/motion",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/motion",
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
@@ -509,12 +772,25 @@
       "name": "font-weight",
       "type": "registry:lib",
       "title": "Font weight",
-      "description": "Variable-font weight tokens for fontVariationSettings, paired with opsz so weight changes keep width steady.",
+      "description": "Variable-font weight tokens for fontVariationSettings, paired with opsz on Geist type-ramp steps so weight changes keep the same optical size.",
       "files": [
         {
           "path": "font-weight.ts",
           "type": "registry:lib",
           "target": "lib/font-weight.ts"
+        }
+      ]
+    },
+    {
+      "name": "theme-mode",
+      "type": "registry:lib",
+      "title": "Theme mode",
+      "description": "Light/dark/system theme with a shared external store. Survives Next.js cacheComponents Activity trees that make next-themes re-apply a stale class. Use ThemeProvider via MercuryProvider, and useTheme from @/lib/theme-mode.",
+      "files": [
+        {
+          "path": "theme-mode.tsx",
+          "type": "registry:lib",
+          "target": "lib/theme-mode.tsx"
         }
       ]
     },
@@ -536,11 +812,30 @@
       "type": "registry:lib",
       "title": "Shape",
       "description": "Corner shape ladder: sharp, rounded, and pill. ShapeProvider sets the variant; components read useShape.",
+      "registryDependencies": [
+        "AustinTByrd/mercury/concentric-radius"
+      ],
       "files": [
         {
           "path": "shape-context.tsx",
           "type": "registry:lib",
           "target": "lib/shape-context.tsx"
+        }
+      ]
+    },
+    {
+      "name": "focus-context",
+      "type": "registry:lib",
+      "title": "Focus",
+      "description": "Keyboard focus style: match-hover (default wash) or classic ring. FocusProvider sets data-focus-style; components use in-data-[focus-style=ring] helpers from theme.",
+      "registryDependencies": [
+        "AustinTByrd/mercury/theme"
+      ],
+      "files": [
+        {
+          "path": "focus-context.tsx",
+          "type": "registry:lib",
+          "target": "lib/focus-context.tsx"
         }
       ]
     },

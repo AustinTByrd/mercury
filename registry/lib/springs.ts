@@ -1,4 +1,4 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
 
 /**
  * Motion springs for pointer-driven UI. Critically damped enter; exit is a

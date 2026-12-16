@@ -1,12 +1,13 @@
-export const REGISTRY_HOST = "https://prometheus-ui-rust.vercel.app"
+export const REGISTRY_HOST = "https://mercury-ui-rust.vercel.app"
 
 export const kitThemes = ["system", "light", "dark"] as const
 export const kitAccents = ["ink", "blue", "green", "violet"] as const
 export const kitHeadingFonts = ["geist-serif", "geist", "inter"] as const
-export const kitRadii = ["sharp", "soft", "rounded"] as const
+export const kitRadii = ["sharp", "standard", "soft", "rounded"] as const
 export const kitSizes = ["default", "compact"] as const
 export const kitIcons = ["heroicons", "lucide"] as const
 export const kitHovers = ["fluid", "instant"] as const
+export const kitFocusStyles = ["match-hover", "ring"] as const
 export const kitPrimitives = ["base-ui"] as const
 
 export type KitTheme = (typeof kitThemes)[number]
@@ -16,6 +17,7 @@ export type KitRadius = (typeof kitRadii)[number]
 export type KitSize = (typeof kitSizes)[number]
 export type KitIcons = (typeof kitIcons)[number]
 export type KitHover = (typeof kitHovers)[number]
+export type KitFocusStyle = (typeof kitFocusStyles)[number]
 export type KitPrimitive = (typeof kitPrimitives)[number]
 
 export type KitSettings = {
@@ -26,6 +28,7 @@ export type KitSettings = {
   size: KitSize
   icons: KitIcons
   hover: KitHover
+  focusStyle: KitFocusStyle
   primitive: KitPrimitive
 }
 
@@ -37,10 +40,11 @@ export const KIT_DEFAULTS: KitSettings = {
   size: "default",
   icons: "heroicons",
   hover: "fluid",
+  focusStyle: "match-hover",
   primitive: "base-ui",
 }
 
-export const KIT_STORAGE_KEY = "prometheus-kit-settings"
+export const KIT_STORAGE_KEY = "mercury-kit-settings"
 
 export const kitOptionMeta = {
   theme: {
@@ -66,7 +70,12 @@ export const kitOptionMeta = {
   },
   radius: {
     label: "Radius",
-    labels: { sharp: "Sharp", soft: "Soft", rounded: "Rounded" },
+    labels: {
+      sharp: "Sharp",
+      standard: "Standard",
+      soft: "Soft",
+      rounded: "Rounded",
+    },
   },
   size: {
     label: "Size",
@@ -79,6 +88,10 @@ export const kitOptionMeta = {
   hover: {
     label: "Hover",
     labels: { fluid: "Fluid", instant: "Instant" },
+  },
+  focusStyle: {
+    label: "Focus",
+    labels: { "match-hover": "Match hover", ring: "Ring" },
   },
   primitive: {
     label: "Primitive",
@@ -98,13 +111,15 @@ export const kitAccentValues: Record<
 
 export const kitRadiusValues: Record<KitRadius, string> = {
   sharp: "0.25rem",
-  soft: "0.75rem",
+  standard: "0.625rem",
+  soft: "0.875rem",
   rounded: "1.25rem",
 }
 
 /** Map kit radius to ShapeProvider variants. */
 export const kitRadiusToShape = {
   sharp: "sharp",
+  standard: "rounded",
   soft: "rounded",
   rounded: "pill",
 } as const
@@ -135,6 +150,7 @@ export function settingsSummary(settings: KitSettings) {
     `${kitOptionMeta.accent.labels[settings.accent].toLowerCase()} accent`,
     kitOptionMeta.headingFont.labels[settings.headingFont],
     `${kitOptionMeta.hover.labels[settings.hover].toLowerCase()} hover`,
+    `${kitOptionMeta.focusStyle.labels[settings.focusStyle].toLowerCase()} focus`,
   ].join(", ")
 }
 
@@ -157,6 +173,10 @@ export function buildInstallPrompt(settings: KitSettings) {
     settings.hover === "fluid"
       ? "Fluid Hover (gliding highlight)"
       : "instant hover (no glide)"
+  const focusStyle =
+    settings.focusStyle === "match-hover"
+      ? "match-hover (keyboard focus reuses the hover wash; no ring)"
+      : "classic focus ring (opt-out from match-hover)"
   const themeDefault =
     settings.theme === "system"
       ? "system"
@@ -164,29 +184,31 @@ export function buildInstallPrompt(settings: KitSettings) {
         ? "light"
         : "dark"
 
-  return `Start a new React app with Prometheus: every component installed, every system wired, set to ${summary}.
+  return `Start a new React app with Mercury: the starter kit installed, every system wired, set to ${summary}.
 
 Run (shadcn CLI, Next.js template, asks nothing):
 npx shadcn@latest create -n my-app -t next ${starterUrl()}
 It creates the app in ./my-app; use the project's name instead. Then run npm run dev in it.
 
 What it sets up:
-- Every component in components/ui (Base UI), with shared libs in lib (theme, motion, elevated, fluid-hover, typography, breakpoints, smooth-corners).
+- Starter kit in components/ui (Base UI): forms, overlays, AppShell, table, Card, Avatar, Badge, List, Tabs, Accordion, page states, toast (ToastProvider + Toaster already mounted in providers). Shared libs in lib (theme, motion, elevated, fluid-hover, typography, breakpoints, smooth-corners, focus-context).
+- Optional a la carte (not in the starter): Faq, Highlight, Lightbox, and other marketing/editorial items — add with npx shadcn@latest add @mercury/<name>.
 - app/layout.tsx loads Geist (+ Geist Serif); headings use ${heading}. Set --radius to ${radius}.
-- components/providers.tsx (or PrometheusProvider in the root layout) holds the settings: next-themes (default ${themeDefault}), size="${settings.size}", shape="${kitRadiusToShape[settings.radius]}", and SurfaceProvider. Change a value there and every component follows.
-- Accent is ${accent.label} (${accent.light} light / ${accent.dark} dark): set --primary, --ring, and related emphasis tokens so focus rings and accented details read it.
-- Control size step: ${settings.size}. Icons: ${icons}. Hover: ${hover}.
+- components/providers.tsx wraps MercuryProvider and ToastProvider/Toaster: theme mode (default ${themeDefault}), size="${settings.size}", shape="${kitRadiusToShape[settings.radius]}", focusStyle="${settings.focusStyle}", and SurfaceProvider. Change a value there and every component follows.
+- Accent is ${accent.label} (${accent.light} light / ${accent.dark} dark): set --primary, --ring, and related emphasis tokens so focus rings (when opted in) and accented details read it.
+- Control size step: ${settings.size}. Icons: ${icons}. Hover: ${hover}. Focus: ${focusStyle}.
 - app/page.tsx: an AppShell (sidebar and top bar) around a home screen to replace.
-- components.json registers @prometheus, so a later add is short: npx shadcn@latest add @prometheus/<name>
+- components.json registers @mercury, so a later add is short: npx shadcn@latest add @mercury/<name>
+- Upstream shadcn helpers used by Form/Sidebar (not @mercury/*): field, label, spinner, separator.
 
-Already in an app with components.json? Install the same components and settings into it instead:
+Already in an app with components.json? Install the same starter components and settings into it instead:
 npx shadcn@latest add ${setupUrl()} --overwrite
 --overwrite replaces same-named stock shadcn files (button.tsx, dialog.tsx, ...) with this library's versions. Without it the CLI prompts per existing file and exits in a non-interactive shell before any component is written.
-Then wrap the root layout's children in PrometheusProvider from @/components/prometheus-provider (inside any existing theme provider, or let it own next-themes) with size="${settings.size}" shape="${kitRadiusToShape[settings.radius]}", apply radius ${radius} and the ${accent.label} accent tokens, and default the theme to ${themeDefault}.
+Then wrap the root layout's children in the generated Providers (or MercuryProvider + ToastProvider/Toaster) with size="${settings.size}" shape="${kitRadiusToShape[settings.radius]}" focusStyle="${settings.focusStyle}", apply radius ${radius} and the ${accent.label} accent tokens, and default the theme to ${themeDefault}.
 
-For agent craft and conventions, install the Prometheus skill with the kit (agent pack) or follow AGENTS.md from the registry.
+For agent craft and conventions, install the Mercury skill with the kit (agent pack) or follow AGENTS.md from the registry.
 Docs: ${REGISTRY_HOST}
-Changelog: npx shadcn@latest view AustinTByrd/prometheus/changelog`
+Changelog: npx shadcn@latest view AustinTByrd/mercury/changelog`
 }
 
 export function parseKitSettings(value: unknown): KitSettings | null {
@@ -203,6 +225,8 @@ export function parseKitSettings(value: unknown): KitSettings | null {
   if (kitSizes.includes(raw.size as KitSize)) next.size = raw.size as KitSize
   if (kitIcons.includes(raw.icons as KitIcons)) next.icons = raw.icons as KitIcons
   if (kitHovers.includes(raw.hover as KitHover)) next.hover = raw.hover as KitHover
+  if (kitFocusStyles.includes(raw.focusStyle as KitFocusStyle))
+    next.focusStyle = raw.focusStyle as KitFocusStyle
   if (kitPrimitives.includes(raw.primitive as KitPrimitive))
     next.primitive = raw.primitive as KitPrimitive
   return next

@@ -1,4 +1,4 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
 "use client"
 
 import * as React from "react"
@@ -38,7 +38,7 @@ type FormControlProps = {
   "aria-describedby": string | undefined
 }
 
-function usePrometheusForm<T extends FieldValues>(
+function useMercuryForm<T extends FieldValues>(
   schema: ZodType<T>,
   props?: Omit<UseFormProps<T>, "resolver">
 ) {
@@ -287,6 +287,6 @@ export {
   FormRootError,
   FormSubmit,
   FormTextarea,
-  usePrometheusForm,
+  useMercuryForm,
   type FormControlProps,
 }

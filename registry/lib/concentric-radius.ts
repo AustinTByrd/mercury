@@ -1,25 +1,27 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
+"use client"
 
+import * as React from "react"
 import type { CSSProperties } from "react"
 
 /**
- * Prometheus radius tokens (`--radius: 0.75rem` → `lg` = 12px).
+ * Mercury radius tokens (`--radius: 0.875rem` → `lg` = 14px).
  * Keep in sync with `@theme inline` in `app/globals.css`.
  */
 export const RADIUS_TOKENS = {
-  xs: { cssVar: "var(--radius-xs)", px: 6, className: "concentric-radius-xs" },
-  sm: { cssVar: "var(--radius-sm)", px: 8, className: "concentric-radius-sm" },
-  md: { cssVar: "var(--radius-md)", px: 10, className: "concentric-radius-md" },
-  lg: { cssVar: "var(--radius-lg)", px: 12, className: "concentric-radius-lg" },
-  xl: { cssVar: "var(--radius-xl)", px: 14, className: "concentric-radius-xl" },
+  xs: { cssVar: "var(--radius-xs)", px: 8, className: "concentric-radius-xs" },
+  sm: { cssVar: "var(--radius-sm)", px: 10, className: "concentric-radius-sm" },
+  md: { cssVar: "var(--radius-md)", px: 12, className: "concentric-radius-md" },
+  lg: { cssVar: "var(--radius-lg)", px: 14, className: "concentric-radius-lg" },
+  xl: { cssVar: "var(--radius-xl)", px: 16, className: "concentric-radius-xl" },
   "2xl": {
     cssVar: "var(--radius-2xl)",
-    px: 18,
+    px: 20,
     className: "concentric-radius-2xl",
   },
   "3xl": {
     cssVar: "var(--radius-3xl)",
-    px: 22,
+    px: 24,
     className: "concentric-radius-3xl",
   },
 } as const
@@ -28,7 +30,7 @@ export type RadiusToken = keyof typeof RADIUS_TOKENS
 
 export type ConcentricLength = number | RadiusToken | (string & {})
 
-/** Utility class that applies `max(0px, outer - padding - border)` to a nested element. */
+/** Utility class that applies `min(outer, max(--radius, outer - padding - border))` to a nested element. */
 export const concentricInner = "rounded-concentric" as const
 
 function resolveRadiusValue(value: ConcentricLength): string {
@@ -44,18 +46,70 @@ function resolveLengthValue(value: number | string): string {
 }
 
 /**
- * Concentric inner corner radius in pixels: `max(0, outer - padding - border)`.
+ * Soft `lg` fallback in px when `--radius` has not been measured yet.
+ * CSS floors at `var(--concentric-min-radius, var(--radius))`. Set
+ * `--concentric-min-radius` on a container (e.g. `0px` for menus) to opt its
+ * descendants out of the floor and get the exact `outer - padding` radius.
+ *
+ * For live Customize / kit updates in JS, prefer `useConcentricMinRadius()`.
+ */
+export const CONCENTRIC_MIN_RADIUS = RADIUS_TOKENS.lg.px
+
+/**
+ * Live `--radius` in px. Tracks kit Customize updates on `<html>`
+ * (`style`, `data-kit-radius`). Use as the `floor` argument to
+ * `concentricRadius` so nested JS layouts match `rounded-concentric`.
+ */
+export function useConcentricMinRadius(
+  fallback: number = CONCENTRIC_MIN_RADIUS
+): number {
+  const [floor, setFloor] = React.useState(fallback)
+
+  React.useEffect(() => {
+    const root = document.documentElement
+    const probe = document.createElement("div")
+    probe.style.cssText =
+      "position:absolute;visibility:hidden;pointer-events:none;height:0;width:var(--radius)"
+    document.body.appendChild(probe)
+
+    const read = () => {
+      setFloor(Math.round(probe.getBoundingClientRect().width))
+    }
+    read()
+
+    const observer = new MutationObserver(read)
+    observer.observe(root, {
+      attributes: true,
+      attributeFilter: ["style", "class", "data-kit-radius"],
+    })
+
+    return () => {
+      observer.disconnect()
+      probe.remove()
+    }
+  }, [])
+
+  return floor
+}
+
+/**
+ * Concentric inner corner radius in pixels:
+ * `min(outer, max(--radius, outer - padding - border))`. The inner corner never
+ * drops below `floor` (pass `useConcentricMinRadius()` for the live token) and
+ * never exceeds the outer radius.
  */
 export function concentricRadius(
   outer: number,
   padding: number,
-  border = 0
+  border = 0,
+  floor: number = CONCENTRIC_MIN_RADIUS
 ): number {
-  return Math.max(0, outer - padding - border)
+  return Math.min(outer, Math.max(floor, outer - padding - border))
 }
 
 /**
- * CSS `max(0px, calc(...))` expression for a concentric inner corner radius.
+ * CSS `min(outer, max(var(--radius), calc(...)))` expression for a concentric
+ * inner corner radius. Floor matches Customize via `var(--radius)`.
  */
 export function concentricCssRadius(
   outer: ConcentricLength,
@@ -67,14 +121,14 @@ export function concentricCssRadius(
   const borderValue = resolveLengthValue(border)
 
   if (border === 0 || borderValue === "0px") {
-    return `max(0px, calc(${outerValue} - ${paddingValue}))`
+    return `min(${outerValue}, max(var(--concentric-min-radius, var(--radius)), calc(${outerValue} - ${paddingValue})))`
   }
 
-  return `max(0px, calc(${outerValue} - ${paddingValue} - ${borderValue}))`
+  return `min(${outerValue}, max(var(--concentric-min-radius, var(--radius)), calc(${outerValue} - ${paddingValue} - ${borderValue})))`
 }
 
 export type ConcentricStyleOptions = {
-  /** Outer radius as px, a Prometheus token (`"lg"`, `"2xl"`), or any CSS length. */
+  /** Outer radius as px, a Mercury token (`"lg"`, `"2xl"`), or any CSS length. */
   radius?: ConcentricLength
   /** Inset or padding subtracted from the outer radius (px or CSS length). */
   padding?: number | string
@@ -89,7 +143,7 @@ export type ConcentricStyleOptions = {
 /**
  * Inline CSS custom properties for an outer concentric container.
  * Descendants using `rounded-concentric` (or directional `rounded-t-concentric`, etc.)
- * compute `max(0px, outer - padding - border)`.
+ * compute `min(outer, max(--radius, outer - padding - border))`.
  */
 export function concentricStyle({
   radius,

@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "prose-justify",
+  "title": "Prose Justify",
+  "description": "Opt-in TeX-quality paragraph justification. Wrap a reading paragraph with ProseJustify; the type ramp and prose class stay ragged. Depends on fast-justify.",
+  "dependencies": [
+    "fast-justify"
+  ],
+  "registryDependencies": [
+    "AustinTByrd/mercury/theme",
+    "AustinTByrd/mercury/typography"
+  ],
+  "files": [
+    {
+      "path": "registry/lib/prose-justify.tsx",
+      "content": "// @mercury 0.3.0\n\"use client\"\n\nimport * as React from \"react\"\nimport {\n  addHyphenation,\n  addKerning,\n  breakLines,\n  getLineText,\n  prepare,\n  type Line,\n  type Options,\n  type Prepared,\n} from \"fast-justify\"\nimport { hyphenate as hyphenateEnglish } from \"fast-justify/english\"\n\nimport { cn } from \"@/lib/utils\"\n\nexport type ProseJustifyOptions = Partial<Options>\n\nexport type ProseJustifyProps = Omit<React.ComponentProps<\"p\">, \"children\"> & {\n  /** Plain paragraph text. Inline markup is not laid out. */\n  children: string\n  /** TeX US English hyphenation. Defaults to `true`. */\n  hyphenate?: boolean\n  /** Passed to `breakLines`. */\n  options?: ProseJustifyOptions\n}\n\nexport type ProseJustifyLayout = {\n  prepared: Prepared\n  lines: Line[]\n}\n\nfunction measureFromHost(\n  host: HTMLElement,\n  cache: Map<string, number>\n): (text: string) => number {\n  return (text) => {\n    const cached = cache.get(text)\n    if (cached !== undefined) return cached\n\n    let probe = host.querySelector<HTMLElement>(\n      '[data-slot=\"prose-justify-probe\"]'\n    )\n    if (!probe) {\n      probe = document.createElement(\"span\")\n      probe.setAttribute(\"data-slot\", \"prose-justify-probe\")\n      host.append(probe)\n    }\n    probe.textContent = text\n    const width = probe.getBoundingClientRect().width\n    cache.set(text, width)\n    return width\n  }\n}\n\n/**\n * Measure, hyphenate, and break a paragraph against `width` using the host’s\n * computed font (including Geist `opsz`).\n */\nexport function layoutProseJustify(\n  host: HTMLElement,\n  text: string,\n  width: number,\n  options?: {\n    hyphenate?: boolean\n    policy?: ProseJustifyOptions\n    cache?: Map<string, number>\n  }\n): ProseJustifyLayout {\n  const cache = options?.cache ?? new Map<string, number>()\n  const measure = measureFromHost(host, cache)\n  let prepared = prepare(text, measure)\n  if (options?.hyphenate !== false) {\n    prepared = addHyphenation(prepared, hyphenateEnglish, measure)\n  }\n  prepared = addKerning(prepared, measure)\n  return {\n    prepared,\n    lines: breakLines(prepared, width, options?.policy).lines,\n  }\n}\n\nfunction renderLines(prepared: Prepared, lines: Line[]) {\n  return lines.map((line, index) => (\n    <span\n      data-slot=\"prose-justify-line\"\n      key={`${index}-${line.start}-${line.end}`}\n      style={{\n        marginLeft: -line.startHang,\n        wordSpacing: line.wordSpacing,\n        letterSpacing: line.letterSpacing,\n      }}\n    >\n      {getLineText(prepared, line)}\n    </span>\n  ))\n}\n\n/**\n * Opt-in TeX-quality justification. Not part of `prose`: wrap a reading\n * paragraph when you want even gaps. UI chrome stays ragged.\n */\nexport function ProseJustify({\n  children,\n  className,\n  hyphenate = true,\n  options,\n  ...props\n}: ProseJustifyProps) {\n  const hostRef = React.useRef<HTMLParagraphElement>(null)\n  const cacheRef = React.useRef(new Map<string, number>())\n  const [layout, setLayout] = React.useState<ProseJustifyLayout | null>(null)\n\n  const policyKey = JSON.stringify(options ?? null)\n\n  React.useLayoutEffect(() => {\n    const host = hostRef.current\n    if (!host) return\n\n    let cancelled = false\n    cacheRef.current = new Map()\n\n    const setFromWidth = (width: number) => {\n      if (cancelled || width < 8) return\n      try {\n        const next = layoutProseJustify(host, children, width, {\n          hyphenate,\n          policy: options,\n          cache: cacheRef.current,\n        })\n        if (!cancelled) setLayout(next)\n      } catch {\n        if (!cancelled) setLayout(null)\n      }\n    }\n\n    const layoutNow = () => {\n      setFromWidth(host.clientWidth)\n    }\n\n    const start = () => {\n      void document.fonts.ready.then(() => {\n        if (!cancelled) layoutNow()\n      })\n    }\n\n    start()\n    const observer = new ResizeObserver((entries) => {\n      const width = entries[0]?.contentRect.width\n      if (width === undefined) return\n      requestAnimationFrame(() => setFromWidth(width))\n    })\n    observer.observe(host)\n    document.fonts.addEventListener(\"loadingdone\", start)\n\n    return () => {\n      cancelled = true\n      observer.disconnect()\n      document.fonts.removeEventListener(\"loadingdone\", start)\n    }\n  }, [children, hyphenate, policyKey, options])\n\n  return (\n    <p\n      ref={hostRef}\n      className={cn(\"prose-justify\", className)}\n      data-slot=\"prose-justify\"\n      {...props}\n    >\n      {layout ? renderLines(layout.prepared, layout.lines) : children}\n    </p>\n  )\n}\n",
+      "type": "registry:lib",
+      "target": "lib/prose-justify.tsx"
+    }
+  ],
+  "css": {
+    "@layer base": {
+      ".prose-justify": {
+        "position": "relative",
+        "font-variant-ligatures": "none"
+      },
+      ".prose-justify[data-slot=\"prose-justify\"]": {
+        "text-wrap": "unset"
+      },
+      ".prose-justify [data-slot=\"prose-justify-line\"]": {
+        "display": "block",
+        "white-space": "nowrap"
+      },
+      ".prose-justify [data-slot=\"prose-justify-probe\"]": {
+        "position": "absolute",
+        "visibility": "hidden",
+        "white-space": "pre",
+        "pointer-events": "none"
+      }
+    }
+  },
+  "type": "registry:lib"
+}

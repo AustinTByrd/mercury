@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 
 import {
   ToggleButtonGroupDemo,
@@ -10,21 +9,27 @@ import {
   DocsArticle,
   DocsProse,
   DocsSection,
+  DocsSubsection,
   DocsTable,
 } from "@/components/site/docs-article"
-import { MachineSections, statesToc } from "@/components/site/machine-sections"
-import { getCatalogItem } from "@/lib/catalog"
+import { getCatalogItem, installCommand } from "@/lib/catalog"
 
 export const metadata: Metadata = {
-  title: "Toggle button — Prometheus",
+  title: "Toggle button — Mercury",
   description:
     "Base UI toggle on the default Button: raised when off, flat on a muted fill when selected. Control-height sizes, inline icons, and a group for single or multiple selection.",
 }
 
 const toc = [
   { id: "overview", title: "Overview" },
-  { id: "state", title: "Selected state" },
-  { id: "size", title: "Size" },
+  { id: "state", title: "State" },
+  {
+    id: "variants",
+    title: "Variants",
+    items: [
+      { id: "size", title: "Size" },
+    ],
+  },
   { id: "group", title: "Group" },
   { id: "api", title: "API" },
 ]
@@ -34,51 +39,37 @@ export default function ToggleButtonPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={[...toc, ...statesToc("toggle-button")]}>
-      <DocsSection id="state" title="Selected state">
+    <DocsArticle install={installCommand(item.slug)} lede={item.description} title={item.title} toc={toc}>
+      <DocsSection id="state" title="State">
         <DocsProse>
-          Off, it is the default Button: a surface one short shadow above the
-          page, with its label in the muted color. Pressing it dips to 95%,
-          a little past where it lands, and releasing settles it at 97%, where
-          it stays selected. Pressing it again dips back to 95%, and releasing
-          lets it back up to full size. The lift and drop shadow give way to a muted fill
-          with only its hairline edge, and the label turns to the foreground
-          color. Depth and
-          label contrast change together, so the state reads without relying
-          on color. Base UI sets <code>aria-pressed</code> for assistive tech and{" "}
-          <code>data-pressed</code> for styling.
+          Off, it is the default Button. Press dips to 95% and selected settles
+          at 97% on a muted fill, label in foreground. Press again and it returns
+          to full size. <code>aria-pressed</code> carries the state.
         </DocsProse>
         <ToggleButtonStateDemo />
       </DocsSection>
-      <DocsSection id="size" title="Size">
-        <DocsProse>
-          Sizes match Button&apos;s, so a toggle lines up with buttons and
-          inputs of the same size. Mark icons with <code>data-icon</code> to
-          trim padding on that side. Icon-only toggles need an{" "}
-          <code>aria-label</code>, which should name the setting rather than
-          its state, since <code>aria-pressed</code> already says whether it is
-          on.
-        </DocsProse>
-        <ToggleButtonSizeDemo />
+      <DocsSection id="variants" title="Variants">
+        <DocsSubsection id="size" title="Size">
+          <DocsProse>
+            Sizes match Button. Icon-only toggles need an <code>aria-label</code>{" "}
+            that names the setting. <code>aria-pressed</code> already says
+            whether it is on.
+          </DocsProse>
+          <ToggleButtonSizeDemo />
+        </DocsSubsection>
       </DocsSection>
 
       <DocsSection id="group" title="Group">
         <DocsProse>
-          <code>ToggleButtonGroup</code> wraps related toggles with arrow key
-          navigation between them. By default one can be selected at a time,
-          and pressing the selected one again clears it. Pass{" "}
-          <code>multiple</code> for independent settings, like text styles.
+          One selected at a time, and pressing it again clears it.{" "}
+          <code>multiple</code> is for independent settings. Arrows move between
+          them.
         </DocsProse>
         <ToggleButtonGroupDemo />
       </DocsSection>
 
       <DocsSection id="api" title="API">
-        <DocsProse>
-          <code>ToggleButton</code> accepts every Base UI <code>Toggle</code>{" "}
-          prop, including <code>pressed</code>, <code>defaultPressed</code>,{" "}
-          <code>onPressedChange</code>, and <code>value</code> inside a group,
-          plus:
-        </DocsProse>
+        <DocsProse>Accepts every Base UI <code>Toggle</code> prop, plus:</DocsProse>
         <DocsTable
           headers={["Prop", "Values", "Default"]}
           rows={[
@@ -91,12 +82,9 @@ export default function ToggleButtonPage() {
         />
         <DocsProse>
           <code>ToggleButtonGroup</code> accepts every Base UI{" "}
-          <code>ToggleGroup</code> prop: <code>value</code>,{" "}
-          <code>defaultValue</code>, <code>onValueChange</code>,{" "}
-          <code>multiple</code>, and <code>orientation</code>.
+          <code>ToggleGroup</code> prop, including <code>multiple</code>.
         </DocsProse>
       </DocsSection>
-      <MachineSections slug="toggle-button" />
     </DocsArticle>
   )
 }

@@ -4,7 +4,7 @@ import { useId } from "react"
 
 import {
   formatRatio,
-  formatTracking,
+  formatOpsz,
   getLineHeightRatio,
   TYPE_SCALE,
   type TypeScaleGroup,
@@ -246,7 +246,7 @@ export function TypeScaleChart({
     PLOT_LEFT + ((size - xDomainMin) / xSpan) * PLOT_WIDTH
 
   const values = sorted.map((step) =>
-    metric === "lineHeight" ? getLineHeightRatio(step) : step.tracking
+    metric === "lineHeight" ? getLineHeightRatio(step) : step.opsz
   )
   const dataMin = Math.min(...values)
   const dataMax = Math.max(...values)
@@ -264,14 +264,14 @@ export function TypeScaleChart({
           title: "Line height ratio curve across font sizes",
         }
       : {
-          min: Math.min(-0.052, dataMin - 0.015),
-          max: Math.max(0.028, dataMax + 0.008),
+          min: Math.min(8, dataMin - 4),
+          max: Math.max(56, dataMax + 4),
           ticks: [
-            { value: 0, label: "0" },
-            { value: -0.04, label: "-0.04" },
+            { value: 16, label: "16" },
+            { value: 32, label: "32" },
           ],
-          caption: "Letter spacing, em",
-          title: "Letter spacing curve across font sizes",
+          caption: "Optical size (opsz)",
+          title: "opsz curve across font sizes",
         }
 
   const ySpan = Math.max(0.001, yDomain.max - yDomain.min)
@@ -284,9 +284,7 @@ export function TypeScaleChart({
       step,
       value,
       formatted:
-        metric === "lineHeight"
-          ? formatRatio(value)
-          : formatTracking(value, false),
+        metric === "lineHeight" ? formatRatio(value) : formatOpsz(value),
       x: xPos(step.size),
       y: yPos(value),
     }
@@ -302,7 +300,7 @@ export function TypeScaleChart({
     .map((pt) =>
       metric === "lineHeight"
         ? `${pt.step.size}px: ${pt.step.lineHeight}px (${pt.formatted})`
-        : `${pt.step.size}px: ${formatTracking(pt.value, true)}`
+        : `${pt.step.size}px: opsz ${formatOpsz(pt.value)}`
     )
     .join("; ")
 

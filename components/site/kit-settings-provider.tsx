@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { useTheme } from "next-themes"
+import { useTheme } from "@/lib/theme-mode"
 
 import {
   KIT_DEFAULTS,
@@ -42,6 +42,8 @@ function applyKitDom(settings: KitSettings, resolvedTheme: string | undefined) {
   root.dataset.kitIcons = settings.icons
   root.dataset.kitHover = settings.hover
   root.dataset.kitPrimitive = settings.primitive
+  // Live-preview classic rings via the same attribute FocusProvider sets.
+  root.dataset.focusStyle = settings.focusStyle
 
   root.style.setProperty("--radius", kitRadiusValues[settings.radius])
 
@@ -77,6 +79,8 @@ function applyKitDom(settings: KitSettings, resolvedTheme: string | undefined) {
 function KitDomSync({ settings }: { settings: KitSettings }) {
   const { setTheme, resolvedTheme } = useTheme()
 
+  // Sync kit theme → document theme. setTheme is stable (external store), so
+  // depending on it only re-runs when the kit setting itself changes.
   React.useEffect(() => {
     setTheme(settings.theme)
   }, [settings.theme, setTheme])
@@ -95,6 +99,7 @@ function KitDomSync({ settings }: { settings: KitSettings }) {
       delete root.dataset.kitIcons
       delete root.dataset.kitHover
       delete root.dataset.kitPrimitive
+      delete root.dataset.focusStyle
       root.style.removeProperty("--radius")
       root.style.removeProperty("--kit-accent")
       root.style.removeProperty("--primary")
@@ -142,9 +147,9 @@ export function KitSettingsProvider({
 
   const update = React.useCallback(
     <K extends keyof KitSettings>(key: K, value: KitSettings[K]) => {
-      // Apply theme straight to next-themes. Relying only on the settings
-      // effect no-ops when the stored kit theme already equals the target but
-      // next-themes has drifted (storage events, system changes, HMR).
+      // Apply theme straight to the document theme store. Relying only on the
+      // settings effect no-ops when the stored kit theme already equals the
+      // target but the document theme has drifted (storage events, HMR).
       if (key === "theme") setTheme(value as KitSettings["theme"])
       setSettings((current) => ({ ...current, [key]: value }))
     },

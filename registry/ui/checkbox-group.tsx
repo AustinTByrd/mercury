@@ -1,4 +1,4 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
 "use client"
 
 import * as React from "react"
@@ -204,7 +204,7 @@ function CheckboxItem({
         aria-checked={checked}
         aria-label={label}
         className={cn(
-          "group/checkbox-item relative z-10 flex h-8 cursor-pointer items-center gap-2 rounded-sm px-2 text-sm font-medium text-muted-foreground outline-hidden transition-[background-color,color] duration-(--duration-fast) ease-(--ease-standard) hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring",
+          "group/checkbox-item relative z-10 flex h-8 cursor-pointer items-center gap-2 rounded-sm px-2 text-sm font-medium text-muted-foreground outline-hidden transition-[background-color,color] duration-(--duration-fast) ease-(--ease-standard) hover:text-foreground focus-visible:text-foreground in-data-[focus-style=ring]:focus-visible:ring-2 in-data-[focus-style=ring]:focus-visible:ring-ring",
           (checked || active) && "text-foreground",
           className,
         )}

@@ -1,4 +1,4 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
 "use client"
 
 import {
@@ -68,7 +68,10 @@ const Elevated = forwardRef<HTMLDivElement, ElevatedProps>(
     const level = useElevatedLevel(offset)
     const ref = useCornerRef(corners, forwardedRef)
     const cssRadius = cornersCssRadius(corners)
-    const concentricVars = !cssRadius.includes(" ")
+    // Token presets resolve to one `var()`/`calc()` value that may contain spaces;
+    // only multi-corner shorthands (per-corner px strings) should skip the var.
+    const concentricVars =
+      typeof corners === "string" || !cssRadius.includes(" ")
       ? ({ "--concentric-radius": cssRadius } as CSSProperties)
       : undefined
 

@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "progress",
+  "title": "Progress",
+  "description": "Base UI determinate progress bar with label and formatted value slots on a muted track and foreground indicator.",
+  "dependencies": [
+    "@base-ui/react"
+  ],
+  "registryDependencies": [
+    "utils",
+    "AustinTByrd/mercury/theme"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/progress.tsx",
+      "content": "// @mercury 0.3.0\n\"use client\"\n\nimport * as React from \"react\"\nimport { Progress as ProgressPrimitive } from \"@base-ui/react/progress\"\nimport { cn } from \"@/lib/utils\"\n\nconst Progress = ProgressPrimitive.Root\n\nfunction ProgressTrack({\n  className,\n  children,\n  ref: forwardedRef,\n  ...props\n}: ProgressPrimitive.Track.Props) {\n  return (\n    <ProgressPrimitive.Track\n      ref={forwardedRef}\n      data-slot=\"progress-track\"\n      className={cn(\n        \"relative h-1.5 w-full overflow-hidden rounded-full bg-muted\",\n        className,\n      )}\n      {...props}\n    >\n      {children}\n    </ProgressPrimitive.Track>\n  )\n}\n\nfunction ProgressIndicator({\n  className,\n  ref: forwardedRef,\n  ...props\n}: ProgressPrimitive.Indicator.Props) {\n  return (\n    <ProgressPrimitive.Indicator\n      ref={forwardedRef}\n      data-slot=\"progress-indicator\"\n      className={cn(\n        \"h-full rounded-full bg-foreground transition-[width] duration-(--duration-standard) ease-(--ease-standard)\",\n        className,\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction ProgressLabel({\n  className,\n  ref: forwardedRef,\n  ...props\n}: ProgressPrimitive.Label.Props) {\n  return (\n    <ProgressPrimitive.Label\n      ref={forwardedRef}\n      data-slot=\"progress-label\"\n      className={cn(\"text-sm font-medium text-foreground\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction ProgressValue({\n  className,\n  ref: forwardedRef,\n  ...props\n}: ProgressPrimitive.Value.Props) {\n  return (\n    <ProgressPrimitive.Value\n      ref={forwardedRef}\n      data-slot=\"progress-value\"\n      className={cn(\"text-sm text-muted-foreground tabular-nums\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { Progress, ProgressIndicator, ProgressLabel, ProgressTrack, ProgressValue }",
+      "type": "registry:ui",
+      "target": "components/ui/progress.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

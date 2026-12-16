@@ -1,4 +1,4 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
 "use client"
 
 import * as React from "react"
@@ -44,7 +44,7 @@ const cardVariants = cva(
         lg: "",
       },
       interactive: {
-        true: "cursor-pointer before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-hover-light before:opacity-0 before:transition-opacity before:duration-(--duration-fast) before:ease-(--ease-standard) hover:before:opacity-100 focus-visible:ring-3 focus-visible:ring-ring/50",
+        true: "cursor-pointer before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-hover-light before:opacity-0 before:transition-opacity before:duration-(--duration-fast) before:ease-(--ease-standard) hover:before:opacity-100 focus-visible:before:opacity-100 in-data-[focus-style=ring]:focus-visible:before:opacity-0 in-data-[focus-style=ring]:hover:before:opacity-100 in-data-[focus-style=ring]:focus-visible:ring-3 in-data-[focus-style=ring]:focus-visible:ring-ring/50",
         false: "",
       },
     },
@@ -815,7 +815,7 @@ const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
                       ? "relative"
                       : "absolute inset-x-0 top-0",
                     isPeekingClickable &&
-                      "cursor-pointer focus-visible:ring-3 focus-visible:ring-ring/50",
+                      "cursor-pointer focus-visible:bg-hover-light in-data-[focus-style=ring]:focus-visible:bg-transparent in-data-[focus-style=ring]:focus-visible:ring-3 in-data-[focus-style=ring]:focus-visible:ring-ring/50",
                     !expanded && !isVisibleInDeck && "pointer-events-none",
                   )}
                   data-depth={depth}

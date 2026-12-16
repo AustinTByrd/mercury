@@ -1,4 +1,4 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
 "use client"
 
 import * as React from "react"
@@ -9,10 +9,38 @@ import { Button } from "@/components/ui/button"
 import { Spinner } from "@/components/ui/spinner"
 import { useElevatedLevel } from "@/lib/elevated"
 import { SURFACE_BG } from "@/lib/surface-classes"
+import { focusRingData } from "@/lib/theme"
 import { cn } from "@/lib/utils"
 
 /** One step above the substrate, so the field reads as a well on any surface. */
 const INPUT_LIFT = 1
+
+/**
+ * Filled fields borrow the default surface on focus, and preview it at 20% on
+ * hover via a ::before wash. Literal classes so Tailwind emits every level
+ * (template strings would not).
+ */
+const INPUT_FOCUS_SURFACE_BG: Record<number, string> = {
+  1: "has-[input:focus]:bg-surface-1 has-[input:focus]:hover:bg-surface-1",
+  2: "has-[input:focus]:bg-surface-2 has-[input:focus]:hover:bg-surface-2",
+  3: "has-[input:focus]:bg-surface-3 has-[input:focus]:hover:bg-surface-3",
+  4: "has-[input:focus]:bg-surface-4 has-[input:focus]:hover:bg-surface-4",
+  5: "has-[input:focus]:bg-surface-5 has-[input:focus]:hover:bg-surface-5",
+  6: "has-[input:focus]:bg-surface-6 has-[input:focus]:hover:bg-surface-6",
+  7: "has-[input:focus]:bg-surface-7 has-[input:focus]:hover:bg-surface-7",
+  8: "has-[input:focus]:bg-surface-8 has-[input:focus]:hover:bg-surface-8",
+}
+
+const INPUT_HOVER_SURFACE_OVERLAY: Record<number, string> = {
+  1: "before:bg-surface-1",
+  2: "before:bg-surface-2",
+  3: "before:bg-surface-3",
+  4: "before:bg-surface-4",
+  5: "before:bg-surface-5",
+  6: "before:bg-surface-6",
+  7: "before:bg-surface-7",
+  8: "before:bg-surface-8",
+}
 
 /**
  * Text inputs match :focus-visible on pointer focus (browser heuristic).
@@ -51,7 +79,7 @@ const inputVariants = cva(
         default:
           "border-input hover:border-foreground/20 has-[input:focus]:border-foreground/40 has-[input[readonly]]:bg-muted/50 has-[input[readonly]]:hover:border-input has-[input[aria-invalid=true]]:border-destructive has-[input:disabled]:hover:border-input dark:has-[input[aria-invalid=true]]:border-destructive/50",
         filled:
-          "border-transparent bg-muted hover:bg-[color-mix(in_oklab,var(--foreground)_5%,var(--muted))] has-[input:focus]:bg-[color-mix(in_oklab,var(--foreground)_8%,var(--muted))] has-[input[readonly]]:bg-muted/50 has-[input[readonly]]:hover:bg-muted/50 has-[input[aria-invalid=true]]:border-destructive/50 has-[input[aria-invalid=true]]:bg-destructive/10 has-[input:disabled]:hover:bg-muted dark:has-[input[aria-invalid=true]]:border-destructive/40 dark:has-[input[aria-invalid=true]]:bg-destructive/15",
+          "isolate border-transparent bg-muted before:pointer-events-none before:absolute before:inset-0 before:z-0 before:rounded-[inherit] before:opacity-0 before:transition-opacity before:duration-(--duration-fast) before:ease-(--ease-standard) hover:before:opacity-20 has-[input:focus]:border-foreground/40 has-[input:focus]:before:opacity-0 has-[input[readonly]]:border-transparent has-[input[readonly]]:bg-muted/50 has-[input[readonly]]:hover:before:opacity-0 has-[input[readonly]:focus]:border-transparent has-[input[readonly]:focus]:bg-muted/50 has-[input[aria-invalid=true]]:border-destructive/50 has-[input[aria-invalid=true]]:bg-destructive/10 has-[input[aria-invalid=true]:focus]:border-destructive/50 has-[input:disabled]:hover:before:opacity-0 dark:has-[input[aria-invalid=true]]:border-destructive/40 dark:has-[input[aria-invalid=true]]:bg-destructive/15 *:relative *:z-[1]",
       },
       size: {
         sm: "h-7 gap-1.5 rounded-xs px-2 md:text-[0.8rem] [&_svg:not([class*='size-'])]:size-3.5",
@@ -142,7 +170,10 @@ function Input({
         className={cn(
           inputVariants({ variant, size }),
           variant === "default" && SURFACE_BG[level],
-          "data-focus-visible:ring-3 data-focus-visible:ring-ring/50 has-[[aria-invalid=true]]:data-focus-visible:ring-destructive/20",
+          variant === "filled" && INPUT_FOCUS_SURFACE_BG[level],
+          variant === "filled" && INPUT_HOVER_SURFACE_OVERLAY[level],
+          focusRingData,
+          "has-[[aria-invalid=true]]:in-data-[focus-style=ring]:data-focus-visible:ring-destructive/20",
           className,
         )}
         data-focus-visible={focusVisible || undefined}

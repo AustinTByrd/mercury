@@ -29,6 +29,13 @@ import {
   MenuTrigger,
 } from "@/components/ui/menu"
 import { RadioGroup, RadioItem } from "@/components/ui/radio-group"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select"
 import { Slider } from "@/components/ui/slider"
 import { Switch } from "@/components/ui/switch"
 import {
@@ -235,6 +242,24 @@ function MenuCard() {
   )
 }
 
+function SelectCard() {
+  return (
+    <ShowcaseCard href="/component/select" title="Select">
+      <Select defaultValue="apple">
+        <SelectTrigger aria-label="Fruit" className="w-44">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          <SelectItem value="apple">Apple</SelectItem>
+          <SelectItem value="banana">Banana</SelectItem>
+          <SelectItem value="orange">Orange</SelectItem>
+          <SelectItem value="grape">Grape</SelectItem>
+        </SelectContent>
+      </Select>
+    </ShowcaseCard>
+  )
+}
+
 function RadioCard() {
   const options = ["Option A", "Option B", "Option C"]
   const [selected, setSelected] = React.useState(1)
@@ -376,6 +401,7 @@ export function ShowcaseBento() {
       <SliderCard />
       <ToggleCard />
       <MenuCard />
+      <SelectCard />
       <ListCard />
       <RadioCard />
       <InputCard />

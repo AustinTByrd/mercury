@@ -5,15 +5,15 @@
       "name": "button",
       "type": "registry:ui",
       "title": "Button",
-      "description": "Base UI button on Prometheus tokens: an elevated default plus five fallback variants, control-height sizes, inline icons, and the shared focus ring. Pill stays CSS rounded-full.",
+      "description": "Base UI button on Mercury tokens: an elevated default plus five fallback variants, control-height sizes, inline icons, and focus that matches hover (classic ring via FocusProvider). Pill stays CSS rounded-full.",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority"
       ],
       "registryDependencies": [
         "utils",
-        "AustinTByrd/prometheus/elevated",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/theme"
       ],
       "cssVars": {
         "light": {
@@ -30,6 +30,11 @@
         }
       },
       "files": [
+        {
+          "path": "button-variants.ts",
+          "type": "registry:ui",
+          "target": "components/ui/button-variants.ts"
+        },
         {
           "path": "button.tsx",
           "type": "registry:ui",
@@ -48,8 +53,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "AustinTByrd/prometheus/elevated",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
@@ -70,7 +75,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
@@ -88,9 +93,9 @@
       "dependencies": [],
       "registryDependencies": [
         "utils",
-        "AustinTByrd/prometheus/checkbox",
-        "AustinTByrd/prometheus/fluid-hover",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/checkbox",
+        "AustinTByrd/mercury/fluid-hover",
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
@@ -110,7 +115,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/theme",
+        "AustinTByrd/mercury/focus-context"
       ],
       "cssVars": {
         "light": {
@@ -138,8 +144,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "AustinTByrd/prometheus/fluid-hover",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/fluid-hover",
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
@@ -153,7 +159,7 @@
       "name": "input",
       "type": "registry:ui",
       "title": "Input",
-      "description": "Base UI text input on Prometheus tokens: a bordered default or a filled muted wash, control-height sizes, start and end slots, a pending check, and invalid, read-only, and disabled states. Form wires it up as FormInput.",
+      "description": "Base UI text input on Mercury tokens: a bordered default or a filled muted wash, control-height sizes, start and end slots, a pending check, and invalid, read-only, and disabled states. Form wires it up as FormInput.",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -162,9 +168,9 @@
       "registryDependencies": [
         "utils",
         "spinner",
-        "AustinTByrd/prometheus/button",
-        "AustinTByrd/prometheus/elevated",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/button",
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
@@ -184,8 +190,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "AustinTByrd/prometheus/elevated",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
@@ -206,11 +212,11 @@
         "@heroicons/react"
       ],
       "registryDependencies": [
-        "AustinTByrd/prometheus/button",
-        "AustinTByrd/prometheus/elevated",
-        "AustinTByrd/prometheus/smooth-corners",
-        "AustinTByrd/prometheus/typography",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/button",
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/smooth-corners",
+        "AustinTByrd/mercury/typography",
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
@@ -226,20 +232,47 @@
       "title": "Select",
       "description": "Base UI select whose menu lifts two surface steps off its substrate, so it stays visible inside a dialog. Menu uses Lisse smooth corners.",
       "dependencies": [
+        "@base-ui/react",
         "@lisse/react",
         "@lisse/core",
         "@heroicons/react"
       ],
       "registryDependencies": [
-        "AustinTByrd/prometheus/elevated",
-        "AustinTByrd/prometheus/smooth-corners",
-        "AustinTByrd/prometheus/theme"
+        "utils",
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/smooth-corners",
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
           "path": "select.tsx",
           "type": "registry:ui",
           "target": "components/ui/select.tsx"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "type": "registry:ui",
+      "title": "Combobox",
+      "description": "Base UI searchable select whose menu lifts two surface steps off its substrate, with Lisse smooth corners and built-in filtering.",
+      "dependencies": [
+        "@base-ui/react",
+        "@lisse/react",
+        "@lisse/core",
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/smooth-corners",
+        "AustinTByrd/mercury/theme"
+      ],
+      "files": [
+        {
+          "path": "combobox.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/combobox.tsx"
         }
       ]
     },
@@ -255,9 +288,9 @@
         "@heroicons/react"
       ],
       "registryDependencies": [
-        "AustinTByrd/prometheus/elevated",
-        "AustinTByrd/prometheus/smooth-corners",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/smooth-corners",
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
@@ -280,9 +313,9 @@
       ],
       "registryDependencies": [
         "utils",
-        "AustinTByrd/prometheus/elevated",
-        "AustinTByrd/prometheus/smooth-corners",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/smooth-corners",
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
@@ -303,12 +336,12 @@
       ],
       "registryDependencies": [
         "utils",
-        "AustinTByrd/prometheus/theme",
-        "AustinTByrd/prometheus/springs",
-        "AustinTByrd/prometheus/omit",
-        "AustinTByrd/prometheus/font-weight",
-        "AustinTByrd/prometheus/size-context",
-        "AustinTByrd/prometheus/shape-context"
+        "AustinTByrd/mercury/theme",
+        "AustinTByrd/mercury/springs",
+        "AustinTByrd/mercury/omit",
+        "AustinTByrd/mercury/font-weight",
+        "AustinTByrd/mercury/size-context",
+        "AustinTByrd/mercury/shape-context"
       ],
       "files": [
         {
@@ -330,9 +363,9 @@
         "@lisse/core"
       ],
       "registryDependencies": [
-        "AustinTByrd/prometheus/elevated",
-        "AustinTByrd/prometheus/smooth-corners",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/smooth-corners",
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
@@ -354,11 +387,11 @@
         "@lisse/core"
       ],
       "registryDependencies": [
-        "AustinTByrd/prometheus/button",
-        "AustinTByrd/prometheus/chart-palette",
-        "AustinTByrd/prometheus/elevated",
-        "AustinTByrd/prometheus/smooth-corners",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/button",
+        "AustinTByrd/mercury/chart-palette",
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/smooth-corners",
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
@@ -372,15 +405,15 @@
       "name": "lightbox",
       "type": "registry:ui",
       "title": "Lightbox",
-      "description": "ramka lightbox on Prometheus tokens: a morph from the thumbnail, swipe, pinch to zoom, pull to dismiss, and Button controls, plus a gallery that builds the whole viewer from an array of images.",
+      "description": "ramka lightbox on Mercury tokens: a morph from the thumbnail, swipe, pinch to zoom, pull to dismiss, and Button controls, plus a gallery that builds the whole viewer from an array of images.",
       "dependencies": [
         "@ramka/react",
         "@heroicons/react"
       ],
       "registryDependencies": [
-        "AustinTByrd/prometheus/button",
-        "AustinTByrd/prometheus/elevated",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/button",
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
@@ -400,11 +433,11 @@
         "@lisse/core"
       ],
       "registryDependencies": [
-        "AustinTByrd/prometheus/drag-handle",
-        "AustinTByrd/prometheus/elevated",
-        "AustinTByrd/prometheus/smooth-corners",
-        "AustinTByrd/prometheus/typography",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/drag-handle",
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/smooth-corners",
+        "AustinTByrd/mercury/typography",
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
@@ -425,12 +458,12 @@
         "@heroicons/react"
       ],
       "registryDependencies": [
-        "AustinTByrd/prometheus/button",
-        "AustinTByrd/prometheus/drag-handle",
-        "AustinTByrd/prometheus/elevated",
-        "AustinTByrd/prometheus/smooth-corners",
-        "AustinTByrd/prometheus/typography",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/button",
+        "AustinTByrd/mercury/drag-handle",
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/smooth-corners",
+        "AustinTByrd/mercury/typography",
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
@@ -451,8 +484,8 @@
       ],
       "registryDependencies": [
         "utils",
-        "AustinTByrd/prometheus/elevated",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
@@ -466,7 +499,7 @@
       "name": "sidebar",
       "type": "registry:ui",
       "title": "Sidebar",
-      "description": "Collapsible sidebar that uses usePrometheus().isMobile and becomes a sheet on a narrow viewport. Drag the rail to resize: open to one fixed width, or learn the width you keep choosing and snap to it. Prefer AppShell for the app frame.",
+      "description": "Collapsible sidebar that uses useMercury().isMobile and becomes a sheet on a narrow viewport. Drag the rail to resize: open to one fixed width, or learn the width you keep choosing and snap to it. Collapsible sections (SidebarCollapsible, useSidebarSections) open with a height ease and staggered sub-items. Prefer AppShell for the app frame.",
       "dependencies": [
         "@base-ui/react",
         "class-variance-authority",
@@ -474,16 +507,16 @@
       ],
       "registryDependencies": [
         "utils",
-        "AustinTByrd/prometheus/input",
+        "AustinTByrd/mercury/input",
         "separator",
-        "AustinTByrd/prometheus/skeleton",
-        "AustinTByrd/prometheus/tooltip",
-        "AustinTByrd/prometheus/button",
-        "AustinTByrd/prometheus/sheet",
-        "AustinTByrd/prometheus/prometheus-provider",
-        "AustinTByrd/prometheus/drag-handle",
-        "AustinTByrd/prometheus/fluid-hover",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/skeleton",
+        "AustinTByrd/mercury/tooltip",
+        "AustinTByrd/mercury/button",
+        "AustinTByrd/mercury/sheet",
+        "AustinTByrd/mercury/mercury-provider",
+        "AustinTByrd/mercury/drag-handle",
+        "AustinTByrd/mercury/fluid-hover",
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
@@ -497,10 +530,10 @@
       "name": "app-shell",
       "type": "registry:ui",
       "title": "App Shell",
-      "description": "Sidebar, top bar, scrolling main, and a one-row footer. App screens start here. The root layout stays fonts and PrometheusProvider.",
+      "description": "Sidebar, top bar, scrolling main, and a one-row footer. App screens start here. The root layout stays fonts and MercuryProvider.",
       "registryDependencies": [
-        "AustinTByrd/prometheus/sidebar",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/sidebar",
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
@@ -514,7 +547,7 @@
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
-      "description": "Skullet skeletons in Prometheus tokens. Wrap the loaded view; the skeleton is measured from it, so nothing moves when the data lands.",
+      "description": "Skullet skeletons in Mercury tokens. Wrap the loaded view; the skeleton is measured from it, so nothing moves when the data lands.",
       "dependencies": [
         "skullet"
       ],
@@ -537,7 +570,7 @@
         }
       ],
       "registryDependencies": [
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/theme"
       ]
     },
     {
@@ -553,12 +586,12 @@
       "registryDependencies": [
         "utils",
         "spinner",
-        "AustinTByrd/prometheus/button",
-        "AustinTByrd/prometheus/chart-palette",
-        "AustinTByrd/prometheus/elevated",
-        "AustinTByrd/prometheus/motion",
-        "AustinTByrd/prometheus/typography",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/button",
+        "AustinTByrd/mercury/chart-palette",
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/motion",
+        "AustinTByrd/mercury/typography",
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
@@ -575,8 +608,8 @@
       "description": "Error state with an icon slot, a title, one sentence, and actions.",
       "registryDependencies": [
         "utils",
-        "AustinTByrd/prometheus/typography",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/typography",
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
@@ -598,14 +631,14 @@
       ],
       "registryDependencies": [
         "field",
-        "AustinTByrd/prometheus/input",
-        "AustinTByrd/prometheus/textarea",
-        "AustinTByrd/prometheus/checkbox",
+        "AustinTByrd/mercury/input",
+        "AustinTByrd/mercury/textarea",
+        "AustinTByrd/mercury/checkbox",
         "label",
         "spinner",
         "utils",
-        "AustinTByrd/prometheus/button",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/button",
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
@@ -631,10 +664,10 @@
         }
       ],
       "registryDependencies": [
-        "AustinTByrd/prometheus/chart-palette",
-        "AustinTByrd/prometheus/elevated",
-        "AustinTByrd/prometheus/typography",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/chart-palette",
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/typography",
+        "AustinTByrd/mercury/theme"
       ]
     },
     {
@@ -644,10 +677,10 @@
       "description": "Soft pill labels on the Data Foundations pastel palette, plus a neutral muted default. A translucent tint sits over the local surface so the wash stays stable on any parent.",
       "registryDependencies": [
         "utils",
-        "AustinTByrd/prometheus/chart-palette",
-        "AustinTByrd/prometheus/elevated",
-        "AustinTByrd/prometheus/typography",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/chart-palette",
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/typography",
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
@@ -664,9 +697,9 @@
       "description": "Image or initials avatar and a see-through AvatarStack. Every dimension derives from --avatar-size, and stacked neighbours are cut with a real CSS mask so any background shows through the gaps.",
       "registryDependencies": [
         "utils",
-        "AustinTByrd/prometheus/chart-palette",
-        "AustinTByrd/prometheus/elevated",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/chart-palette",
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
@@ -686,9 +719,9 @@
       ],
       "registryDependencies": [
         "utils",
-        "AustinTByrd/prometheus/fluid-hover",
-        "AustinTByrd/prometheus/typography",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/fluid-hover",
+        "AustinTByrd/mercury/typography",
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
@@ -709,9 +742,10 @@
       ],
       "registryDependencies": [
         "utils",
-        "AustinTByrd/prometheus/elevated",
-        "AustinTByrd/prometheus/springs",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/springs",
+        "AustinTByrd/mercury/theme",
+        "AustinTByrd/mercury/focus-context"
       ],
       "files": [
         {
@@ -725,15 +759,15 @@
       "name": "accordion",
       "type": "registry:ui",
       "title": "Accordion",
-      "description": "Base UI accordion on Prometheus tokens with single or multi-expand, smooth height and indicator motion, reduced-motion snap, keyboard navigation, and hidden=\"until-found\" enabled by default so browser find-in-page opens matching answers.",
+      "description": "Base UI accordion on Mercury tokens with single or multi-expand, smooth height and indicator motion, reduced-motion snap, keyboard navigation, and hidden=\"until-found\" enabled by default so browser find-in-page opens matching answers.",
       "dependencies": [
         "@base-ui/react",
         "@heroicons/react"
       ],
       "registryDependencies": [
         "utils",
-        "AustinTByrd/prometheus/elevated",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
@@ -744,18 +778,79 @@
       ]
     },
     {
+      "name": "alert",
+      "type": "registry:ui",
+      "title": "Alert",
+      "description": "Compact inline banner with default, success, info, warning, and destructive variants. Optional icon slot. Not a full-page Error state.",
+      "dependencies": [
+        "class-variance-authority"
+      ],
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/mercury/theme"
+      ],
+      "files": [
+        {
+          "path": "alert.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/alert.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pagination",
+      "type": "registry:ui",
+      "title": "Pagination",
+      "description": "Composable pagination nav with previous and next controls, page links on Button ghost styling, and an ellipsis row.",
+      "dependencies": [
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/mercury/button",
+        "AustinTByrd/mercury/theme"
+      ],
+      "files": [
+        {
+          "path": "pagination.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pagination.tsx"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "type": "registry:ui",
+      "title": "Progress",
+      "description": "Base UI determinate progress bar with label and formatted value slots on a muted track and foreground indicator.",
+      "dependencies": [
+        "@base-ui/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/mercury/theme"
+      ],
+      "files": [
+        {
+          "path": "progress.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/progress.tsx"
+        }
+      ]
+    },
+    {
       "name": "faq",
       "type": "registry:ui",
       "title": "FAQ",
-      "description": "Composable Q/A FAQ block built on Prometheus Accordion with hairline/contained/separated framing, category tabs or grouped sections, and find-in-page support via hidden=\"until-found\".",
+      "description": "Composable Q/A FAQ block built on Mercury Accordion with hairline/contained/separated framing, category tabs or grouped sections, and find-in-page support via hidden=\"until-found\".",
       "dependencies": [],
       "registryDependencies": [
         "utils",
-        "AustinTByrd/prometheus/accordion",
-        "AustinTByrd/prometheus/elevated",
-        "AustinTByrd/prometheus/tabs",
-        "AustinTByrd/prometheus/typography",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/accordion",
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/tabs",
+        "AustinTByrd/mercury/typography",
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
@@ -772,9 +867,9 @@
       "description": "Inline SVG text highlights behind prose or display copy: marker, brush, underline, and circle variants. Isolated stacking keeps marks above parent backgrounds, clones cleanly across wrapped lines, and draws in while honoring reduced motion.",
       "registryDependencies": [
         "utils",
-        "AustinTByrd/prometheus/chart-palette",
-        "AustinTByrd/prometheus/motion",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/chart-palette",
+        "AustinTByrd/mercury/motion",
+        "AustinTByrd/mercury/theme"
       ],
       "cssVars": {
         "light": {
@@ -795,6 +890,49 @@
       ]
     },
     {
+      "name": "date-picker",
+      "type": "registry:ui",
+      "title": "Date picker",
+      "description": "Popover date picker with a native-Date month grid. Exports Calendar and DatePicker with no external date library.",
+      "dependencies": [
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/mercury/button",
+        "AustinTByrd/mercury/popover",
+        "AustinTByrd/mercury/theme"
+      ],
+      "files": [
+        {
+          "path": "date-picker.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/date-picker.tsx"
+        }
+      ]
+    },
+    {
+      "name": "file-upload",
+      "type": "registry:ui",
+      "title": "File upload",
+      "description": "Thin file input: styled label, hidden input, optional drag-and-drop, and selected filename. Pair with FormField for forms.",
+      "dependencies": [
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/mercury/button",
+        "AustinTByrd/mercury/theme"
+      ],
+      "files": [
+        {
+          "path": "file-upload.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/file-upload.tsx"
+        }
+      ]
+    },
+    {
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
@@ -806,17 +944,38 @@
       ],
       "registryDependencies": [
         "utils",
-        "AustinTByrd/prometheus/button",
-        "AustinTByrd/prometheus/elevated",
-        "AustinTByrd/prometheus/smooth-corners",
-        "AustinTByrd/prometheus/springs",
-        "AustinTByrd/prometheus/theme"
+        "AustinTByrd/mercury/button",
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/smooth-corners",
+        "AustinTByrd/mercury/springs",
+        "AustinTByrd/mercury/theme"
       ],
       "files": [
         {
           "path": "card.tsx",
           "type": "registry:ui",
           "target": "components/ui/card.tsx"
+        }
+      ]
+    },
+    {
+      "name": "feedback-pop",
+      "type": "registry:ui",
+      "title": "Feedback pop",
+      "description": "Imperative click-anchored pops: bare text or icon. rise floats and fades; bounce springs in and out with a soft tilt.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/mercury/theme",
+        "AustinTByrd/mercury/motion"
+      ],
+      "files": [
+        {
+          "path": "feedback-pop.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/feedback-pop.tsx"
         }
       ]
     }

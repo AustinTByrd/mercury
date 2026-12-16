@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 
 import { FluidHoverDemo } from "@/app/demos/fluid-hover-docs"
 import { CodeBlock } from "@/components/site/code-block"
@@ -9,17 +8,17 @@ import {
   DocsSection,
   DocsTable,
 } from "@/components/site/docs-article"
-import { getCatalogItem } from "@/lib/catalog"
+import { getCatalogItem, installCommand } from "@/lib/catalog"
 
 export const metadata: Metadata = {
-  title: "Fluid Hover — Prometheus",
+  title: "Fluid Hover — Mercury",
   description:
     "One highlight that glides from item to item under the pointer instead of blinking between them. List and Sidebar already use it.",
 }
 
 const toc = [
   { id: "overview", title: "Overview" },
-  { id: "usage", title: "Usage" },
+  { id: "anatomy", title: "Anatomy" },
   { id: "behavior", title: "Behavior" },
   { id: "when", title: "When to use it" },
   { id: "api", title: "API" },
@@ -51,27 +50,12 @@ export default function FluidHoverPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={toc}>
-      <DocsSection id="usage" title="Usage">
-        <DocsProse>
-          Mark each click target with <code>data-fluid-hover-item</code>, spread{" "}
-          <code>handlers</code> on their container, and give the container{" "}
-          <code>relative isolate</code>. Render <code>FluidHoverHighlight</code>{" "}
-          first inside it. The lit item gets{" "}
-          <code>data-fluid-hover-active</code>, so its label can lift to the
-          foreground color.
-        </DocsProse>
+    <DocsArticle install={installCommand(item.slug)} lede={item.description} title={item.title} toc={toc}>
+      <DocsSection id="anatomy" title="Anatomy">
         <FluidHoverDemo />
         <CodeBlock>{usageSample}</CodeBlock>
       </DocsSection>
       <DocsSection id="behavior" title="Behavior">
-        <DocsProse>
-          A fresh entry fades in at the item it lands on instead of sliding over
-          from where it last was. From there it glides between items and fades
-          out when the pointer leaves. Touch never lights it. Keyboard focus
-          lights the focused item when the focus is visible. Reduced motion
-          keeps the fade and drops the travel.
-        </DocsProse>
         <DocsTable
           headers={["Part", "Value"]}
           rows={[
@@ -86,7 +70,7 @@ export default function FluidHoverPage() {
               "Fade in and out",
               <code key="f">--duration-fast</code>,
             ],
-            ["Fill", <code key="fill">bg-hover</code>],
+            ["Fill", <code key="fill">bg-primary/4</code>],
             ["Radius", <code key="radius">rounded-sm</code>],
           ]}
         />
@@ -94,11 +78,9 @@ export default function FluidHoverPage() {
 
       <DocsSection id="when" title="When to use it">
         <DocsProse>
-          Use one highlight per group of alternatives: a menu, a nav, a{" "}
-          <Link href="/component/list">List</Link>. Only click targets join it,
-          since lighting a static row promises a click with nowhere to land.
-          Skip it when a wrong click would hurt, when only some rows are
-          clickable, or when rows move as the page scrolls.
+          One highlight per group of click targets. Skip it when a wrong click
+          would hurt, when only some rows are clickable, or when rows move with
+          scroll.
         </DocsProse>
       </DocsSection>
 
@@ -124,12 +106,8 @@ export default function FluidHoverPage() {
           ]}
         />
         <DocsProse>
-          <code>useFluidHover</code> returns <code>ref</code> and{" "}
-          <code>handlers</code> for the container, the lit <code>rect</code>,
-          and <code>light(element)</code> to light an item yourself.{" "}
-          <code>FluidHoverHighlight</code> takes the hook as <code>hover</code>,
-          an <code>inset</code> in pixels, and <code>as=&quot;li&quot;</code>{" "}
-          inside a list. Color and radius go in <code>className</code>.
+          The hook returns <code>ref</code>, <code>handlers</code>, and{" "}
+          <code>light(element)</code>. Color and radius go on the highlight.
         </DocsProse>
       </DocsSection>
     </DocsArticle>

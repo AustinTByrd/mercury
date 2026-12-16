@@ -32,7 +32,7 @@ export function PlaygroundFigure({
     // wrapper, so the tray has to sit below it (isolate + -z-10) or it covers it.
     <div className="isolate flex flex-col">
       {example}
-      <CodeBlock className="relative -z-10 -mt-6 rounded-2xl px-5 pb-4 pt-10">
+      <CodeBlock className="relative -z-10 -mt-6 rounded-2xl px-5 pb-4 pt-10 shadow-none">
         {code}
       </CodeBlock>
     </div>

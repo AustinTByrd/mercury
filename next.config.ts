@@ -6,7 +6,27 @@ const nextConfig: NextConfig = {
     return [
       {
         source: "/component/colors",
-        destination: "/foundations",
+        destination: "/foundations/color",
+        permanent: true,
+      },
+      {
+        source: "/foundations",
+        destination: "/foundations/color",
+        permanent: true,
+      },
+      {
+        source: "/typography",
+        destination: "/foundations/typography",
+        permanent: true,
+      },
+      {
+        source: "/foundations/space-and-shape",
+        destination: "/foundations/space",
+        permanent: true,
+      },
+      {
+        source: "/component/smooth-corners",
+        destination: "/foundations/shape",
         permanent: true,
       },
       {

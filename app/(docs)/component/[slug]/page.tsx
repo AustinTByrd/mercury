@@ -2,8 +2,7 @@ import type { Metadata } from "next"
 import { notFound } from "next/navigation"
 
 import { DocsArticle } from "@/components/site/docs-article"
-import { MachineSections, statesToc } from "@/components/site/machine-sections"
-import { catalog, dedicatedSlugs, getCatalogItem } from "@/lib/catalog"
+import { catalog, dedicatedSlugs, getCatalogItem, installCommand } from "@/lib/catalog"
 
 export function generateStaticParams() {
   return catalog
@@ -19,7 +18,7 @@ export async function generateMetadata({
   const { slug } = await params
   const item = getCatalogItem(slug)
   if (!item) return {}
-  return { title: `${item.title} — Prometheus`, description: item.description }
+  return { title: `${item.title} — Mercury`, description: item.description }
 }
 
 export default async function ComponentPage({
@@ -33,12 +32,14 @@ export default async function ComponentPage({
 
   const toc = [
     { id: "overview", title: "Overview" },
-    ...statesToc(slug),
   ]
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={toc}>
-      <MachineSections slug={slug} />
-    </DocsArticle>
+    <DocsArticle
+      install={installCommand(item.slug)}
+      lede={item.description}
+      title={item.title}
+      toc={toc}
+    />
   )
 }

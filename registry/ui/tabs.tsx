@@ -1,10 +1,11 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
 "use client"
 
 import * as React from "react"
 import { Tabs as TabsPrimitive } from "@base-ui/react/tabs"
 import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { useElevatedLevel } from "@/lib/elevated"
+import { useFocusStyle } from "@/lib/focus-context"
 import { spring } from "@/lib/springs"
 import { SURFACE_BG } from "@/lib/surface-classes"
 import { cn } from "@/lib/utils"
@@ -128,6 +129,7 @@ const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
     ref,
   ) => {
     const level = useElevatedLevel(DEFAULT_LIFT)
+    const focusStyle = useFocusStyle()
     const reduceMotion = useReducedMotion() ?? false
 
     const containerRef = React.useRef<HTMLDivElement | null>(null)
@@ -318,9 +320,9 @@ const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
                 />
               )}
 
-              {/* Focus ring — 2px outset pill ring for keyboard focus */}
+              {/* Classic ring opt-out — 2px outset pill for keyboard focus */}
               <AnimatePresence>
-                {focusRect && (
+                {focusStyle === "ring" && focusRect && (
                   <motion.div
                     aria-hidden="true"
                     data-slot="tabs-focus-ring"

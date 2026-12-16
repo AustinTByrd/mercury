@@ -10,23 +10,18 @@ import {
   DocsSection,
   DocsTable,
 } from "@/components/site/docs-article"
-import {
-  MachineSections,
-  statesToc,
-} from "@/components/site/machine-sections"
-import { getCatalogItem } from "@/lib/catalog"
+import { getCatalogItem, installCommand } from "@/lib/catalog"
 
 export const metadata: Metadata = {
-  title: "Accordion — Prometheus",
+  title: "Accordion — Mercury",
   description:
     "Base UI accordion with single or multi-expand, smooth height and indicator motion, keyboard navigation, and hidden=\"until-found\" enabled by default.",
 }
 
 const toc = [
   { id: "overview", title: "Overview" },
-  { id: "playground", title: "Playground" },
+  { id: "variants", title: "Variants" },
   { id: "find-in-page", title: "Find in page" },
-  ...statesToc("accordion"),
   { id: "api", title: "API" },
 ]
 
@@ -35,35 +30,23 @@ export default function AccordionPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={toc}>
-      <DocsSection id="playground" title="Playground">
+    <DocsArticle install={installCommand(item.slug)} lede={item.description} title={item.title} toc={toc}>
+      <DocsSection id="variants" title="Variants">
         <DocsProse>
-          <code>Accordion</code> wraps Base UI <code>Accordion</code> with three
-          surface treatments — hairline rules (<code>default</code>), an{" "}
-          <code>Elevated</code> card (<code>contained</code>), and stepped
-          individual cards (<code>separated</code>). Panel height animates via{" "}
-          <code>--accordion-panel-height</code> on{" "}
-          <code>--duration-standard</code> and <code>--ease-enter</code>, and
-          snaps immediately under <code>prefers-reduced-motion</code>.
+          <code>default</code> is hairlines. <code>contained</code> is one
+          Elevated card. <code>separated</code> is a card per item. Height uses{" "}
+          <code>--duration-standard</code>. Reduced motion snaps.
         </DocsProse>
         <AccordionPlaygroundDemo />
       </DocsSection>
 
       <DocsSection id="find-in-page" title="Find in page">
         <DocsProse>
-          Most accordions unmount closed panels, which breaks{" "}
-          <kbd className="font-mono">⌘F</kbd> because the browser cannot search
-          text that is not in the DOM. Prometheus sets{" "}
-          <code>hiddenUntilFound=&#123;true&#125;</code> by default: collapsed
-          panels stay mounted with <code>hidden=&quot;until-found&quot;</code>,
-          and when a browser search matches hidden text, the{" "}
-          <code>beforematch</code> event opens the matching item immediately
-          with zero transition delay so scrolling lands in place.
+          Closed panels stay in the DOM, so ⌘F can find them and open the match
+          in place. <code>hiddenUntilFound</code> is on by default.
         </DocsProse>
         <AccordionFindInPageDemo />
       </DocsSection>
-
-      <MachineSections slug="accordion" />
 
       <DocsSection id="api" title="API">
         <DocsProse>

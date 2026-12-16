@@ -2,11 +2,11 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "font-weight",
   "title": "Font weight",
-  "description": "Variable-font weight tokens for fontVariationSettings, paired with opsz so weight changes keep width steady.",
+  "description": "Variable-font weight tokens for fontVariationSettings, paired with opsz on Geist type-ramp steps so weight changes keep the same optical size.",
   "files": [
     {
       "path": "registry/lib/font-weight.ts",
-      "content": "// @prometheus 0.2.0\n\n/**\n * Variable-font weight tokens for `fontVariationSettings`. Pairs `wght` with\n * `opsz` so weight changes keep advance width nearly constant (Inter-style).\n */\nexport const fontWeights = {\n  normal: \"'wght' 400, 'opsz' 14\",\n  semibold: \"'wght' 550, 'opsz' 18\",\n  bold: \"'wght' 700, 'opsz' 25\",\n} as const\n",
+      "content": "// @mercury 0.3.0\n\n/**\n * Variable-font weight tokens for `fontVariationSettings`. Pairs `wght` with\n * `opsz` on Geist’s type ramp so weight shifts keep the same optical size\n * (UI, body, and title steps — not Inter’s separate opsz range).\n */\nexport const fontWeights = {\n  normal: \"'wght' 400, 'opsz' 14\",\n  semibold: \"'wght' 550, 'opsz' 16\",\n  bold: \"'wght' 700, 'opsz' 20\",\n} as const",
       "type": "registry:lib",
       "target": "lib/font-weight.ts"
     }

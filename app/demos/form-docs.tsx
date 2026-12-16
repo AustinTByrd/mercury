@@ -12,7 +12,7 @@ import {
   FormRootError,
   FormSubmit,
   FormTextarea,
-  usePrometheusForm,
+  useMercuryForm,
 } from "@/components/ui/form"
 import { Elevated } from "@/lib/elevated"
 
@@ -32,7 +32,7 @@ type OrderValues = z.infer<typeof schema>
 
 export function FormDemo() {
   const [saved, setSaved] = React.useState(false)
-  const form = usePrometheusForm(schema, {
+  const form = useMercuryForm(schema, {
     defaultValues: { name: "", email: "", note: "", agree: false },
   })
 

@@ -12,24 +12,37 @@ import {
   DocsArticle,
   DocsProse,
   DocsSection,
+  DocsSubsection,
   DocsTable,
 } from "@/components/site/docs-article"
-import { getCatalogItem } from "@/lib/catalog"
+import { getCatalogItem, installCommand } from "@/lib/catalog"
 
 export const metadata: Metadata = {
-  title: "Avatar — Prometheus",
+  title: "Avatar — Mercury",
   description:
     "Image or initials avatar and a see-through AvatarStack. Every dimension derives from --avatar-size, and stacked neighbours are cut with a real CSS mask so any background shows through the gaps.",
 }
 
 const toc = [
   { id: "overview", title: "Overview" },
-  { id: "usage", title: "Usage" },
-  { id: "stack", title: "Avatar stack" },
-  { id: "sizes", title: "Sizes" },
-  { id: "fallbacks", title: "Fallbacks" },
-  { id: "shapes-status", title: "Shapes and status" },
-  { id: "topmost", title: "Topmost direction" },
+  { id: "composition", title: "Composition" },
+  {
+    id: "anatomy",
+    title: "Anatomy",
+    items: [
+      { id: "stack", title: "Avatar stack" },
+      { id: "fallbacks", title: "Fallbacks" },
+      { id: "topmost", title: "Topmost direction" },
+    ],
+  },
+  {
+    id: "variants",
+    title: "Variants",
+    items: [
+      { id: "sizes", title: "Sizes" },
+      { id: "shapes-status", title: "Shapes and status" },
+    ],
+  },
   { id: "api", title: "API" },
 ]
 
@@ -50,8 +63,8 @@ export default function AvatarPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={toc}>
-      <DocsSection id="usage" title="Usage">
+    <DocsArticle install={installCommand(item.slug)} lede={item.description} title={item.title} toc={toc}>
+      <DocsSection id="composition" title="Composition">
         <DocsProse>
           Pass <code>src</code> and <code>name</code>. While the image loads, or
           if it fails, the avatar falls back to initials with no broken-image
@@ -60,50 +73,52 @@ export default function AvatarPage() {
         </DocsProse>
         <CodeBlock>{usageSample}</CodeBlock>
       </DocsSection>
-      <DocsSection id="stack" title="Avatar stack">
-        <DocsProse>
-          Overlapped avatars are cut with a CSS <code>radial-gradient</code>{" "}
-          mask, not a painted ring, so whatever sits behind the stack shows
-          through the gap. Change only <code>--avatar-size</code> and the
-          boxes, initials, overlap, gap, and cutout all scale together. Override{" "}
-          <code>--avatar-overlap</code>, <code>--avatar-gap</code>, or{" "}
-          <code>--avatar-nudge</code> to tune one thing.
-        </DocsProse>
-        <AvatarPlaygroundDemo />
+      <DocsSection id="anatomy" title="Anatomy">
+        <DocsSubsection id="stack" title="Avatar stack">
+          <DocsProse>
+            The gap is a CSS mask, so the surface behind shows through.{" "}
+            <code>--avatar-size</code> scales the stack. Override overlap, gap,
+            or nudge only to tune one of them.
+          </DocsProse>
+          <AvatarPlaygroundDemo />
+        </DocsSubsection>
+        <DocsSubsection id="fallbacks" title="Fallbacks">
+          <DocsProse>
+            Fallbacks resolve in order: <code>fallback</code>, initials from{" "}
+            <code>name</code>, <code>icon</code>, then a default person glyph.
+            Compose <code>AvatarImage</code> and <code>AvatarFallback</code> when
+            you need full control.
+          </DocsProse>
+          <AvatarFallbacksDemo />
+        </DocsSubsection>
+        <DocsSubsection id="topmost" title="Topmost direction">
+          <DocsProse>
+            <code>topmost=&quot;right&quot;</code> keeps the rightmost avatar whole
+            and cuts its neighbours. <code>&quot;left&quot;</code> flips both the
+            cuts and the initials nudge, including the overflow count.
+          </DocsProse>
+          <AvatarTopmostDemo />
+        </DocsSubsection>
       </DocsSection>
-      <DocsSection id="sizes" title="Sizes">
-        <DocsProse>
-          Presets <code>xs</code> to <code>xl</code> only set{" "}
-          <code>--avatar-size</code>. Setting it on a parent sizes every avatar
-          inside.
-        </DocsProse>
-        <AvatarSizesDemo />
+      <DocsSection id="variants" title="Variants">
+        <DocsSubsection id="sizes" title="Sizes">
+          <DocsProse>
+            Presets <code>xs</code> to <code>xl</code> only set{" "}
+            <code>--avatar-size</code>. Setting it on a parent sizes every avatar
+            inside.
+          </DocsProse>
+          <AvatarSizesDemo />
+        </DocsSubsection>
+        <DocsSubsection id="shapes-status" title="Shapes and status">
+          <DocsProse>
+            <code>shape=&quot;square&quot;</code> rounds the corners in proportion
+            to the size. <code>status</code> adds a dot on the Data Foundations
+            palette that scales with the avatar.
+          </DocsProse>
+          <AvatarShapeStatusDemo />
+        </DocsSubsection>
       </DocsSection>
-      <DocsSection id="fallbacks" title="Fallbacks">
-        <DocsProse>
-          Fallbacks resolve in order: <code>fallback</code>, initials from{" "}
-          <code>name</code>, <code>icon</code>, then a default person glyph.
-          Compose <code>AvatarImage</code> and <code>AvatarFallback</code> when
-          you need full control.
-        </DocsProse>
-        <AvatarFallbacksDemo />
-      </DocsSection>
-      <DocsSection id="shapes-status" title="Shapes and status">
-        <DocsProse>
-          <code>shape=&quot;square&quot;</code> rounds the corners in proportion
-          to the size. <code>status</code> adds a dot on the Data Foundations
-          palette that scales with the avatar.
-        </DocsProse>
-        <AvatarShapeStatusDemo />
-      </DocsSection>
-      <DocsSection id="topmost" title="Topmost direction">
-        <DocsProse>
-          <code>topmost=&quot;right&quot;</code> keeps the rightmost avatar whole
-          and cuts its neighbours. <code>&quot;left&quot;</code> flips both the
-          cuts and the initials nudge, including the overflow count.
-        </DocsProse>
-        <AvatarTopmostDemo />
-      </DocsSection>
+
       <DocsSection id="api" title="API">
         <DocsTable
           headers={["Avatar prop", "Values"]}

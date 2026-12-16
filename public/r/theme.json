@@ -2,15 +2,15 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "theme",
   "title": "Theme",
-  "description": "Portable Prometheus extension tokens derived from the host theme. Ships --hover / --hover-light / --active / --selected and Tailwind color bridges so Fluid Hover, Slider fills, and controls work without this app’s globals.css. Depends on motion and concentric-radius.",
+  "description": "Portable Mercury extension tokens derived from the host theme. Ships --hover / --hover-light / --active / --selected, Tailwind color bridges, and focus style class helpers (match-hover default; ring via data-focus-style). Depends on motion and concentric-radius.",
   "registryDependencies": [
-    "AustinTByrd/prometheus/motion",
-    "AustinTByrd/prometheus/concentric-radius"
+    "AustinTByrd/mercury/motion",
+    "AustinTByrd/mercury/concentric-radius"
   ],
   "files": [
     {
       "path": "registry/lib/theme.ts",
-      "content": "// @prometheus 0.2.0\n\n/**\n * Portable Prometheus theme extensions.\n *\n * Values live in this item’s `cssVars` (installed into the consumer CSS).\n * `--hover` / `--hover-light` derive from the host `--foreground` so Fluid Hover\n * and controls adopt the consumer palette without this app’s globals.css.\n */\nexport const themeTokens = {\n  hover: \"bg-hover\",\n  hoverLight: \"bg-hover-light\",\n  active: \"bg-active\",\n  selected: \"bg-selected\",\n} as const\n",
+      "content": "// @mercury 0.3.0\n\n/**\n * Portable Mercury theme extensions.\n *\n * Values live in this item’s `cssVars` (installed into the consumer CSS).\n * `--hover` / `--hover-light` derive from the host `--foreground` so Fluid Hover\n * and controls adopt the consumer palette without this app’s globals.css.\n */\nexport const themeTokens = {\n  hover: \"bg-hover\",\n  hoverLight: \"bg-hover-light\",\n  active: \"bg-active\",\n  selected: \"bg-selected\",\n} as const\n\n/**\n * Focus style helpers.\n *\n * Default is match-hover (wash / fill, no ring). Classic rings only apply when\n * an ancestor sets `data-focus-style=\"ring\"` (FocusProvider / MercuryProvider).\n */\nexport const focusRing =\n  \"in-data-[focus-style=ring]:focus-visible:border-ring in-data-[focus-style=ring]:focus-visible:ring-3 in-data-[focus-style=ring]:focus-visible:ring-ring/50\"\n\nexport const focusRingThin =\n  \"in-data-[focus-style=ring]:focus-visible:ring-2 in-data-[focus-style=ring]:focus-visible:ring-ring\"\n\nexport const focusRingOffset =\n  \"in-data-[focus-style=ring]:focus-visible:ring-3 in-data-[focus-style=ring]:focus-visible:ring-ring/50 in-data-[focus-style=ring]:focus-visible:ring-offset-2 in-data-[focus-style=ring]:focus-visible:ring-offset-background\"\n\nexport const focusRingData =\n  \"in-data-[focus-style=ring]:data-focus-visible:ring-3 in-data-[focus-style=ring]:data-focus-visible:ring-ring/50\"\n\nexport const focusRingSidebar =\n  \"in-data-[focus-style=ring]:focus-visible:ring-2\"\n\n/** ::before wash on focus; suppressed in ring mode unless also hovered. */\nexport const focusBefore =\n  \"focus-visible:before:opacity-100 in-data-[focus-style=ring]:focus-visible:before:opacity-0 in-data-[focus-style=ring]:hover:before:opacity-100\"\n\n/** bg-hover on focus; suppressed in ring mode unless also hovered. */\nexport const focusBg =\n  \"focus-visible:bg-hover in-data-[focus-style=ring]:focus-visible:bg-transparent in-data-[focus-style=ring]:hover:bg-hover\"\n\nexport const focusBgLight =\n  \"focus-visible:bg-hover-light in-data-[focus-style=ring]:focus-visible:bg-transparent in-data-[focus-style=ring]:hover:bg-hover-light\"\n",
       "type": "registry:lib",
       "target": "lib/theme.ts"
     }
@@ -20,9 +20,13 @@
       "color-hover": "var(--hover)",
       "color-hover-light": "var(--hover-light)",
       "color-active": "var(--active)",
-      "color-selected": "var(--selected)"
+      "color-selected": "var(--selected)",
+      "color-success": "var(--success)",
+      "color-info": "var(--info)"
     },
     "light": {
+      "success": "#2f6b3a",
+      "info": "#2f5fb3",
       "hover": "rgb(from var(--foreground) r g b / 8%)",
       "hover-light": "rgb(from var(--foreground) r g b / 4%)",
       "active": "rgb(from var(--foreground) r g b / 12%)",
@@ -30,6 +34,8 @@
       "focus-ring": "var(--ring)"
     },
     "dark": {
+      "success": "#7fc08a",
+      "info": "#8db4f2",
       "hover": "rgb(from var(--foreground) r g b / 8%)",
       "hover-light": "rgb(from var(--foreground) r g b / 4%)",
       "active": "rgb(from var(--foreground) r g b / 14%)",

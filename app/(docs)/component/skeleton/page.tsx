@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 
 import {
   SkeletonAnimationDemo,
@@ -12,22 +11,25 @@ import {
   DocsArticle,
   DocsProse,
   DocsSection,
+  DocsSubsection,
   DocsTable,
 } from "@/components/site/docs-article"
-import { MachineSections, statesToc } from "@/components/site/machine-sections"
-import { getCatalogItem } from "@/lib/catalog"
+import { getCatalogItem, installCommand } from "@/lib/catalog"
 
 export const metadata: Metadata = {
-  title: "Skeleton — Prometheus",
+  title: "Skeleton — Mercury",
   description:
-    "Skullet skeletons in Prometheus tokens. Wrap the loaded view; the skeleton is measured from it, so nothing moves when the data lands.",
+    "Skullet skeletons in Mercury tokens. Wrap the loaded view; the skeleton is measured from it, so nothing moves when the data lands.",
 }
 
 const toc = [
   { id: "overview", title: "Overview" },
-  { id: "reveal", title: "Reveal" },
+  {
+    id: "reveal",
+    title: "Reveal",
+    items: [{ id: "reveal-mode", title: "Reveal mode" }],
+  },
   { id: "data", title: "Data and samples" },
-  { id: "reveal-mode", title: "Reveal mode" },
   { id: "animation", title: "Animation" },
   { id: "text", title: "Text lines" },
   { id: "tokens", title: "Tokens" },
@@ -39,35 +41,27 @@ export default function SkeletonPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={[...toc, ...statesToc("skeleton")]}>
+    <DocsArticle install={installCommand(item.slug)} lede={item.description} title={item.title} toc={toc}>
       <DocsSection id="reveal" title="Reveal">
         <DocsProse>
-          Wrap the view you render once the data arrives and drive{" "}
-          <code>loading</code>. While it loads, Skeleton lays that view out
-          unseen and draws a bar for every line of text and a block for every
-          image and control. The skeleton takes exactly the space the content
-          will, so the reveal moves nothing.
+          Drive <code>loading</code>. The skeleton is measured from the view it
+          will become, so the reveal moves nothing.
         </DocsProse>
         <SkeletonRevealDemo />
+        <DocsSubsection id="reveal-mode" title="Reveal mode">
+          <DocsProse>
+            <code>smart</code> reveals at once for a fast load, whole for something
+            small, otherwise top to bottom.
+          </DocsProse>
+          <SkeletonRevealModeDemo />
+        </DocsSubsection>
       </DocsSection>
       <DocsSection id="data" title="Data and samples">
         <DocsProse>
-          Pass <code>data</code> and render from it. It is loading while{" "}
-          <code>data</code> is null, and <code>sample</code> stands in to draw
-          the first skeleton. A skeleton is held back 150ms, so a fast load
-          shows the content straight away with no flash.
+          Loading while <code>data</code> is null. <code>sample</code> draws the
+          first skeleton. It waits 150ms, so a fast load never flashes.
         </DocsProse>
         <SkeletonDataDemo />
-      </DocsSection>
-
-      <DocsSection id="reveal-mode" title="Reveal mode">
-        <DocsProse>
-          <code>SkulletProvider</code> sets how content replaces its skeleton.{" "}
-          <code>smart</code>, the default, picks per reveal: at once for a fast
-          load or mid-gesture, whole for something small, otherwise in
-          sequence, top to bottom.
-        </DocsProse>
-        <SkeletonRevealModeDemo />
       </DocsSection>
 
       <DocsSection id="animation" title="Animation">
@@ -94,7 +88,7 @@ export default function SkeletonPage() {
           and dark mode with no provider. Any section can set its own.
         </DocsProse>
         <DocsTable
-          headers={["Property", "Prometheus value"]}
+          headers={["Property", "Mercury value"]}
           rows={[
             [<code key="p">--skullet-base</code>, <code key="v">var(--muted)</code>],
             [
@@ -123,15 +117,11 @@ export default function SkeletonPage() {
           ]}
         />
         <DocsProse>
-          <code>SkeletonBox</code> draws one block with <code>width</code>,{" "}
-          <code>height</code>, and <code>radius</code>, for shapes with no
-          content to measure. <code>SkeletonSuspense</code> is a Suspense
-          boundary with a measured fallback. Add <code>skullet-block</code> to
-          draw an element as one block, or <code>skullet-ignore</code> to skip
-          it. A submitting button uses Spinner and stays disabled.
+          <code>SkeletonBox</code> is a block with no content to measure.{" "}
+          <code>skullet-block</code> forces one block. <code>skullet-ignore</code>{" "}
+          skips an element.
         </DocsProse>
       </DocsSection>
-      <MachineSections slug="skeleton" />
     </DocsArticle>
   )
 }

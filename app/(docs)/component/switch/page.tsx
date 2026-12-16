@@ -7,18 +7,17 @@ import {
   DocsSection,
   DocsTable,
 } from "@/components/site/docs-article"
-import { MachineSections, statesToc } from "@/components/site/machine-sections"
-import { getCatalogItem } from "@/lib/catalog"
+import { getCatalogItem, installCommand } from "@/lib/catalog"
 
 export const metadata: Metadata = {
-  title: "Switch — Prometheus",
+  title: "Switch — Mercury",
   description:
     "A labeled toggle. The thumb stretches on hover and press, springs across the track, and can be dragged past the midpoint to flip.",
 }
 
 const toc = [
   { id: "overview", title: "Overview" },
-  { id: "usage", title: "Usage" },
+  { id: "anatomy", title: "Anatomy" },
   { id: "api", title: "API" },
 ]
 
@@ -27,8 +26,8 @@ export default function SwitchPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={[...toc, ...statesToc("switch")]}>
-      <DocsSection id="usage" title="Usage">
+    <DocsArticle install={installCommand(item.slug)} lede={item.description} title={item.title} toc={toc}>
+      <DocsSection id="anatomy" title="Anatomy">
         <DocsProse>
           Off, the track is the accent surface. On, it fills with primary. The
           thumb grows into a pill on hover, stretches further on press, and
@@ -51,7 +50,6 @@ export default function SwitchPage() {
           ]}
         />
       </DocsSection>
-      <MachineSections slug="switch" />
     </DocsArticle>
   )
 }

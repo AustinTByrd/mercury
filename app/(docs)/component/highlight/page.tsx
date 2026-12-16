@@ -13,22 +13,29 @@ import {
   DocsArticle,
   DocsProse,
   DocsSection,
+  DocsSubsection,
   DocsTable,
 } from "@/components/site/docs-article"
-import { getCatalogItem } from "@/lib/catalog"
+import { getCatalogItem, installCommand } from "@/lib/catalog"
 
 export const metadata: Metadata = {
-  title: "Highlight — Prometheus",
+  title: "Highlight — Mercury",
   description:
     "Inline SVG text highlights behind prose or display copy: marker, brush, underline, and circle variants. Isolated stacking keeps marks above parent backgrounds, wraps across lines, and draws in while respecting reduced motion.",
 }
 
 const toc = [
   { id: "overview", title: "Overview" },
-  { id: "usage", title: "Usage" },
-  { id: "variants", title: "Variants" },
+  { id: "anatomy", title: "Anatomy" },
+  {
+    id: "variants",
+    title: "Variants",
+    items: [
+      { id: "variant", title: "Style" },
+      { id: "color", title: "Color" },
+    ],
+  },
   { id: "wrapping", title: "Multi-line wrapping" },
-  { id: "color", title: "Color" },
   { id: "motion", title: "Draw-in motion" },
   { id: "accessibility", title: "Accessibility" },
   { id: "api", title: "API" },
@@ -48,75 +55,55 @@ export default function HighlightPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={toc}>
-      <DocsSection id="usage" title="Usage">
+    <DocsArticle install={installCommand(item.slug)} lede={item.description} title={item.title} toc={toc}>
+      <DocsSection id="anatomy" title="Anatomy">
         <DocsProse>
-          Wrap any inline phrase in <code>Highlight</code> inside body copy,
-          <code>prose</code>, or a <code>font-display</code> heading from{" "}
-          <Link href="/typography">Typography</Link>. The span establishes{" "}
-          <code>isolation: isolate</code> so the decorative SVG sits at{" "}
-          <code>-z-10</code> behind the letters without ever disappearing behind
-          a card or page background.
+          The mark sits behind the letters and stays above whatever surface is
+          behind the text.
         </DocsProse>
         <HighlightPlaygroundDemo />
         <CodeBlock>{usageSample}</CodeBlock>
       </DocsSection>
 
       <DocsSection id="variants" title="Variants">
-        <DocsProse>
-          Four expressive SVG marks cover filled and stroked emphasis:{" "}
-          <code>marker</code> (the default chisel-tip swipe),{" "}
-          <code>brush</code> (a freer ink sweep), <code>underline</code> (a
-          tapered pen stroke beneath the baseline), and <code>circle</code> (a
-          hand-drawn loop for short focal words).
-        </DocsProse>
-        <HighlightVariantsDemo />
+        <DocsSubsection id="variant" title="Style">
+          <DocsProse>
+            <code>marker</code> is the default swipe. <code>brush</code>,{" "}
+            <code>underline</code>, and <code>circle</code> are the other marks.
+          </DocsProse>
+          <HighlightVariantsDemo />
+        </DocsSubsection>
+
+        <DocsSubsection id="color" title="Color">
+          <DocsProse>
+            <Link href="/component/data-foundations">Data Foundations</Link>{" "}
+            colors, plus <code>primary</code> or any CSS color. Opacity keeps
+            the text readable.
+          </DocsProse>
+          <HighlightColorsDemo />
+        </DocsSubsection>
       </DocsSection>
 
       <DocsSection id="wrapping" title="Multi-line wrapping">
         <DocsProse>
-          Marks add no padding, so the text keeps the exact same position and
-          wrapping whether or not it is highlighted. Each wrapped line receives
-          its own aligned SVG mark measured from the inline box fragments, and
-          the mark bleeds slightly past the text on either side. Drag the width
-          slider to see the marks reflow across two and three lines.
+          Marks add no padding, so the text keeps its position and wrapping.
+          Each line gets its own mark, bleeding slightly past the text.
         </DocsProse>
         <HighlightMultilineDemo />
       </DocsSection>
 
-      <DocsSection id="color" title="Color">
-        <DocsProse>
-          Colors draw from the{" "}
-          <Link href="/component/data-foundations">Data Foundations</Link>{" "}
-          palette — <code>sand</code> (default), <code>amber</code>,{" "}
-          <code>terracotta</code>, <code>sage</code>, <code>blue</code>, and{" "}
-          <code>plum</code> — plus <code>primary</code> or any CSS color. Fill
-          opacity is calibrated per hue in light mode and uses the translucent
-          dark palette tokens in dark mode so text stays readable on both warm
-          paper and elevated surfaces.
-        </DocsProse>
-        <HighlightColorsDemo />
-      </DocsSection>
-
       <DocsSection id="motion" title="Draw-in motion">
         <DocsProse>
-          Pass <code>animate</code> to reveal the mark when it enters the
-          viewport, using the shared considered duration and enter curve from{" "}
-          <Link href="/component/motion">Motion</Link>. Multi-line highlights
-          stagger from line to line. Under{" "}
-          <code>prefers-reduced-motion: reduce</code>, the hidden start state is
-          skipped and the finished mark renders immediately.
+          <code>animate</code> draws the mark in on enter, one line after
+          another. Reduced motion shows the finished mark.
         </DocsProse>
         <HighlightMotionDemo />
       </DocsSection>
 
       <DocsSection id="accessibility" title="Accessibility">
         <DocsProse>
-          Every decorative SVG carries <code>aria-hidden=&quot;true&quot;</code>{" "}
-          and <code>focusable=&quot;false&quot;</code>, and the wrapper renders
-          a plain inline <code>&lt;span&gt;</code> so screen readers read the
-          surrounding sentence naturally without extra announcements or
-          punctuation breaks.
+          The mark is hidden from assistive tech. The sentence reads straight
+          through.
         </DocsProse>
       </DocsSection>
 

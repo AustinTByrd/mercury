@@ -1,5 +1,4 @@
 import type { Metadata } from "next"
-import Link from "next/link"
 
 import {
   ToastDocsRoot,
@@ -14,20 +13,27 @@ import {
   DocsArticle,
   DocsProse,
   DocsSection,
+  DocsSubsection,
   DocsTable,
 } from "@/components/site/docs-article"
-import { getCatalogItem } from "@/lib/catalog"
+import { getCatalogItem, installCommand } from "@/lib/catalog"
 
 export const metadata: Metadata = {
-  title: "Toast — Prometheus",
+  title: "Toast — Mercury",
   description:
     "Base UI toast stack on the surface ladder: a deck that fans out on hover, four variants, optional description, action, and dismiss, swipe to close, and a live region screen readers announce.",
 }
 
 const toc = [
   { id: "overview", title: "Overview" },
-  { id: "usage", title: "Usage" },
-  { id: "variants", title: "Variants" },
+  { id: "setup", title: "Setup" },
+  {
+    id: "variants",
+    title: "Variants",
+    items: [
+      { id: "variant", title: "Style" },
+    ],
+  },
   { id: "stacking", title: "Stacking" },
   { id: "position", title: "Position" },
   { id: "promise", title: "Promise" },
@@ -37,7 +43,7 @@ const toc = [
 
 const setupSample = `import { Toaster, ToastProvider } from "@/components/ui/toast"
 
-// app/layout.tsx, inside PrometheusProvider
+// app/layout.tsx, inside MercuryProvider
 <ToastProvider>
   {children}
   <Toaster />
@@ -61,84 +67,62 @@ export default function ToastPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={toc}>
+    <DocsArticle install={installCommand(item.slug)} lede={item.description} title={item.title} toc={toc}>
       <ToastDocsRoot>
-        <DocsSection id="usage" title="Usage">
+        <DocsSection id="setup" title="Setup">
           <DocsProse>
-            A toast reports the result of something a person just did, and
-            then gets out of the way. Mount one <code>ToastProvider</code> and
-            one <code>Toaster</code> at the root. After that,{" "}
-            <code>toast()</code> works from event handlers, server action
-            callbacks, and plain modules, with no hook to thread through.
+            One <code>ToastProvider</code> and one <code>Toaster</code> at the
+            root. Then <code>toast()</code> works from anywhere.
           </DocsProse>
           <CodeBlock>{setupSample}</CodeBlock>
           <DocsProse>
-            Try each option below. Toasts close themselves after five seconds,
-            wait while the pointer or keyboard focus is on the stack, and can
-            be swiped away.
+            Five seconds, then gone. The stack waits while the pointer or focus
+            is on it. Swipe to dismiss.
           </DocsProse>
           <ToastPlaygroundDemo />
           <CodeBlock>{usageSample}</CodeBlock>
         </DocsSection>
 
         <DocsSection id="variants" title="Variants">
-          <DocsProse>
-            <code>default</code> is plain text for neutral confirmations.{" "}
-            <code>success</code> and <code>warning</code> take the sage and
-            amber from <Link href="/component/data-foundations">Data
-            Foundations</Link>, so their icons clear contrast in light and
-            dark. <code>destructive</code> uses the <code>--destructive</code>{" "}
-            token and is announced urgently. <code>toast.error</code> is an
-            alias for it.
-          </DocsProse>
-          <ToastVariantsDemo />
+          <DocsSubsection id="variant" title="Style">
+            <DocsProse>
+              <code>success</code> and <code>warning</code> use sage and amber.{" "}
+              <code>destructive</code> interrupts. <code>toast.error</code> is
+              that alias.
+            </DocsProse>
+            <ToastVariantsDemo />
+          </DocsSubsection>
         </DocsSection>
 
         <DocsSection id="stacking" title="Stacking">
           <DocsProse>
-            Newer toasts sit in front. Older ones tuck behind, a little
-            smaller, and fade out of view so the text never overlaps. Hover or
-            focus the stack and it fans out to full size, with auto-dismiss
-            paused. Past <code>limit</code> (4 by default), the oldest toast
-            leaves.
+            Newer in front. Older tuck behind. Hover or focus fans the stack
+            and pauses dismiss. Past <code>limit</code> (4), the oldest leaves.
           </DocsProse>
           <ToastStackDemo />
         </DocsSection>
 
         <DocsSection id="position" title="Position">
           <DocsProse>
-            <code>Toaster</code> takes six positions. Top positions stack
-            downward and enter from above, and the swipe direction follows the
-            edge the stack sits against. Toasts sit two steps above their
-            substrate on the{" "}
-            <Link href="/component/elevated">surface ladder</Link>, like a
-            menu.
+            Six positions. Swipe follows the edge the stack sits against. Toasts
+            lift two steps, like a menu.
           </DocsProse>
           <ToastPositionDemo />
         </DocsSection>
 
         <DocsSection id="promise" title="Promise">
           <DocsProse>
-            <code>toast.promise</code> shows a loading toast that turns into a
-            success or error toast when the promise settles. It does not
-            swallow the rejection, so the caller can still handle it.
+            <code>toast.promise</code> turns loading into success or error. It
+            does not swallow the rejection.
           </DocsProse>
           <ToastPromiseDemo />
         </DocsSection>
 
         <DocsSection id="accessibility" title="Accessibility">
           <DocsProse>
-            The viewport is an <code>aria-live</code> region labelled
-            &quot;Notifications&quot;. Default, success, and warning toasts are
-            announced politely, after the current speech. Destructive toasts
-            are <code>priority: &quot;high&quot;</code>, so they interrupt.
-            Press <kbd>F6</kbd> to move focus into the stack, then Tab to the
-            action and dismiss buttons. The dismiss button is labelled and
-            always reachable, and toasts pause while focus is inside them.
-            Under <code>prefers-reduced-motion</code> the stack stops sliding
-            and scaling and cross-fades in 120ms instead. Never put the only
-            copy of important information in a toast: it leaves, so errors a
-            person must fix belong in the page beside the field.
+            Polite by default. Destructive interrupts. F6 moves into the stack.
+            Never put the only copy of something a person must act on in a
+            toast.
           </DocsProse>
         </DocsSection>
 
@@ -169,11 +153,8 @@ export default function ToastPage() {
             ]}
           />
           <DocsProse>
-            <code>ToastProvider</code> accepts every Base UI provider prop,
-            with <code>timeout</code> (5000) and <code>limit</code> (4) as the
-            defaults. <code>Toaster</code> accepts <code>position</code> (
-            <code>bottom-right</code>) and every viewport prop. For a custom
-            list, <code>useToastManager</code> is Base UI&apos;s hook.
+            <code>timeout</code> is 5000. <code>limit</code> is 4. Position
+            defaults to <code>bottom-right</code>.
           </DocsProse>
           <CodeBlock>{hookSample}</CodeBlock>
         </DocsSection>

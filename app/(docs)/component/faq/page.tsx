@@ -12,24 +12,19 @@ import {
   DocsSection,
   DocsTable,
 } from "@/components/site/docs-article"
-import {
-  MachineSections,
-  statesToc,
-} from "@/components/site/machine-sections"
-import { getCatalogItem } from "@/lib/catalog"
+import { getCatalogItem, installCommand } from "@/lib/catalog"
 
 export const metadata: Metadata = {
-  title: "FAQ — Prometheus",
+  title: "FAQ — Mercury",
   description:
     "Composable Q/A FAQ block built on Accordion with hairline, contained, and separated framing, category tabs or grouped sections, and find-in-page expansion.",
 }
 
 const toc = [
   { id: "overview", title: "Overview" },
-  { id: "playground", title: "Playground" },
+  { id: "variants", title: "Variants" },
   { id: "categories", title: "Categories & groups" },
   { id: "find-in-page", title: "Find in page & rich answers" },
-  ...statesToc("faq"),
   { id: "api", title: "API" },
 ]
 
@@ -38,44 +33,31 @@ export default function FaqPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={toc}>
-      <DocsSection id="playground" title="Playground">
+    <DocsArticle install={installCommand(item.slug)} lede={item.description} title={item.title} toc={toc}>
+      <DocsSection id="variants" title="Variants">
         <DocsProse>
-          <code>Faq</code> composes a header, a list of questions built on{" "}
-          <Link href="/component/accordion">Accordion</Link>, and an optional
-          footer. Pick hairline (<code>default</code>), <code>contained</code>,
-          or <code>separated</code> framing, and choose single or multi-expand
-          behavior.
+          Built on <Link href="/component/accordion">Accordion</Link>. Hairline,
+          contained, or separated. Single or multi-expand.
         </DocsProse>
         <FaqPlaygroundDemo />
       </DocsSection>
 
       <DocsSection id="categories" title="Categories & groups">
         <DocsProse>
-          Larger FAQs can organize questions in two ways: filter by topic with{" "}
-          <code>FaqCategories</code> (wrapped around Prometheus{" "}
-          <Link href="/component/tabs">Tabs</Link>), or render every topic
-          together with <code>FaqGroup</code> inside a single{" "}
-          <code>FaqList</code> so all answers stay searchable in the page at
-          once.
+          <code>FaqCategories</code> filters by topic. <code>FaqGroup</code>{" "}
+          keeps every topic on the page, so ⌘F still reaches them.
         </DocsProse>
         <FaqCategoriesDemo />
       </DocsSection>
 
       <DocsSection id="find-in-page" title="Find in page & rich answers">
         <DocsProse>
-          <code>FaqList</code> keeps{" "}
-          <code>hiddenUntilFound=&#123;true&#125;</code> on by default so{" "}
-          <kbd className="font-mono">⌘F</kbd> still finds text inside collapsed
-          answers and opens the matching row automatically. When an answer needs
-          structured markup beyond plain text, compose{" "}
-          <code>FaqQuestion</code> and <code>FaqAnswer</code> inside{" "}
-          <code>FaqItem</code>.
+          ⌘F finds a collapsed answer and opens it. Compose{" "}
+          <code>FaqQuestion</code> and <code>FaqAnswer</code> when the answer is
+          not plain text.
         </DocsProse>
         <FaqComposableDemo />
       </DocsSection>
-
-      <MachineSections slug="faq" />
 
       <DocsSection id="api" title="API">
         <DocsProse>

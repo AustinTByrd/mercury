@@ -1,24 +1,24 @@
 import type { Metadata } from "next"
 
-import { MenuDemo } from "@/app/demos/menu-docs"
+import { MenuBlinkDemo, MenuDemo } from "@/app/demos/menu-docs"
 import {
   DocsArticle,
   DocsProse,
   DocsSection,
   DocsTable,
 } from "@/components/site/docs-article"
-import { MachineSections, statesToc } from "@/components/site/machine-sections"
-import { getCatalogItem } from "@/lib/catalog"
+import { getCatalogItem, installCommand } from "@/lib/catalog"
 
 export const metadata: Metadata = {
-  title: "Menu — Prometheus",
+  title: "Menu — Mercury",
   description:
     "Base UI menu that lifts two surface steps off its substrate, with Lisse smooth corners, radio and checkbox items, and nested submenus.",
 }
 
 const toc = [
   { id: "overview", title: "Overview" },
-  { id: "usage", title: "Usage" },
+  { id: "anatomy", title: "Anatomy" },
+  { id: "blink", title: "Blink the pick" },
   { id: "api", title: "API" },
 ]
 
@@ -27,25 +27,37 @@ export default function MenuPage() {
   if (!item) return null
 
   return (
-    <DocsArticle lede={item.description} title={item.title} toc={[...toc, ...statesToc("menu")]}>
-      <DocsSection id="usage" title="Usage">
+    <DocsArticle install={installCommand(item.slug)} lede={item.description} title={item.title} toc={toc}>
+      <DocsSection id="anatomy" title="Anatomy">
         <DocsProse>
-          The popup lifts two surface steps and uses Lisse corners. Prefer{" "}
-          <code>MenuRadioGroup</code> for a single choice (theme, size) and{" "}
-          <code>MenuCheckboxItem</code> for toggles. Nest with{" "}
-          <code>MenuSub</code>. Base UI uses <code>render</code> on the trigger
-          when you want a Button.
+          Lifts two surface steps. <code>MenuRadioGroup</code> for one choice,{" "}
+          <code>MenuCheckboxItem</code> for toggles, <code>MenuSub</code> to
+          nest. Use <code>render</code> when the trigger is a Button.
         </DocsProse>
         <MenuDemo />
+      </DocsSection>
+      <DocsSection id="blink" title="Blink the pick">
+        <DocsProse>
+          The picked item flashes, then the menu closes. 200ms, then{" "}
+          <code>onClick</code>. Checkbox and radio stay open.{" "}
+          <code>blink=&#123;false&#125;</code> skips it. Reduced motion skips it.
+        </DocsProse>
+        <MenuBlinkDemo />
       </DocsSection>
       <DocsSection id="api" title="API">
         <DocsTable
           headers={["Export", "Role"]}
           rows={[
-            [<code key="r">Menu</code>, "Root. Owns open state."],
+            [
+              <code key="r">Menu</code>,
+              <>
+                Root. Owns open state. Items blink before closing; pass{" "}
+                <code>{"blink={false}"}</code> to close at once.
+              </>,
+            ],
             [<code key="t">MenuTrigger</code>, "Opens the menu. Use render for Button."],
             [<code key="c">MenuContent</code>, "Positioned popup on the surface ladder."],
-            [<code key="i">MenuItem</code>, "Action row. variant destructive for danger."],
+            [<code key="i">MenuItem</code>, "Action row. Blinks, then closes and runs onClick. variant destructive for danger."],
             [
               <code key="rg">MenuRadioGroup</code>,
               "Single selection among MenuRadioItem.",
@@ -58,7 +70,6 @@ export default function MenuPage() {
           ]}
         />
       </DocsSection>
-      <MachineSections slug="menu" />
     </DocsArticle>
   )
 }

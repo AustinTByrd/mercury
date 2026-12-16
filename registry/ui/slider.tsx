@@ -1,4 +1,4 @@
-// @prometheus 0.2.0
+// @mercury 0.3.0
 "use client";
 
 import {
@@ -957,7 +957,7 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
             className={cn(
               // Undimmed face + default button hairline/drop shadow.
               "block shadow-[0_0_0_0.5px_hsl(0_0%_0%/10%),0_4px_1px_-2px_hsl(0_0%_0%/8%)]",
-              sharp ? "rounded-none" : "rounded-full",
+              sharp ? "rounded-[2px]" : "rounded-full",
               !thumbColor && "bg-white"
             )}
             initial={false}
@@ -978,7 +978,7 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
               hidden thumb matches :focus-visible, so a pointer press never
               shows it. */}
           <motion.span
-            className={cn("absolute border border-[color:var(--ring)] pointer-events-none", sharp ? "rounded-none" : "rounded-full")}
+            className={cn("absolute border border-[color:var(--ring)] pointer-events-none", sharp ? "rounded-[2px]" : "rounded-full")}
             initial={false}
             animate={{
               opacity: focusedThumb === index ? 1 : 0,
@@ -1167,7 +1167,7 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
                 they inherit its rounded ends. top: py-2's 8px plus 1px to
                 center the 18px pill on the 20px thumb row. */}
             <motion.div
-              className={cn("absolute border border-border overflow-hidden", sharp ? "rounded-none" : "rounded-full", trackClassName)}
+              className={cn("absolute border border-border overflow-hidden", sharp ? "rounded-[2px]" : "rounded-full", trackClassName)}
               initial={false}
               animate={{
                 height: TRACK_BG_HEIGHT,
@@ -1210,7 +1210,7 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
                 style={{
                   left: hoverPreview ? hoverPreview.left - TRACK_INSET : 0,
                   width: hoverPreview ? hoverPreview.width : 0,
-                  borderRadius: sharp ? 0 : hoverPreview && hoverPreview.cursorX > hoverPreview.left
+                  borderRadius: sharp ? 2 : hoverPreview && hoverPreview.cursorX > hoverPreview.left
                     ? "0 9999px 9999px 0"
                     : "9999px 0 0 9999px",
                   backgroundColor: "var(--hover)",
@@ -1220,7 +1220,7 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
             </motion.div>
 
             {/* Step dots — masked so filled side is hidden */}
-            {/* Muted at 30% and grown 1.25x on hover (spring.moderate). */}
+            {/* Muted at 15% and grown 1.25x on hover (spring.moderate). */}
             {stepDots.length > 0 && (
               <motion.div
                 className="absolute left-0 right-0 pointer-events-none"
@@ -1252,7 +1252,7 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
                       transition={spring.moderate}
                       style={{
                         backgroundColor: "var(--muted-foreground)",
-                        opacity: 0.3,
+                        opacity: 0.15,
                       }}
                     />
                   </div>
@@ -1736,7 +1736,7 @@ const ComfortableSlider = forwardRef<HTMLDivElement, SliderComfortableProps>(
                     initial={false}
                     animate={{
                       backgroundColor: isActivePip ? "var(--foreground)" : "var(--muted-foreground)",
-                      opacity: isActivePip ? 1 : 0.3,
+                      opacity: isActivePip ? 1 : 0.15,
                     }}
                     transition={spring.fast}
                     style={{ width: PIP_SIZE, height: PIP_SIZE }}
