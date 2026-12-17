@@ -1,8 +1,11 @@
 "use client"
 
 import * as React from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
+import mercuryMark from "@/public/mercury-mark.webp"
+import mercuryMarksSprite from "@/public/mercury-marks-sprite.webp"
 import {
   ArrowRightIcon,
   ArrowUpRightIcon,
@@ -38,6 +41,41 @@ import {
 } from "@/lib/fluid-hover"
 
 const CONTACT_EMAIL = "austinbyrd10@gmail.com"
+
+const MERCURY_MARK_PLACEHOLDER =
+  "data:image/webp;base64,UklGRnIBAABXRUJQVlA4WAoAAAAQAAAADwAAFAAAQUxQSLgAAAARf6CgbRsWD0H/IiKODcOPFSQE3Nq2lkX3owItwMmd3GlAU4fYJXWIndwl99gpYDRHK5j55Wsiov9q27Zh3CY7+UObcuhtSoU4NK5nqlG3vfV1OZ2n41z78/V6/Xz3Q6MnwzA/DUXyThEXBm4Mw1zNCNCYaxD4YJh3QQrL/p/59QsgHzyZq5lAmLgzCw1Ai3M1aNBnEBYfzM5MIGv+MVcXofHa0llweW6oAWhTVa8YgFCnVxJQiQgAVlA4IJQAAAAwBACdASoQABUAPsFOoUqnpCMhsAgA8BgJQBWAMXDYHf7vz29OMn45RAAA/o09zFg5JWC5dycSuWx5TC0r60RfiYb95Fe70h1xvKV2fXhAt3dvBnWV5zInedfjxDYYkYOkEeTfFzt5EEtmcj4XSC9n/pMZRkGP2md/AZwdeD73/8/8vt60ClAZGhP/E79wggAqQAAA" as const
+
+const MARK_FRAMES = 19
+const MARK_COLS = 5
+const MARK_ROWS = 4
+const MARK_WIDTH = 62
+const MARK_HEIGHT = 80
+const MARK_CYCLE_MS = 250
+
+let mercurySpriteReady = false
+let mercurySpritePromise: Promise<void> | null = null
+
+function preloadMercurySprite(): Promise<void> {
+  if (mercurySpriteReady) return Promise.resolve()
+  if (!mercurySpritePromise) {
+    mercurySpritePromise = new Promise<void>((resolve) => {
+      const img = new window.Image()
+      img.decoding = "async"
+      img.src = mercuryMarksSprite.src
+      const done = () => {
+        mercurySpriteReady = true
+        resolve()
+      }
+      if (typeof img.decode === "function") {
+        img.decode().then(done, done)
+      } else {
+        img.onload = done
+        img.onerror = done
+      }
+    })
+  }
+  return mercurySpritePromise
+}
 
 function matchesQuery(text: string, query: string) {
   return text.toLowerCase().includes(query.toLowerCase())
@@ -99,17 +137,94 @@ function DocsThemeToggle() {
   )
 }
 
-/** Placeholder mark until the real one lands. */
-function DocsMark() {
+function DocsMarkLink({ onNavigate }: { onNavigate: () => void }) {
+  const [frame, setFrame] = React.useState(0)
+  const [useSprite, setUseSprite] = React.useState(false)
+  const hoveringRef = React.useRef(false)
+  const intervalRef = React.useRef<number | null>(null)
+
+  const stopCycling = React.useCallback(() => {
+    hoveringRef.current = false
+    if (intervalRef.current !== null) {
+      window.clearInterval(intervalRef.current)
+      intervalRef.current = null
+    }
+  }, [])
+
+  const startCycling = React.useCallback(() => {
+    if (hoveringRef.current) return
+    hoveringRef.current = true
+
+    const begin = () => {
+      if (!hoveringRef.current || intervalRef.current !== null) return
+      setUseSprite(true)
+      setFrame((prev) => (prev + 1) % MARK_FRAMES)
+      intervalRef.current = window.setInterval(() => {
+        setFrame((prev) => (prev + 1) % MARK_FRAMES)
+      }, MARK_CYCLE_MS)
+    }
+
+    if (mercurySpriteReady) {
+      begin()
+    } else {
+      void preloadMercurySprite().then(begin)
+    }
+  }, [])
+
+  React.useEffect(() => stopCycling, [stopCycling])
+
+  const col = frame % MARK_COLS
+  const row = Math.floor(frame / MARK_COLS)
+
   return (
-    <svg
-      aria-hidden="true"
-      className="size-5 text-foreground"
-      fill="currentColor"
-      viewBox="0 0 20 20"
+    <Link
+      aria-label="Mercury home"
+      className="inline-flex items-center rounded-sm focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+      href="/"
+      onClick={onNavigate}
+      onPointerCancel={stopCycling}
+      onPointerEnter={(event) => {
+        if (event.pointerType !== "touch") startCycling()
+      }}
+      onPointerLeave={stopCycling}
     >
-      <circle cx="10" cy="10" r="7.5" />
-    </svg>
+      <span
+        aria-hidden="true"
+        className="relative block h-20 w-[62px] shrink-0 overflow-hidden select-none"
+      >
+        {useSprite ? (
+          <Image
+            alt=""
+            className="pointer-events-none block max-w-none will-change-transform"
+            decoding="sync"
+            draggable={false}
+            height={MARK_HEIGHT * MARK_ROWS}
+            loading="eager"
+            src={mercuryMarksSprite}
+            style={{
+              width: MARK_WIDTH * MARK_COLS,
+              height: MARK_HEIGHT * MARK_ROWS,
+              transform: `translate3d(-${col * MARK_WIDTH}px, -${row * MARK_HEIGHT}px, 0)`,
+            }}
+            unoptimized
+            width={MARK_WIDTH * MARK_COLS}
+          />
+        ) : (
+          <Image
+            alt=""
+            className="pointer-events-none block h-20 w-[62px]"
+            decoding="sync"
+            draggable={false}
+            height={MARK_HEIGHT}
+            placeholder={MERCURY_MARK_PLACEHOLDER}
+            preload
+            src={mercuryMark}
+            unoptimized
+            width={MARK_WIDTH}
+          />
+        )}
+      </span>
+    </Link>
   )
 }
 
@@ -321,16 +436,14 @@ export function DocsNav({ onNavigate }: { onNavigate?: () => void }) {
   })
 
   return (
-    <nav className="flex flex-col gap-5">
-      <div className="flex items-center justify-between gap-2 px-2">
-        <Link
-          aria-label="Mercury home"
-          className="flex size-7 items-center"
-          href="/"
-          onClick={handleNavigate}
-        >
-          <DocsMark />
-        </Link>
+    <nav
+      className="flex flex-col gap-5"
+      onPointerEnter={(event) => {
+        if (event.pointerType !== "touch") void preloadMercurySprite()
+      }}
+    >
+      <div className="flex items-start justify-between gap-2 px-2">
+        <DocsMarkLink onNavigate={handleNavigate} />
         <DocsThemeToggle />
       </div>
 
