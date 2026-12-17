@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Surface highlight (`--shadow-inset-hi`) uses a Send-style top lip (`inset 0 0.5px 0.5px 0` white at 45% light / 25% dark) plus matching left/right lips (6% light / 4% dark).
+- Skeleton docs gain a Page states composition (loading → Empty → ErrorState → loaded). Agent pack and `llms.txt` recipes cover the same path; Spinner stays on pending controls only.
 - Kit radius presets retarget Soft (the default `--radius`) to 14px / `0.875rem`. Sharp is 4px, Standard 10px, Soft 14px, Rounded 20px. The `xs`–`3xl` ramp and Lisse `CORNERS` mirrors follow Soft, so Soft `lg` is 14px (`sm` 10px on inputs).
 - ProseJustify is an opt-in typesetting item (`AustinTByrd/mercury/prose-justify`). It wraps a reading paragraph with TeX-quality justification via `fast-justify`; the type ramp and `prose` stay ragged. Documented on the Typography foundations page with a ragged / CSS justify / ProseJustify comparison.
 - Renamed the project from Prometheus to Mercury: GitHub `AustinTByrd/mercury`, registry namespace `AustinTByrd/mercury` / `@mercury`, provider `MercuryProvider` / `useMercury` / `useMercuryForm`, item `mercury-provider`, stamps `// @mercury`, changelog `MERCURY.md`, and docs host `https://mercury-ui-rust.vercel.app`.

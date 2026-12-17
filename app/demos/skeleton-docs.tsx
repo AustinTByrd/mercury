@@ -1,6 +1,7 @@
 "use client"
 
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
+import { ExclamationCircleIcon, InboxIcon } from "@heroicons/react/24/outline"
 
 import { CodeBlock } from "@/components/site/code-block"
 import {
@@ -8,6 +9,9 @@ import {
   PlaygroundRow,
   PlaygroundStage,
 } from "@/components/site/playground"
+import { Button } from "@/components/ui/button"
+import { Empty } from "@/components/ui/empty"
+import { ErrorState } from "@/components/ui/error"
 import { Skeleton, SkulletProvider } from "@/components/ui/skeleton"
 import { Toggle } from "@/components/ui/toggle"
 import { Elevated } from "@/lib/elevated"
@@ -117,6 +121,99 @@ export function SkeletonRevealDemo() {
       </Example>
       <CodeBlock>{`<Skeleton loading={${loading}} label="Loading profile">
   <Profile />
+</Skeleton>`}</CodeBlock>
+    </>
+  )
+}
+
+const PAGE_STATES = ["loading", "empty", "error", "loaded"] as const
+
+type PageState = (typeof PAGE_STATES)[number]
+
+const ordersList = (
+  <ul className="flex flex-col gap-3">
+    {[
+      { title: "Order #1042", meta: "Shipped" },
+      { title: "Order #1041", meta: "Processing" },
+      { title: "Order #1040", meta: "Delivered" },
+    ].map((row) => (
+      <li
+        className="flex items-baseline justify-between gap-3 rounded-lg bg-muted/50 p-3"
+        key={row.title}
+      >
+        <span className="text-sm font-medium">{row.title}</span>
+        <span className="text-xs text-muted-foreground">{row.meta}</span>
+      </li>
+    ))}
+  </ul>
+)
+
+export function SkeletonPageStatesDemo() {
+  const [state, setState] = useState<PageState>("loading")
+
+  return (
+    <>
+      <Example
+        label="Page states"
+        options={PAGE_STATES.map((value) => ({
+          value,
+          label: value[0].toUpperCase() + value.slice(1),
+        }))}
+        value={state}
+        onValueChange={(next) => setState(next as PageState)}
+      >
+        <Elevated className="rounded-xl p-4" offset={1}>
+          <Skeleton
+            empty={state === "empty"}
+            emptyMessage={
+              <Empty
+                actions={<Button size="sm">New order</Button>}
+                description="Orders you create will show up here."
+                icon={<InboxIcon />}
+                title="No orders yet"
+              />
+            }
+            error={
+              state === "error" ? (
+                <ErrorState
+                  actions={<Button size="sm">Try again</Button>}
+                  description="The orders could not be loaded. Your place in the list is unchanged."
+                  icon={<ExclamationCircleIcon />}
+                  title="Orders didn't load"
+                />
+              ) : undefined
+            }
+            label="Loading orders"
+            loading={state === "loading"}
+          >
+            {ordersList}
+          </Skeleton>
+        </Elevated>
+      </Example>
+      <CodeBlock>{`<Skeleton
+  loading={loading}
+  empty={isEmpty}
+  emptyMessage={
+    <Empty
+      icon={<InboxIcon />}
+      title="No orders yet"
+      description="Orders you create will show up here."
+      actions={<Button>New order</Button>}
+    />
+  }
+  error={
+    failed ? (
+      <ErrorState
+        icon={<ExclamationCircleIcon />}
+        title="Orders didn't load"
+        description="The orders could not be loaded. Your place in the list is unchanged."
+        actions={<Button>Try again</Button>}
+      />
+    ) : undefined
+  }
+  label="Loading orders"
+>
+  <OrdersList />
 </Skeleton>`}</CodeBlock>
     </>
   )

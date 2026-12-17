@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 
 import { ErrorDemo } from "@/app/demos/states-docs"
 import { CodeBlock } from "@/components/site/code-block"
@@ -36,7 +37,10 @@ export default function ErrorPage() {
     <DocsArticle install={installCommand(item.slug)} lede={item.description} title={item.title} toc={toc}>
       <DocsSection id="anatomy" title="Anatomy">
         <DocsProse>
-          Same frame as Empty. Say what failed and what still holds.
+          Same frame as Empty. Say what failed and what still holds. For page
+          loading, wrap the view in{" "}
+          <Link href="/component/skeleton">Skeleton</Link> and pass ErrorState
+          as <code>error</code>.
         </DocsProse>
         <ErrorDemo />
         <CodeBlock>{sample}</CodeBlock>

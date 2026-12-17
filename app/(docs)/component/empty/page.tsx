@@ -1,4 +1,5 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 
 import {
   EmptyFixFlowDemo,
@@ -56,7 +57,9 @@ export default function EmptyPage() {
         <DocsProse>
           Icon, title, one sentence, actions. Icons are Heroicons{" "}
           <code>24/outline</code>. <code>EmptyState</code> is only an onboarding
-          or fix-flow takeover.
+          or fix-flow takeover. For page loading, wrap the view in{" "}
+          <Link href="/component/skeleton">Skeleton</Link> and pass Empty as{" "}
+          <code>emptyMessage</code>.
         </DocsProse>
         <EmptyDemo />
         <CodeBlock>{staticSample}</CodeBlock>

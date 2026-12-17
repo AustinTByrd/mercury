@@ -57,9 +57,11 @@ export default function GuidelinesPage() {
             <code>text-xl</code> up. Long-form copy uses <code>prose</code>.
           </li>
           <li>
-            4px inside components, 8px for page and section space. Use{" "}
-            <code>gap-*</code>, not <code>space-y-*</code>. Use{" "}
-            <code>size-*</code> when width and height match.
+            Space on the 4px soft grid: 4px inside components, 8px for page and
+            section. Assign by proximity and nesting — related or nested closer,
+            separate groups farther. Use <code>gap-*</code>, not{" "}
+            <code>space-y-*</code>. Use <code>size-*</code> when width and height
+            match.
           </li>
           <li>
             Heroicons <code>16/solid</code> inside controls,{" "}

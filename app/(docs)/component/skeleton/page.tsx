@@ -1,8 +1,10 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 
 import {
   SkeletonAnimationDemo,
   SkeletonDataDemo,
+  SkeletonPageStatesDemo,
   SkeletonRevealDemo,
   SkeletonRevealModeDemo,
   SkeletonTextDemo,
@@ -29,6 +31,7 @@ const toc = [
     title: "Reveal",
     items: [{ id: "reveal-mode", title: "Reveal mode" }],
   },
+  { id: "page-states", title: "Page states" },
   { id: "data", title: "Data and samples" },
   { id: "animation", title: "Animation" },
   { id: "text", title: "Text lines" },
@@ -56,6 +59,17 @@ export default function SkeletonPage() {
           <SkeletonRevealModeDemo />
         </DocsSubsection>
       </DocsSection>
+
+      <DocsSection id="page-states" title="Page states">
+        <DocsProse>
+          Page loading is Skeleton. Pass an <Link href="/component/empty">Empty</Link>{" "}
+          through <code>emptyMessage</code> when the list is empty, and an{" "}
+          <Link href="/component/error">ErrorState</Link> through <code>error</code>{" "}
+          when the request failed. Spinner stays on pending controls, not the page.
+        </DocsProse>
+        <SkeletonPageStatesDemo />
+      </DocsSection>
+
       <DocsSection id="data" title="Data and samples">
         <DocsProse>
           Loading while <code>data</code> is null. <code>sample</code> draws the

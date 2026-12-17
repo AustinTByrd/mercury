@@ -51,6 +51,14 @@ Dialog = modal. Sheet = side detail. Drawer = swipe or mobile. Popover = anchore
 
 `field`, `label`, `spinner`, `separator` — installed by Form and Sidebar. File pickers: `@mercury/file-upload` a la carte.
 
+## Style
+
+- Space on the 4px soft grid (tokenized Tailwind steps). 4px inside components; 8px for page and section. Assign by proximity and nesting: related or nested closer, separate groups farther. Prefer `gap-*` over `space-y-*`; `size-*` when width equals height.
+- Semantic color tokens (`bg-background`, `text-muted-foreground`, `bg-hover`). Host palette via theme `cssVars` — do not hardcode Mercury hex.
+- Type: Geist for UI/body; `font-display` from `text-xl`; `text-primary` is emphasis, not body; long-form uses `prose`.
+- Focus matches hover; ring only with `focusStyle="ring"` on `MercuryProvider`.
+- Elevation and radius: `Elevated` + `rounded-*`; do not invent shadows or squircles.
+
 ## Do not
 
 - Invent AppShell, Empty, ErrorState, or form state by hand.
@@ -74,3 +82,4 @@ Dialog = modal. Sheet = side detail. Drawer = swipe or mobile. Popover = anchore
 - Settings: `AppShell` → `Form` → `FormSubmit` → `toast.success`.
 - Data table: `AppShell` → `Table` → `Pagination` → row opens `Sheet` or `Dialog`.
 - List and detail: `List` → row opens `Sheet`.
+- Page states: `Skeleton` (`data`/`sample` or `loading`) → `empty`/`emptyMessage` with `Empty` → `error` with `ErrorState`. Spinner only on pending controls.
