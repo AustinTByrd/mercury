@@ -23,6 +23,7 @@ import {
 import { spring } from "@/lib/springs"
 import { SURFACE_BG } from "@/lib/surface-classes"
 import { SurfaceProvider } from "@/lib/surface-context"
+import { mediaRing } from "@/lib/theme"
 import { cn } from "@/lib/utils"
 
 // ---------------------------------------------------------------------------
@@ -47,11 +48,16 @@ const cardVariants = cva(
         true: "cursor-pointer before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-hover-light before:opacity-0 before:transition-opacity before:duration-(--duration-fast) before:ease-(--ease-standard) hover:before:opacity-100 focus-visible:before:opacity-100 in-data-[focus-style=ring]:focus-visible:before:opacity-0 in-data-[focus-style=ring]:hover:before:opacity-100 in-data-[focus-style=ring]:focus-visible:ring-3 in-data-[focus-style=ring]:focus-visible:ring-ring/50",
         false: "",
       },
+      selected: {
+        true: "border border-foreground/45 bg-selected/30",
+        false: "",
+      },
     },
     defaultVariants: {
       variant: "elevated",
       size: "default",
       interactive: false,
+      selected: false,
     },
   },
 )
@@ -73,6 +79,7 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
       variant = "elevated",
       size = "default",
       interactive = false,
+      selected = false,
       offset = 2,
       shadowLevel = 2,
       corners = OVERLAY_CORNERS.panel,
@@ -89,11 +96,12 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
       return (
         <Elevated
           className={cn(
-            cardVariants({ variant, size, interactive }),
+            cardVariants({ variant, size, interactive, selected }),
             className,
           )}
           corners={corners}
           data-interactive={interactive || undefined}
+          data-selected={selected || undefined}
           data-size={size}
           data-slot="card"
           data-variant={variant}
@@ -110,8 +118,12 @@ const Card = React.forwardRef<HTMLDivElement, CardProps>(
 
     return (
       <div
-        className={cn(cardVariants({ variant, size, interactive }), className)}
+        className={cn(
+          cardVariants({ variant, size, interactive, selected }),
+          className,
+        )}
         data-interactive={interactive || undefined}
+        data-selected={selected || undefined}
         data-size={size}
         data-slot="card"
         data-variant={variant}
@@ -189,7 +201,7 @@ const CardAction = React.forwardRef<
 >(({ className, ...props }, ref) => (
   <div
     className={cn(
-      "col-start-2 row-span-2 row-start-1 flex items-center gap-1.5 self-start justify-self-end text-xs text-muted-foreground",
+      "relative z-20 col-start-2 row-span-2 row-start-1 flex items-center gap-1.5 self-start justify-self-end text-xs text-muted-foreground",
       className,
     )}
     data-slot="card-action"
@@ -226,7 +238,7 @@ const CardFooter = React.forwardRef<HTMLDivElement, CardFooterProps>(
   ({ bordered = false, className, ...props }, ref) => (
     <div
       className={cn(
-        "mt-auto flex items-center justify-between gap-3 px-5 pb-5 pt-2 text-xs text-muted-foreground",
+        "mt-auto flex items-center justify-between gap-3 px-5 pb-5 pt-2 text-xs text-muted-foreground [&_a]:relative [&_a]:z-20 [&_button]:relative [&_button]:z-20",
         "group-data-[size=sm]/card:px-4 group-data-[size=sm]/card:pb-4",
         "group-data-[size=lg]/card:px-6 group-data-[size=lg]/card:pb-6",
         bordered && "mt-3 border-t border-border/60 pt-3.5",
@@ -243,7 +255,11 @@ CardFooter.displayName = "CardFooter"
 export interface CardMediaProps extends React.ComponentPropsWithoutRef<"div"> {
   /** Inset padding around media instead of full-bleed edge-to-edge. */
   inset?: boolean
-  aspect?: "auto" | "video" | "wide" | "square"
+  /** Fill the entire card edge-to-edge (for image-only or poster cards). */
+  bleed?: boolean
+  /** Subtle 8% inset hairline border (--media-border). Disable if wrapping a Mercury <Image> or non-photo artwork. */
+  bordered?: boolean
+  aspect?: "auto" | "video" | "wide" | "square" | "portrait" | "4/3"
 }
 
 const MEDIA_ASPECT = {
@@ -251,18 +267,34 @@ const MEDIA_ASPECT = {
   video: "aspect-video",
   wide: "aspect-[21/9]",
   square: "aspect-square",
+  portrait: "aspect-[3/4]",
+  "4/3": "aspect-[4/3]",
 } as const
 
 const CardMedia = React.forwardRef<HTMLDivElement, CardMediaProps>(
-  ({ inset = false, aspect = "auto", className, children, ...props }, ref) => (
+  (
+    {
+      inset = false,
+      bleed = false,
+      bordered = true,
+      aspect = "auto",
+      className,
+      children,
+      ...props
+    },
+    ref,
+  ) => (
     <div
       className={cn(
         "relative overflow-hidden",
-        inset
-          ? "px-5 pt-5 group-data-[size=sm]/card:px-4 group-data-[size=sm]/card:pt-4 group-data-[size=lg]/card:px-6 group-data-[size=lg]/card:pt-6"
-          : "first:rounded-t-[inherit] last:rounded-b-[inherit]",
+        bleed
+          ? "flex-1 rounded-[inherit]"
+          : inset
+            ? "px-5 pt-5 group-data-[size=sm]/card:px-4 group-data-[size=sm]/card:pt-4 group-data-[size=lg]/card:px-6 group-data-[size=lg]/card:pt-6"
+            : "first:rounded-t-[inherit] last:rounded-b-[inherit]",
         className,
       )}
+      data-bleed={bleed || undefined}
       data-slot="card-media"
       ref={ref}
       {...props}
@@ -270,7 +302,9 @@ const CardMedia = React.forwardRef<HTMLDivElement, CardMediaProps>(
       <div
         className={cn(
           "relative size-full overflow-hidden bg-muted",
-          inset && "rounded-lg",
+          inset && !bleed && "rounded-lg",
+          bleed && "rounded-[inherit]",
+          bordered && mediaRing,
           MEDIA_ASPECT[aspect],
         )}
       >
@@ -280,6 +314,145 @@ const CardMedia = React.forwardRef<HTMLDivElement, CardMediaProps>(
   ),
 )
 CardMedia.displayName = "CardMedia"
+
+export type CardOverlayScrim = "none" | "top" | "bottom" | "both" | "full"
+export type CardOverlayAlign = "top" | "bottom" | "between" | "center"
+
+const OVERLAY_SCRIM: Record<CardOverlayScrim, string> = {
+  none: "",
+  top: "bg-gradient-to-b from-black/65 via-black/20 to-transparent",
+  bottom: "bg-gradient-to-t from-black/75 via-black/25 to-transparent",
+  both: "[background:linear-gradient(to_bottom,rgb(0_0_0/0.6)_0%,transparent_38%,transparent_55%,rgb(0_0_0/0.78)_100%)]",
+  full: "bg-black/45",
+}
+
+const OVERLAY_ALIGN: Record<CardOverlayAlign, string> = {
+  top: "justify-start",
+  bottom: "justify-end",
+  between: "justify-between",
+  center: "items-center justify-center text-center",
+}
+
+export interface CardOverlayProps extends React.ComponentPropsWithoutRef<"div"> {
+  /** Gradient or tint overlay keeping overlaid text and controls legible over bright or dark photos. */
+  scrim?: CardOverlayScrim
+  /** Vertical distribution of overlay children. */
+  align?: CardOverlayAlign
+}
+
+const CardOverlay = React.forwardRef<HTMLDivElement, CardOverlayProps>(
+  ({ scrim = "bottom", align = "bottom", className, ...props }, ref) => (
+    <div
+      className={cn(
+        "pointer-events-none absolute inset-0 z-10 flex flex-col gap-2 rounded-[inherit] p-4 text-white [&>*]:pointer-events-auto",
+        "group-data-[size=sm]/card:p-3 group-data-[size=lg]/card:p-5",
+        OVERLAY_SCRIM[scrim],
+        OVERLAY_ALIGN[align],
+        className,
+      )}
+      data-align={align}
+      data-scrim={scrim}
+      data-slot="card-overlay"
+      ref={ref}
+      {...props}
+    />
+  ),
+)
+CardOverlay.displayName = "CardOverlay"
+
+export type CardControlsReveal = "always" | "hover"
+export type CardControlsPosition =
+  | "inline"
+  | "top-start"
+  | "top-end"
+  | "bottom-start"
+  | "bottom-end"
+
+const CONTROLS_POSITION: Record<CardControlsPosition, string> = {
+  inline: "relative",
+  "top-start":
+    "absolute top-3 left-3 group-data-[size=sm]/card:top-2.5 group-data-[size=sm]/card:left-2.5 group-data-[size=lg]/card:top-4 group-data-[size=lg]/card:left-4",
+  "top-end":
+    "absolute top-3 right-3 group-data-[size=sm]/card:top-2.5 group-data-[size=sm]/card:right-2.5 group-data-[size=lg]/card:top-4 group-data-[size=lg]/card:right-4",
+  "bottom-start":
+    "absolute bottom-3 left-3 group-data-[size=sm]/card:bottom-2.5 group-data-[size=sm]/card:left-2.5 group-data-[size=lg]/card:bottom-4 group-data-[size=lg]/card:left-4",
+  "bottom-end":
+    "absolute right-3 bottom-3 group-data-[size=sm]/card:right-2.5 group-data-[size=sm]/card:bottom-2.5 group-data-[size=lg]/card:right-4 group-data-[size=lg]/card:bottom-4",
+}
+
+export interface CardControlsProps
+  extends React.ComponentPropsWithoutRef<"div"> {
+  /** `"hover"` hides controls on pointer devices until card hover or focus-within, while staying always visible on touch/mobile (`@media (hover: none)`). */
+  reveal?: CardControlsReveal
+  /** Layout mode: `"inline"` inside a `CardOverlay` / header, or pinned to a corner. */
+  position?: CardControlsPosition
+}
+
+const CardControls = React.forwardRef<HTMLDivElement, CardControlsProps>(
+  ({ reveal = "hover", position = "inline", className, ...props }, ref) => (
+    <div
+      className={cn(
+        "z-20 flex items-center gap-1.5",
+        CONTROLS_POSITION[position],
+        reveal === "hover" &&
+          "transition-[opacity,transform] duration-(--duration-fast) ease-(--ease-standard) motion-reduce:translate-y-0 motion-reduce:transition-none [@media(hover:hover)]:translate-y-0.5 [@media(hover:hover)]:opacity-0 [@media(hover:hover)]:group-focus-within/card:translate-y-0 [@media(hover:hover)]:group-focus-within/card:opacity-100 [@media(hover:hover)]:group-hover/card:translate-y-0 [@media(hover:hover)]:group-hover/card:opacity-100 [@media(hover:hover)]:focus-within:translate-y-0 [@media(hover:hover)]:focus-within:opacity-100",
+        className,
+      )}
+      data-position={position}
+      data-reveal={reveal}
+      data-slot="card-controls"
+      ref={ref}
+      {...props}
+    />
+  ),
+)
+CardControls.displayName = "CardControls"
+
+export interface CardLinkProps extends React.ComponentPropsWithoutRef<"a"> {
+  /** Optional custom link element (such as Next.js `<Link href="..." />`). */
+  render?: React.ReactElement<Record<string, unknown>>
+}
+
+/**
+ * Stretched card link (`after:absolute after:inset-0`). Makes the whole `Card`
+ * clickable while keeping sibling `CardAction` and `CardControls` (`z-20`)
+ * independently interactive without nested interactive markup.
+ */
+const CardLink = React.forwardRef<HTMLAnchorElement, CardLinkProps>(
+  ({ className, render, children, ...props }, ref) => {
+    const linkClassName = cn(
+      "outline-none after:absolute after:inset-0 after:z-0 after:content-[''] hover:underline focus-visible:underline",
+      className,
+    )
+
+    if (render && React.isValidElement(render)) {
+      const existing = render.props as { className?: string }
+      return React.cloneElement(
+        render,
+        {
+          ...props,
+          ...existing,
+          className: cn(linkClassName, existing.className),
+          "data-slot": "card-link",
+          ref,
+        },
+        children ?? (render.props as { children?: React.ReactNode }).children,
+      )
+    }
+
+    return (
+      <a
+        className={linkClassName}
+        data-slot="card-link"
+        ref={ref}
+        {...props}
+      >
+        {children}
+      </a>
+    )
+  },
+)
+CardLink.displayName = "CardLink"
 
 const CardDivider = React.forwardRef<
   HTMLHRElement,
@@ -1125,13 +1298,16 @@ export {
   CardBento,
   CardBentoItem,
   CardContent,
+  CardControls,
   CardDescription,
   CardDivider,
   CardFooter,
   CardGrid,
   CardHeader,
+  CardLink,
   CardMedia,
   CardMetric,
+  CardOverlay,
   CardSplit,
   CardStack,
   CardStackControls,

@@ -18,6 +18,7 @@ import {
   surfaceClasses,
 } from "@/lib/surface-classes"
 import { SurfaceProvider } from "@/lib/surface-context"
+import { emitSound, type SoundCue } from "@/lib/theme"
 
 /** How long the picked row blinks (off, then on again) before the menu closes. */
 const BLINK_MS = 200
@@ -25,6 +26,7 @@ const BLINK_MS = 200
 type MenuPick = {
   blink: boolean
   close: () => void
+  markPicked: () => void
 }
 
 const MenuPickContext = React.createContext<MenuPick | null>(null)
@@ -64,9 +66,11 @@ async function blinkElement(element: HTMLElement) {
 function useBlinkPick<E extends HTMLElement>({
   closeOnClick,
   onClick,
+  cue = "select",
 }: {
   closeOnClick: boolean
   onClick?: React.MouseEventHandler<E>
+  cue?: SoundCue
 }) {
   const pick = React.useContext(MenuPickContext)
   const picked = React.useRef(false)
@@ -75,17 +79,21 @@ function useBlinkPick<E extends HTMLElement>({
   const handleClick = React.useCallback(
     async (event: React.MouseEvent<E>) => {
       if (!pick || !blinks) {
+        emitSound(cue, { emphasis: "subtle" })
+        if (closeOnClick) pick?.markPicked()
         onClick?.(event)
         return
       }
       if (picked.current) return
       picked.current = true
+      emitSound(cue, { emphasis: "subtle" })
+      pick.markPicked()
       await blinkElement(event.currentTarget)
       pick.close()
       onClick?.(event)
       picked.current = false
     },
-    [blinks, onClick, pick]
+    [blinks, closeOnClick, cue, onClick, pick]
   )
 
   return { closeOnClick: blinks ? false : closeOnClick, onClick: handleClick }
@@ -94,6 +102,7 @@ function useBlinkPick<E extends HTMLElement>({
 function Menu<Payload>({
   blink = true,
   actionsRef,
+  onOpenChange,
   ...props
 }: MenuPrimitive.Root.Props<Payload> & {
   /** Blink the picked item before the menu closes. Set false to close at once. */
@@ -101,15 +110,36 @@ function Menu<Payload>({
 }) {
   const ownActionsRef = React.useRef<MenuPrimitive.Root.Actions | null>(null)
   const resolvedActionsRef = actionsRef ?? ownActionsRef
+  const pickedCloseRef = React.useRef(false)
   const close = React.useCallback(
     () => resolvedActionsRef.current?.close(),
     [resolvedActionsRef]
   )
-  const pick = React.useMemo(() => ({ blink, close }), [blink, close])
+  const markPicked = React.useCallback(() => {
+    pickedCloseRef.current = true
+  }, [])
+  const pick = React.useMemo(
+    () => ({ blink, close, markPicked }),
+    [blink, close, markPicked]
+  )
 
   return (
     <MenuPickContext.Provider value={pick}>
-      <MenuPrimitive.Root actionsRef={resolvedActionsRef} {...props} />
+      <MenuPrimitive.Root
+        actionsRef={resolvedActionsRef}
+        onOpenChange={(open, details) => {
+          if (open) {
+            pickedCloseRef.current = false
+            emitSound("open", { emphasis: "subtle" })
+          } else if (pickedCloseRef.current) {
+            pickedCloseRef.current = false
+          } else {
+            emitSound("close", { emphasis: "subtle" })
+          }
+          onOpenChange?.(open, details)
+        }}
+        {...props}
+      />
     </MenuPickContext.Provider>
   )
 }
@@ -177,6 +207,7 @@ function MenuTrigger({ className, ...props }: MenuPrimitive.Trigger.Props) {
   return (
     <MenuPrimitive.Trigger
       data-slot="menu-trigger"
+      data-sound="off"
       className={cn(className)}
       {...props}
     />
@@ -278,7 +309,11 @@ function MenuCheckboxItem({
   onClick,
   ...props
 }: MenuPrimitive.CheckboxItem.Props) {
-  const pick = useBlinkPick<HTMLDivElement>({ closeOnClick, onClick })
+  const pick = useBlinkPick<HTMLDivElement>({
+    closeOnClick,
+    onClick,
+    cue: "toggle",
+  })
 
   return (
     <MenuPrimitive.CheckboxItem

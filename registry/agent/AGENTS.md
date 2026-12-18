@@ -39,9 +39,11 @@ Bare names like `button` mean official shadcn. Mercury items use `AustinTByrd/me
 | Pastel labels | `Badge` |
 | Inline marks | `Highlight` (a la carte) |
 | Avatars | `Avatar`, `AvatarStack` |
-| Cards | `Card`, `CardGrid`. Stack, bento, split, and metric are advanced |
+| Images | `Image` (`--media-border` inset ring, lazy load, `lowSrc`/`blurDataURL` blur-up; `bordered={false}` for transparent cutouts) |
+| Cards | `Card`, `CardGrid`, `CardOverlay`, `CardControls` (hover on pointer, always visible on touch), `CardLink`. Stack, bento, split, and metric are advanced |
 | Toasts | `toast()` (provider is already mounted) |
 | Click pops | `feedbackPop()` (a la carte; mount `FeedbackPopHost`) |
+| Interaction sound | `SoundProvider` + `useSound` from `@/lib/sound` (a la carte; defaults off) |
 
 ### Overlays
 
@@ -71,7 +73,8 @@ Dialog = modal. Sheet = side detail. Drawer = swipe or mobile. Popover = anchore
 - Rely on a host `globals.css`. Tokens ship on `cssVars` (`theme`, `motion`, `elevated`).
 - Hardcode `bg-popover` on an overlay. It already lifts from its substrate.
 - Reinvent squircles. Pill and circle stay `rounded-full`; other controls use CSS `rounded-*`.
-- Pull Faq, Highlight, Lightbox, or Feedback pop into a CRUD app by default.
+- Pull Faq, Highlight, Lightbox, Feedback pop, or Sound into a CRUD app by default.
+- Turn on `@mercury/sound` without a persistent user mute toggle, or fire cues on hover, per streamed token, or continuous scrubber drags. Keep `Input`/`Textarea` silent unless the user explicitly wants keystroke audio.
 - Use `feedbackPop()` for status a person must hear. That is `toast()`.
 - Turn on `ProseJustify` for UI chrome. It is long-form only; `prose` stays ragged.
 - Paint a gradient over a scroller. Use `ScrollFade`.

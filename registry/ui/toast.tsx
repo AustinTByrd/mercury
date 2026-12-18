@@ -25,6 +25,7 @@ import {
   surfaceClasses,
 } from "@/lib/surface-classes"
 import { SurfaceProvider } from "@/lib/surface-context"
+import { emitSound } from "@/lib/theme"
 
 type ToastVariant = "default" | "success" | "warning" | "destructive"
 
@@ -63,11 +64,19 @@ type ToastOptions = {
 
 const toastManager = ToastPrimitive.createToastManager<ToastData>()
 
+function emitToastSound(variant: ToastVariant) {
+  if (variant === "success") emitSound("success")
+  else if (variant === "warning") emitSound("warning")
+  else if (variant === "destructive") emitSound("error")
+  else emitSound("notify", { emphasis: "subtle" })
+}
+
 function addToast(
   variant: ToastVariant,
   title: React.ReactNode,
   { action, dismissible, duration, ...options }: ToastOptions = {}
 ) {
+  emitToastSound(variant)
   const id: string = toastManager.add({
     ...options,
     title,
@@ -121,13 +130,19 @@ const toast = Object.assign(
     ) =>
       toastManager.promise(promise, {
         loading: { title: loading },
-        success: (value) => ({
-          title: typeof success === "function" ? success(value) : success,
-        }),
-        error: (reason) => ({
-          title: typeof error === "function" ? error(reason) : error,
-          priority: "high",
-        }),
+        success: (value) => {
+          emitSound("success")
+          return {
+            title: typeof success === "function" ? success(value) : success,
+          }
+        },
+        error: (reason) => {
+          emitSound("error")
+          return {
+            title: typeof error === "function" ? error(reason) : error,
+            priority: "high",
+          }
+        },
       }),
   }
 )

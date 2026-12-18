@@ -33,9 +33,11 @@ import {
   kitOptionMeta,
   kitRadii,
   kitSizes,
+  kitSounds,
   kitThemes,
   type KitSettings,
 } from "@/lib/kit-settings"
+import { useSoundSettings } from "@/lib/sound"
 import { cn } from "@/lib/utils"
 
 type MenuKey = Exclude<keyof KitSettings, "primitive">
@@ -52,6 +54,7 @@ const rows: {
   { key: "icons", values: kitIcons },
   { key: "hover", values: kitHovers },
   { key: "focusStyle", values: kitFocusStyles },
+  { key: "sound", values: kitSounds },
 ]
 
 function labelFor<K extends keyof KitSettings>(
@@ -106,6 +109,7 @@ function KitSettingMenu({
   values: readonly KitSettings[MenuKey][]
 }) {
   const { settings, update } = useKitSettings()
+  const { unlock } = useSoundSettings()
   const meta = kitOptionMeta[settingKey]
   const value = settings[settingKey]
 
@@ -123,9 +127,10 @@ function KitSettingMenu({
       <MenuContent align="end" className="min-w-44" side="left" sideOffset={8}>
         <MenuRadioGroup
           value={value}
-          onValueChange={(next) =>
+          onValueChange={(next) => {
+            if (settingKey === "sound" && next !== "off") unlock()
             update(settingKey, next as KitSettings[MenuKey])
-          }
+          }}
         >
           {values.map((option) => (
             <MenuRadioItem key={option} value={option}>

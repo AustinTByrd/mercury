@@ -263,11 +263,24 @@ export function ButtonStateDemo() {
   )
 }
 
+const LINK_CODE = `<Button nativeButton={false} render={<Link href="/foundations/color" />}>
+  Read the foundations
+  <ArrowRightIcon data-icon="inline-end" />
+</Button>
+<Button
+  nativeButton={false}
+  render={<a href="https://base-ui.com" rel="noreferrer" target="_blank" />}
+  variant="link"
+>
+  Base UI docs
+  <ArrowUpRightIcon data-icon="inline-end" />
+</Button>`
+
 export function ButtonLinkDemo() {
   return (
-    <PlaygroundFigure>
+    <PlaygroundFigure code={LINK_CODE}>
       <PlaygroundStage>
-        <Button nativeButton={false} render={<Link href="/foundations" />}>
+        <Button nativeButton={false} render={<Link href="/foundations/color" />}>
           Read the foundations
           <ArrowRightIcon data-icon="inline-end" />
         </Button>

@@ -710,6 +710,23 @@
       ]
     },
     {
+      "name": "image",
+      "type": "registry:ui",
+      "title": "Image",
+      "description": "Portable image frame with a subtle 8% inset hairline border (--media-border), native lazy loading, progressive LQIP blur-up reveal, optional loader/render hook, and clean error fallback.",
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/mercury/theme"
+      ],
+      "files": [
+        {
+          "path": "image.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/image.tsx"
+        }
+      ]
+    },
+    {
       "name": "list",
       "type": "registry:ui",
       "title": "List",
@@ -936,7 +953,7 @@
       "name": "card",
       "type": "registry:ui",
       "title": "Card",
-      "description": "Composable elevated Card primitives and layout blocks: macOS history-deck CardStack with configurable depth and spring fan-out, plus CardGrid, CardBento, CardSplit, and CardMetric.",
+      "description": "Composable elevated Card primitives and layout blocks: CardOverlay, pointer-hover/touch-visible CardControls, stretched CardLink, macOS history-deck CardStack, plus CardGrid, CardBento, CardSplit, and CardMetric.",
       "dependencies": [
         "@heroicons/react",
         "class-variance-authority",

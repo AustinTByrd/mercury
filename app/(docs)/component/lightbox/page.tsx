@@ -52,36 +52,42 @@ const usageSample = `import {
   type LightboxGalleryItem,
 } from "@/components/ui/lightbox"
 
-const photos: LightboxGalleryItem[] = [
-  { src: "/ridge.jpg", thumb: "/ridge-thumb.jpg", alt: "Peaks above the clouds", width: 1600, height: 1067 },
+const paintings: LightboxGalleryItem[] = [
+  {
+    src: "/paintings/school-of-athens.webp",
+    thumb: "/paintings/school-of-athens-thumb.webp",
+    alt: "The School of Athens by Raphael",
+    width: 1400,
+    height: 1086,
+  },
   // …
 ]
 
 <Lightbox>
-  {photos.map((photo, index) => (
-    <LightboxTrigger className="aspect-square" index={index} key={photo.src}>
-      {({ imageRef }) => <img ref={imageRef} src={photo.thumb} alt={photo.alt} />}
+  {paintings.map((painting, index) => (
+    <LightboxTrigger className="aspect-square" index={index} key={painting.src}>
+      {({ imageRef }) => <img ref={imageRef} src={painting.thumb} alt={painting.alt} />}
     </LightboxTrigger>
   ))}
-  <LightboxGallery aria-label="Trip photos" items={photos} />
+  <LightboxGallery aria-label="Renaissance oil paintings" items={paintings} />
 </Lightbox>`
 
 const albumSample = `<Lightbox morphTo="closest">
-  {photos.slice(0, 4).map((photo, index) => (
+  {paintings.slice(0, 4).map((painting, index) => (
     <LightboxTrigger
       crossfade={index === 3 ? "both" : undefined}
       index={index}
-      key={photo.src}
+      key={painting.src}
     >
       {({ imageRef }) => (
         <>
-          <img ref={imageRef} src={photo.thumb} alt={photo.alt} />
-          {index === 3 ? <span>+{photos.length - 4}</span> : null}
+          <img ref={imageRef} src={painting.thumb} alt={painting.alt} />
+          {index === 3 ? <span>+{paintings.length - 4}</span> : null}
         </>
       )}
     </LightboxTrigger>
   ))}
-  <LightboxGallery aria-label="Album" items={photos} />
+  <LightboxGallery aria-label="Renaissance album" items={paintings} />
 </Lightbox>`
 
 const compositionSample = `import {
@@ -116,10 +122,10 @@ const compositionSample = `import {
 
 const handleSample = `const lightbox = createLightboxHandle()
 
-<Button onClick={() => lightbox.open(0)}>View all photos</Button>
+<Button onClick={() => lightbox.open(0)}>View all paintings</Button>
 
 <Lightbox handle={lightbox}>
-  <LightboxGallery aria-label="Trip photos" items={photos} />
+  <LightboxGallery aria-label="Renaissance oil paintings" items={paintings} />
 </Lightbox>`
 
 export default function LightboxPage() {

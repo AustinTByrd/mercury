@@ -16,6 +16,7 @@ import {
   fluidHoverTargetHasFill,
   useFluidHover,
 } from "@/lib/fluid-hover"
+import { emitSound } from "@/lib/theme"
 import { useMercury } from "@/components/mercury-provider"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
@@ -1001,6 +1002,8 @@ function SidebarMenuButton({
       {
         className: cn(sidebarMenuButtonVariants({ variant, size }), className),
         "data-fluid-hover-item": "",
+        "data-ruido": "select",
+        "data-ruido-emphasis": "subtle",
       } as React.ComponentProps<"button">,
       props,
     ),
@@ -1178,6 +1181,8 @@ function SidebarMenuSubButton({
           className,
         ),
         "data-fluid-hover-item": "",
+        "data-ruido": "select",
+        "data-ruido-emphasis": "subtle",
       } as React.ComponentProps<"a">,
       props,
     ),
@@ -1265,12 +1270,17 @@ function useSidebarSections(
 
 function SidebarCollapsible({
   className,
+  onOpenChange,
   ...props
 }: CollapsiblePrimitive.Root.Props) {
   return (
     <CollapsiblePrimitive.Root
       data-slot="sidebar-collapsible"
       className={cn("group/collapsible", className)}
+      onOpenChange={(open, details) => {
+        emitSound(open ? "open" : "close", { emphasis: "subtle" })
+        onOpenChange?.(open, details)
+      }}
       {...props}
     />
   )

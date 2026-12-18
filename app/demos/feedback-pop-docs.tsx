@@ -34,7 +34,11 @@ function FeedbackPopDemoShell({
 
 export function FeedbackPopRiseDemo() {
   return (
-    <FeedbackPopDemoShell code={`feedbackPop("+1", event) // click a few times`}>
+    <FeedbackPopDemoShell
+      code={`import { feedbackPop } from "@/components/ui/feedback-pop"
+
+feedbackPop("+1", event) // click a few times`}
+    >
       <Button
         onClick={(event) => {
           feedbackPop("+1", event)

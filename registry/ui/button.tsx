@@ -130,16 +130,28 @@ function Button({
   variant = "default",
   size = "default",
   pill = false,
+  sound,
   children,
   ref: forwardedRef,
   ...props
-}: ButtonPrimitive.Props & ButtonVariantProps) {
+}: ButtonPrimitive.Props &
+  ButtonVariantProps & {
+    /** Set `false` to keep this button silent when `@mercury/sound` is enabled. */
+    sound?: false
+  }) {
   const level = useElevatedLevel(DEFAULT_LIFT)
+  const silent =
+    sound === false ||
+    (props as Record<string, unknown>)["data-sound"] === "off"
+  const subtle =
+    variant === "outlined" || variant === "ghost" || variant === "link"
 
   return (
     <ButtonPrimitive
       ref={forwardedRef}
       data-slot="button"
+      data-ruido={silent ? undefined : "tap"}
+      data-ruido-emphasis={silent ? undefined : subtle ? "subtle" : "normal"}
       className={cn(
         buttonVariants({ variant, size, pill }),
         variant === "default" && SURFACE_BG[level],

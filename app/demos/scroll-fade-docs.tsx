@@ -1,3 +1,4 @@
+import { PlaygroundFigure, PlaygroundStage } from "@/components/site/playground"
 import { ScrollFade } from "@/lib/scroll-fade"
 
 const tasks = [
@@ -47,37 +48,53 @@ function SurfaceCard({ title, note }: { title: string; note: string }) {
   )
 }
 
+const SCROLL_FADE_CODE = `import { ScrollFade } from "@/lib/scroll-fade"
+
+<ScrollFade className="h-52">
+  {rows}
+</ScrollFade>
+
+<ScrollFade blur className="h-52">
+  {rows}
+</ScrollFade>
+
+<ScrollFade axis="x" blur className="flex gap-2">
+  {chips}
+</ScrollFade>`
+
 export function ScrollFadeDemo() {
   return (
-    <div className="flex flex-col gap-8">
-      <div className="flex flex-col gap-2">
-        <p className="text-sm text-muted-foreground">Vertical</p>
-        <div className="overflow-hidden rounded-xl border border-border bg-card">
-          <ScrollFade blur className="h-52 overscroll-contain" scrollbar="none">
-            <TaskList />
-          </ScrollFade>
+    <PlaygroundFigure code={SCROLL_FADE_CODE}>
+      <PlaygroundStage className="flex-col items-stretch gap-6 p-6">
+        <div className="flex flex-col gap-2">
+          <p className="text-sm text-muted-foreground">Vertical</p>
+          <div className="overflow-hidden rounded-xl border border-border bg-surface-1">
+            <ScrollFade blur className="h-52 overscroll-contain" scrollbar="none">
+              <TaskList />
+            </ScrollFade>
+          </div>
         </div>
-      </div>
-      <div className="flex flex-col gap-2">
-        <p className="text-sm text-muted-foreground">Horizontal</p>
-        <div className="overflow-hidden rounded-xl border border-border bg-card">
-          <ScrollFade
-            axis="x"
-            blur
-            className="flex items-center gap-2 overscroll-contain px-3 py-3"
-          >
-            {teams.map((team) => (
-              <span
-                className="shrink-0 rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
-                key={team}
-              >
-                {team}
-              </span>
-            ))}
-          </ScrollFade>
+        <div className="flex flex-col gap-2">
+          <p className="text-sm text-muted-foreground">Horizontal</p>
+          <div className="overflow-hidden rounded-xl border border-border bg-surface-1">
+            <ScrollFade
+              axis="x"
+              blur
+              className="flex items-center gap-2 overscroll-contain px-3 py-3"
+            >
+              {teams.map((team) => (
+                <span
+                  className="shrink-0 rounded-full border border-border px-3 py-1 text-sm text-muted-foreground"
+                  key={team}
+                >
+                  {team}
+                </span>
+              ))}
+            </ScrollFade>
+          </div>
         </div>
-      </div>
-    </div>
+      </PlaygroundStage>
+    </PlaygroundFigure>
   )
 }
 

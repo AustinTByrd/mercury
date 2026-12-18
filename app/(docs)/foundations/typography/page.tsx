@@ -43,12 +43,6 @@ const toc = [
   { id: "tokens", title: "Tokens" },
 ]
 
-const DROP_CAP_USAGE = `<p className="drop-cap">Two lines (default)…</p>
-<p className="drop-cap-3">Three lines…</p>
-<p className="drop-cap" style={{ "--drop-cap-lines": 5 } as React.CSSProperties}>
-  Custom height…
-</p>`
-
 const LINK_USAGE = `<p>
   Start with the <a className="link-body" href="/foundations/typography">type ramp</a>.
 </p>
@@ -150,7 +144,6 @@ export default function TypographyFoundationsPage() {
           <code>--drop-cap-lines</code> (floored at 2) set the height.
         </DocsProse>
         <FoundationsDropCap />
-        <CodeBlock>{DROP_CAP_USAGE}</CodeBlock>
       </DocsSection>
 
       <DocsSection id="links" title="Links">

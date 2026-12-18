@@ -6,84 +6,40 @@ import {
   type LightboxGalleryItem,
   LightboxTrigger,
 } from "@/components/ui/lightbox"
+import { DOCS_PAINTINGS } from "@/lib/docs-paintings"
 import { cn } from "@/lib/utils"
 
-const PHOTOS: LightboxGalleryItem[] = [
-  {
-    id: "ridge",
-    src: "/lightbox/ridge.jpg",
-    thumb: "/lightbox/ridge-thumb.jpg",
-    alt: "Snow-capped peaks above a sea of clouds at sunset",
-    caption: "Above the clouds",
-    width: 1600,
-    height: 1067,
-  },
-  {
-    id: "lake",
-    src: "/lightbox/lake.jpg",
-    thumb: "/lightbox/lake-thumb.jpg",
-    alt: "A rowboat on a turquoise alpine lake below limestone cliffs",
-    caption: "Rowing out at noon",
-    width: 1600,
-    height: 1067,
-  },
-  {
-    id: "fog",
-    src: "/lightbox/fog.jpg",
-    thumb: "/lightbox/fog-thumb.jpg",
-    alt: "Green cliffs disappearing into low fog, a road winding below",
-    caption: "Fog on the ridge road",
-    width: 1200,
-    height: 1500,
-  },
-  {
-    id: "forest",
-    src: "/lightbox/forest.jpg",
-    thumb: "/lightbox/forest-thumb.jpg",
-    alt: "A dirt path through a sunlit pine forest",
-    caption: "Through the pines",
-    width: 1600,
-    height: 1067,
-  },
-  {
-    id: "valley",
-    src: "/lightbox/valley.jpg",
-    thumb: "/lightbox/valley-thumb.jpg",
-    alt: "A hiker standing on a rock above a hazy green valley",
-    caption: "The last summit",
-    width: 1400,
-    height: 1400,
-  },
-  {
-    id: "coast",
-    src: "/lightbox/coast.jpg",
-    thumb: "/lightbox/coast-thumb.jpg",
-    alt: "Waves on a sandy beach under a pastel sunset",
-    caption: "Low tide",
-    width: 1600,
-    height: 1067,
-  },
-]
+const PAINTINGS: LightboxGalleryItem[] = DOCS_PAINTINGS.map((p) => ({
+  id: p.id,
+  src: p.src,
+  thumb: p.thumb,
+  alt: p.alt,
+  caption: p.caption,
+  width: p.width,
+  height: p.height,
+}))
 
 export function LightboxGalleryDemo() {
   return (
     <Lightbox>
       <div className="grid w-full max-w-md grid-cols-3 gap-2">
-        {PHOTOS.map((photo, index) => (
-          <LightboxTrigger className="aspect-square" index={index} key={photo.id}>
+        {PAINTINGS.map((painting, index) => (
+          <LightboxTrigger className="aspect-square" index={index} key={painting.id}>
             {({ imageRef }) => (
               <img
-                alt={photo.alt}
-                height={photo.height}
+                alt={painting.alt}
+                decoding="async"
+                height={painting.height}
+                loading="lazy"
                 ref={imageRef}
-                src={photo.thumb}
-                width={photo.width}
+                src={painting.thumb}
+                width={painting.width}
               />
             )}
           </LightboxTrigger>
         ))}
       </div>
-      <LightboxGallery aria-label="Trip photos" items={PHOTOS} />
+      <LightboxGallery aria-label="Renaissance oil paintings" items={PAINTINGS} />
     </Lightbox>
   )
 }
@@ -91,29 +47,31 @@ export function LightboxGalleryDemo() {
 const TILE_CORNERS = ["rounded-tl-lg", "rounded-tr-lg", "rounded-bl-lg", "rounded-br-lg"]
 
 export function LightboxAlbumDemo() {
-  const extra = PHOTOS.length - 4
+  const extra = PAINTINGS.length - 4
 
   return (
     <Lightbox morphTo="closest">
       <div className="grid aspect-[3/2] w-full max-w-md grid-cols-2 grid-rows-2 gap-0.5">
-        {PHOTOS.slice(0, 4).map((photo, index) => {
+        {PAINTINGS.slice(0, 4).map((painting, index) => {
           const overflow = index === 3 && extra > 0
           return (
             <LightboxTrigger
               className={cn("min-h-0 rounded-none", TILE_CORNERS[index])}
               crossfade={overflow ? "both" : undefined}
               index={index}
-              key={photo.id}
+              key={painting.id}
             >
               {({ imageRef }) => (
                 <>
                   <img
-                    alt={photo.alt}
+                    alt={painting.alt}
                     className="absolute inset-0"
-                    height={photo.height}
+                    decoding="async"
+                    height={painting.height}
+                    loading="lazy"
                     ref={imageRef}
-                    src={photo.thumb}
-                    width={photo.width}
+                    src={painting.thumb}
+                    width={painting.width}
                   />
                   {overflow ? (
                     <span className="absolute inset-0 flex items-center justify-center bg-black/50 text-xl font-medium text-white">
@@ -126,13 +84,13 @@ export function LightboxAlbumDemo() {
           )
         })}
       </div>
-      <LightboxGallery aria-label="Album" items={PHOTOS} />
+      <LightboxGallery aria-label="Renaissance album" items={PAINTINGS} />
     </Lightbox>
   )
 }
 
 export function LightboxSingleDemo() {
-  const photo = PHOTOS[1]
+  const painting = PAINTINGS[1]
 
   return (
     <figure className="flex w-full max-w-md flex-col gap-2">
@@ -140,18 +98,20 @@ export function LightboxSingleDemo() {
         <LightboxTrigger className="aspect-[3/2] w-full" index={0}>
           {({ imageRef }) => (
             <img
-              alt={photo.alt}
-              height={photo.height}
+              alt={painting.alt}
+              decoding="async"
+              height={painting.height}
+              loading="lazy"
               ref={imageRef}
-              src={photo.thumb}
-              width={photo.width}
+              src={painting.thumb}
+              width={painting.width}
             />
           )}
         </LightboxTrigger>
-        <LightboxGallery aria-label={photo.alt} items={[photo]} />
+        <LightboxGallery aria-label={painting.alt} items={[painting]} />
       </Lightbox>
       <figcaption className="text-xs text-muted-foreground">
-        An alpine lake at midday. Click to open.
+        The Birth of Venus — Sandro Botticelli, c. 1484–1486. Click to open.
       </figcaption>
     </figure>
   )

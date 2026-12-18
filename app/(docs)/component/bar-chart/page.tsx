@@ -3,7 +3,6 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { BarChartDemo } from "@/app/demos/data-display-docs"
-import { CodeBlock } from "@/components/site/code-block"
 import {
   DocsArticle,
   DocsProse,
@@ -27,37 +26,6 @@ const toc = [
   { id: "api", title: "API" },
 ]
 
-const usageSample = `import {
-  BarChart,
-  ChartGrid,
-  type BarDatum,
-} from "@/components/ui/data-display"
-
-const thisShelf: BarDatum[] = [
-  { label: "Gatsby", value: 47094 },
-  { label: "Frankenstein", value: 75380 },
-  { label: "1984", value: 88942 },
-  { label: "Pride & Prejudice", value: 121970 },
-  { label: "Jane Eyre", value: 183858 },
-  { label: "Moby-Dick", value: 206052 },
-]
-
-<ChartGrid>
-  <BarChart
-    title="Total words in the book"
-    caption="Total words in each book on this shelf"
-    data={thisShelf}
-    totals={
-      <>
-        <b className="font-medium text-foreground">Moby-Dick</b> runs
-        longest — give it the month, not a weekend.
-      </>
-    }
-    categoryLabel="Work"
-    valueLabel="Words"
-  />
-</ChartGrid>`
-
 export default function BarChartPage() {
   const item = getCatalogItem("bar-chart")
   if (!item) return null
@@ -70,7 +38,6 @@ export default function BarChartPage() {
           side at 52rem. Hover a bar to read its value.
         </DocsProse>
         <BarChartDemo />
-        <CodeBlock>{usageSample}</CodeBlock>
       </DocsSection>
       <DocsSection id="color" title="Color and hover">
         <DocsProse>

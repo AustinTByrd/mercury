@@ -40,30 +40,6 @@ const toc = [
   { id: "api", title: "API" },
 ]
 
-const usageSample = `import { Button } from "@/components/ui/button"
-import {
-  Popover,
-  PopoverContent,
-  PopoverDescription,
-  PopoverHeader,
-  PopoverTitle,
-  PopoverTrigger,
-} from "@/components/ui/popover"
-
-<Popover>
-  <PopoverTrigger render={<Button size="sm" variant="outlined" />}>
-    Add binding
-  </PopoverTrigger>
-  <PopoverContent align="start">
-    <PopoverHeader>
-      <PopoverTitle>Attach binding</PopoverTitle>
-      <PopoverDescription>
-        Search resources without leaving the current view.
-      </PopoverDescription>
-    </PopoverHeader>
-  </PopoverContent>
-</Popover>`
-
 const compositionSample = `import {
   Popover,
   PopoverArrow,
@@ -115,7 +91,6 @@ export default function PopoverPage() {
           Pass the trigger through <code>render</code>.
         </DocsProse>
         <PopoverActionPanelDemo />
-        <CodeBlock>{usageSample}</CodeBlock>
       </DocsSection>
 
       <DocsSection id="preview-cards" title="Preview & source chips">

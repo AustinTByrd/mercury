@@ -6,6 +6,7 @@ import {
   useEffect,
   useMemo,
   useState,
+  useSyncExternalStore,
   type Ref,
   type RefCallback,
   type RefObject,
@@ -248,6 +249,62 @@ function cornersKey(corners: SmoothCornerOptions | CornerSize): string {
   return typeof corners === "string" ? corners : JSON.stringify(corners)
 }
 
+function readThemeSignature(): string {
+  if (typeof document === "undefined") return ""
+  const root = document.documentElement
+  const mode = root.classList.contains("dark")
+    ? "dark"
+    : root.classList.contains("light")
+      ? "light"
+      : ""
+  return `${mode}:${root.getAttribute("data-theme") ?? ""}`
+}
+
+const themeListeners = new Set<() => void>()
+let themeObserver: MutationObserver | null = null
+let cachedThemeSignature = ""
+
+function subscribeThemeSignature(listener: () => void) {
+  if (typeof document === "undefined") return () => {}
+  if (themeListeners.size === 0) {
+    cachedThemeSignature = readThemeSignature()
+    themeObserver = new MutationObserver(() => {
+      const next = readThemeSignature()
+      if (next === cachedThemeSignature) return
+      cachedThemeSignature = next
+      themeListeners.forEach((fn) => fn())
+    })
+    themeObserver.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["class", "data-theme"],
+    })
+  }
+  themeListeners.add(listener)
+  return () => {
+    themeListeners.delete(listener)
+    if (themeListeners.size === 0 && themeObserver) {
+      themeObserver.disconnect()
+      themeObserver = null
+    }
+  }
+}
+
+function getThemeSignatureSnapshot() {
+  if (typeof document === "undefined") return ""
+  if (!themeObserver) {
+    cachedThemeSignature = readThemeSignature()
+  }
+  return cachedThemeSignature
+}
+
+function useThemeSignature() {
+  return useSyncExternalStore(
+    subscribeThemeSignature,
+    getThemeSignatureSnapshot,
+    () => ""
+  )
+}
+
 /**
  * Apply Lisse smooth corners to an existing element.
  *
@@ -260,6 +317,7 @@ export function useCorners(
   effectsOptions?: UseEffectsOptions
 ) {
   const radiusPx = useRadiusPx()
+  const themeSignature = useThemeSignature()
   const key = cornersKey(corners)
   const resolved = useMemo(
     () => resolveLiveCorners(corners, radiusPx),
@@ -269,7 +327,18 @@ export function useCorners(
     () => cornerOptionsToBorderRadius(resolved),
     [resolved]
   )
-  useSmoothCorners(ref, resolved, {
+  // Lisse extracts computed box-shadow/border once per ref identity and strips
+  // them inline. Passing a fresh ref wrapper when light/dark mode changes
+  // triggers cleanup + re-extraction so SVG shadows match the active theme.
+  const themedRef = useMemo<RefObject<HTMLElement | null>>(
+    () => ({
+      get current() {
+        return ref.current
+      },
+    }),
+    [ref, themeSignature]
+  )
+  useSmoothCorners(themedRef, resolved, {
     ...effectsOptions,
     fallbackBorderRadius:
       effectsOptions?.fallbackBorderRadius ?? fallbackBorderRadius,

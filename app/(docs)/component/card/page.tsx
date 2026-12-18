@@ -3,10 +3,14 @@ import Link from "next/link"
 
 import {
   CardBentoDemo,
+  CardEditorialCommercePatternsDemo,
   CardGridDemo,
+  CardMediaPatternsDemo,
+  CardPeopleSelectionPatternsDemo,
   CardSplitDemo,
   CardStackPlaygroundDemo,
   CardVariantsDemo,
+  CardWorkspacePatternsDemo,
 } from "@/app/demos/card-docs"
 import { CodeBlock } from "@/components/site/code-block"
 import {
@@ -32,6 +36,16 @@ const toc = [
     id: "variants",
     title: "Variants",
     items: [{ id: "variant", title: "Style and size" }],
+  },
+  {
+    id: "patterns",
+    title: "Patterns",
+    items: [
+      { id: "pattern-media", title: "Media & overlay" },
+      { id: "pattern-commerce", title: "Editorial & commerce" },
+      { id: "pattern-people", title: "People & selection" },
+      { id: "pattern-workspace", title: "Workspace & rows" },
+    ],
   },
   { id: "stack", title: "History deck stack (advanced)" },
   { id: "bento", title: "Bento & metrics (advanced)" },
@@ -102,9 +116,53 @@ export default function CardPage() {
           <DocsProse>
             <code>elevated</code> first. <code>outlined</code> and{" "}
             <code>subtle</code> sit lower. <code>interactive</code> when the
-            whole card is the target.
+            whole card is the target, and <code>selected</code> for picker or
+            template cards.
           </DocsProse>
           <CardVariantsDemo />
+        </DocsSubsection>
+      </DocsSection>
+
+      <DocsSection id="patterns" title="Patterns">
+        <DocsProse>
+          Twelve copyable recipes built by composing <code>Card</code>,{" "}
+          <code>CardMedia</code>, <code>CardOverlay</code>,{" "}
+          <code>CardControls</code>, <code>CardLink</code>, and{" "}
+          <Link href="/component/image">Image</Link>.
+        </DocsProse>
+
+        <DocsSubsection id="pattern-media" title="Media & overlay">
+          <DocsProse>
+            Full-bleed photos with <code>CardOverlay</code> scrims,{" "}
+            <code>CardControls reveal=&quot;hover&quot;</code> (hidden until
+            hover or focus on pointer devices, always visible on touch/mobile),
+            and stretched <code>CardLink</code> tiles with independent actions.
+          </DocsProse>
+          <CardMediaPatternsDemo />
+        </DocsSubsection>
+
+        <DocsSubsection id="pattern-commerce" title="Editorial & commerce">
+          <DocsProse>
+            Article previews, product tiles with quick-save controls, and
+            pricing tiers with tabular numbers.
+          </DocsProse>
+          <CardEditorialCommercePatternsDemo />
+        </DocsSubsection>
+
+        <DocsSubsection id="pattern-people" title="People & selection">
+          <DocsProse>
+            Profile cards, selectable option pickers driven by{" "}
+            <code>selected</code>, and inline activity approval cards.
+          </DocsProse>
+          <CardPeopleSelectionPatternsDemo />
+        </DocsSubsection>
+
+        <DocsSubsection id="pattern-workspace" title="Workspace & rows">
+          <DocsProse>
+            Horizontal compact media rows, live integration toggle cards, and
+            dashed add-new slots inside a <code>CardGrid</code>.
+          </DocsProse>
+          <CardWorkspacePatternsDemo />
         </DocsSubsection>
       </DocsSection>
 
@@ -140,6 +198,7 @@ export default function CardPage() {
             [<code key="p">variant</code>, "elevated (default) · outlined · subtle"],
             [<code key="p">size</code>, "sm · default · lg"],
             [<code key="p">interactive</code>, "boolean — hover wash & focus ring"],
+            [<code key="p">selected</code>, "boolean — border & selection tint for picker cards"],
             [<code key="p">offset</code>, "Surface ladder steps (default 2)"],
             [<code key="p">shadowLevel</code>, "Fixed shadow weight (default 2)"],
             [<code key="p">corners</code>, "Lisse preset or SmoothCornerOptions"],
@@ -168,6 +227,10 @@ export default function CardPage() {
             [<code key="p">CardBento / CardBentoItem</code>, "columns (2–4) · colSpan (1–3 | full) · rowSpan (1–2)"],
             [<code key="p">CardSplit</code>, "media · mediaPosition (start · end) · ratio (1/3 · 2/5 · 1/2)"],
             [<code key="p">CardMetric</code>, "label · value · delta · detail · icon"],
+            [<code key="p">CardMedia</code>, "inset · bleed · bordered (default true) · aspect (auto · square · 4/3 · video · portrait · wide)"],
+            [<code key="p">CardOverlay</code>, "scrim (none · top · bottom · both · full) · align (top · bottom · between · center)"],
+            [<code key="p">CardControls</code>, "reveal (hover · always) · position (inline · top-start · top-end · bottom-start · bottom-end)"],
+            [<code key="p">CardLink</code>, "Stretched card anchor (optional render prop for Next.js Link)"],
           ]}
         />
       </DocsSection>

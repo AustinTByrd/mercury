@@ -27,6 +27,7 @@ import { spring } from "@/lib/springs";
 import { omit } from "@/lib/omit";
 import { fontWeights } from "@/lib/font-weight";
 import { useShape } from "@/lib/shape-context";
+import { emitSound } from "@/lib/theme";
 
 // ---------------------------------------------------------------------------
 // One Slider, two engines picked by the size ladder. The default step renders
@@ -680,6 +681,9 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
     // commits come through here too.
     const emitChange = useCallback(
       (thumbIndex: number, newValue: number) => {
+        if (stepValues && valuesRef.current[thumbIndex] !== newValue) {
+          emitSound("select", { emphasis: "subtle" });
+        }
         if (isRange) {
           const newValues: [number, number] = [...(values as [number, number])];
           newValues[thumbIndex] = newValue;
@@ -688,7 +692,7 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
           onChange(newValue);
         }
       },
-      [isRange, values, onChange]
+      [isRange, values, onChange, stepValues]
     );
 
     // --- Pointer handlers on track ---
@@ -1499,6 +1503,22 @@ const ComfortableSlider = forwardRef<HTMLDivElement, SliderComfortableProps>(
       [variant, pipSteps, pipCount, min, max, step]
     );
 
+    const lastPipValueRef = useRef(value);
+    useEffect(() => {
+      lastPipValueRef.current = value;
+    }, [value]);
+
+    const emitPipValue = useCallback(
+      (nextVal: number) => {
+        if (variant === "pips" && nextVal !== lastPipValueRef.current) {
+          lastPipValueRef.current = nextVal;
+          emitSound("select", { emphasis: "subtle" });
+        }
+        onChange(nextVal);
+      },
+      [variant, onChange]
+    );
+
     const handlePointerDown = useCallback(
       (e: React.PointerEvent<HTMLDivElement>) => {
         if (disabled) return;
@@ -1509,20 +1529,20 @@ const ComfortableSlider = forwardRef<HTMLDivElement, SliderComfortableProps>(
         // A press anywhere jumps to the snapped value; the fill springs there
         // on spring.fast.
         const newVal = getValueFromX(e.clientX);
-        onChange(newVal);
+        emitPipValue(newVal);
         const newPercent = Math.max(0, Math.min(1, (newVal - min) / (max - min)));
         animate(fillPercent, newPercent, spring.fast);
         animate(zeroOffset, newVal === min ? zeroTarget : 0, spring.fast);
         (e.currentTarget as HTMLElement).setPointerCapture(e.pointerId);
       },
-      [disabled, getValueFromX, onChange, fillPercent, zeroOffset, zeroTarget, min, max]
+      [disabled, getValueFromX, emitPipValue, fillPercent, zeroOffset, zeroTarget, min, max]
     );
 
     const handlePointerMove = useCallback(
       (e: React.PointerEvent<HTMLDivElement>) => {
         if (!dragging.current) return;
         const newVal = getValueFromX(e.clientX);
-        onChange(newVal);
+        emitPipValue(newVal);
         const newPercent = Math.max(0, Math.min(1, (newVal - min) / (max - min)));
         // Scrubber: set directly, so the fill stays glued to the cursor.
         // Pips: spring per snap, so each jump between pips eases.
@@ -1533,7 +1553,7 @@ const ComfortableSlider = forwardRef<HTMLDivElement, SliderComfortableProps>(
         }
         animate(zeroOffset, newVal === min ? zeroTarget : 0, spring.fast);
       },
-      [getValueFromX, onChange, variant, fillPercent, zeroOffset, zeroTarget, min, max]
+      [getValueFromX, emitPipValue, variant, fillPercent, zeroOffset, zeroTarget, min, max]
     );
 
     // No settle step on release: every move already landed on a snapped value.
@@ -1583,9 +1603,9 @@ const ComfortableSlider = forwardRef<HTMLDivElement, SliderComfortableProps>(
 
     const handleRadixChange = useCallback(
       (newValues: number[]) => {
-        onChange(newValues[0]);
+        emitPipValue(newValues[0]);
       },
-      [onChange]
+      [emitPipValue]
     );
 
     // Hover or keyboard focus brightens the label and value and grows the

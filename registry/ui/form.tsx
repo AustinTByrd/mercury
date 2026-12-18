@@ -28,6 +28,7 @@ import {
 import { Input, type InputProps } from "@/components/ui/input"
 import { Spinner } from "@/components/ui/spinner"
 import { Textarea, type TextareaProps } from "@/components/ui/textarea"
+import { emitSound } from "@/lib/theme"
 import { cn } from "@/lib/utils"
 
 const FormPendingContext = React.createContext(false)
@@ -67,14 +68,19 @@ function Form<T extends FieldValues>({
         <form
           className={className}
           noValidate
-          onSubmit={form.handleSubmit(async (values) => {
-            setPending(true)
-            try {
-              await onSubmit(values)
-            } finally {
-              setPending(false)
+          onSubmit={form.handleSubmit(
+            async (values) => {
+              setPending(true)
+              try {
+                await onSubmit(values)
+              } finally {
+                setPending(false)
+              }
+            },
+            () => {
+              emitSound("error", { emphasis: "subtle" })
             }
-          })}
+          )}
         >
           <FieldGroup>{children}</FieldGroup>
         </form>

@@ -8,6 +8,7 @@ import { useElevatedLevel } from "@/lib/elevated"
 import { useFocusStyle } from "@/lib/focus-context"
 import { spring } from "@/lib/springs"
 import { SURFACE_BG } from "@/lib/surface-classes"
+import { emitSound } from "@/lib/theme"
 import { cn } from "@/lib/utils"
 
 /** Steps above the substrate, matching the default Button lift. */
@@ -253,7 +254,10 @@ const Tabs = React.forwardRef<HTMLDivElement, TabsProps>(
         <TabsPrimitive.Root
           value={selectedIndex}
           onValueChange={(value) => {
-            if (typeof value === "number") onSelect(value)
+            if (typeof value === "number") {
+              if (value !== selectedIndex) emitSound("select")
+              onSelect(value)
+            }
           }}
           render={
             <TabsPrimitive.List

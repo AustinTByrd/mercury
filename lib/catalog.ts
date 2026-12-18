@@ -38,6 +38,7 @@ export const dedicatedSlugs = new Set([
   "motion",
   "fluid-hover",
   "scroll-fade",
+  "sound",
   "accordion",
   "alert",
   "combobox",
@@ -73,6 +74,7 @@ export const dedicatedSlugs = new Set([
   "line-chart",
   "badge",
   "avatar",
+  "image",
   "card",
   "date-picker",
   "file-upload",
@@ -110,6 +112,13 @@ export const catalog: CatalogItem[] = [
     title: "Surfaces",
     description:
       "Overlays read their substrate and lift. Surface-1 is the canvas; elevation starts at 2.",
+    category: "System",
+  },
+  {
+    slug: "sound",
+    title: "Sound",
+    description:
+      "Optional Web Audio cues synthesized live via ruido. A la carte and off by default in consumer apps.",
     category: "System",
   },
   {
@@ -324,6 +333,13 @@ export const catalog: CatalogItem[] = [
     title: "Avatar",
     description:
       "Image or initials, and a stack whose gaps are a real CSS mask.",
+    category: "Components",
+  },
+  {
+    slug: "image",
+    title: "Image",
+    description:
+      "Subtle 8% inset border, lazy loading, and progressive blur-up reveal.",
     category: "Components",
   },
   {

@@ -3,6 +3,7 @@
 import { Fragment, useId, useState } from "react"
 import { cn } from "cn"
 
+import { PlaygroundFigure, PlaygroundStage } from "@/components/site/playground"
 import {
   BarChart,
   ChartGrid,
@@ -14,6 +15,71 @@ import {
   type LineDatum,
 } from "@/components/ui/data-display"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
+
+const BAR_CHART_CODE = `import {
+  BarChart,
+  ChartGrid,
+  type BarDatum,
+} from "@/components/ui/data-display"
+
+const thisShelf: BarDatum[] = [
+  { label: "Gatsby", value: 47094 },
+  { label: "Frankenstein", value: 75380 },
+  { label: "1984", value: 88942 },
+  { label: "Pride & Prejudice", value: 121970 },
+  { label: "Jane Eyre", value: 183858 },
+  { label: "Moby-Dick", value: 206052 },
+]
+
+<ChartGrid>
+  <BarChart
+    title="Total words in the book"
+    caption="Total words in each book on this shelf"
+    data={thisShelf}
+    totals={
+      <>
+        <b className="font-medium text-foreground">Moby-Dick</b> runs
+        longest — give it the month, not a weekend.
+      </>
+    }
+    categoryLabel="Work"
+    valueLabel="Words"
+  />
+</ChartGrid>`
+
+const LINE_CHART_CODE = `import {
+  ChartGrid,
+  LineChart,
+  type LineDatum,
+} from "@/components/ui/data-display"
+
+const odysseyBooks: LineDatum[] = [
+  { label: "I", value: 4200 },
+  { label: "II", value: 3800 },
+  { label: "III", value: 5100 },
+  { label: "IV", value: 6400 },
+  { label: "V", value: { value: 7200, note: "Calypso" } },
+  { label: "VI", value: 3900 },
+  // …
+]
+
+<ChartGrid>
+  <LineChart
+    title="Words per book"
+    detail="· Odyssey"
+    caption="Approximate word counts by book in the Odyssey, books I–VIII"
+    data={odysseyBooks}
+    format={(value) => \`\${(value / 1000).toFixed(1)}k\`}
+    totals={
+      <>
+        <b className="font-medium text-foreground">Book V</b> peaks — put
+        the seminar discussion on Calypso there.
+      </>
+    }
+    categoryLabel="Book"
+    valueLabel="Words"
+  />
+</ChartGrid>`
 
 const thisShelf: BarDatum[] = [
   { label: "Gatsby", value: 47094 },
@@ -46,34 +112,38 @@ const nextShelf: BarDatum[] = [
 
 export function BarChartDemo() {
   return (
-    <ChartGrid>
-      <BarChart
-        caption="Total words in each book on this shelf"
-        categoryLabel="Work"
-        data={thisShelf}
-        title="Total words in the book"
-        totals={
-          <>
-            <b className="font-medium text-foreground">Moby-Dick</b> runs
-            longest — give it the month, not a weekend.
-          </>
-        }
-        valueLabel="Words"
-      />
-      <BarChart
-        caption="Total words in each book on the next shelf"
-        categoryLabel="Work"
-        data={nextShelf}
-        title="Total words in the book"
-        totals={
-          <>
-            <b className="font-medium text-foreground">Animal Farm</b> is the
-            short one — assign it the week the seminar is already full.
-          </>
-        }
-        valueLabel="Words"
-      />
-    </ChartGrid>
+    <PlaygroundFigure code={BAR_CHART_CODE}>
+      <PlaygroundStage className="block p-6">
+        <ChartGrid>
+          <BarChart
+            caption="Total words in each book on this shelf"
+            categoryLabel="Work"
+            data={thisShelf}
+            title="Total words in the book"
+            totals={
+              <>
+                <b className="font-medium text-foreground">Moby-Dick</b> runs
+                longest — give it the month, not a weekend.
+              </>
+            }
+            valueLabel="Words"
+          />
+          <BarChart
+            caption="Total words in each book on the next shelf"
+            categoryLabel="Work"
+            data={nextShelf}
+            title="Total words in the book"
+            totals={
+              <>
+                <b className="font-medium text-foreground">Animal Farm</b> is the
+                short one — assign it the week the seminar is already full.
+              </>
+            }
+            valueLabel="Words"
+          />
+        </ChartGrid>
+      </PlaygroundStage>
+    </PlaygroundFigure>
   )
 }
 
@@ -104,40 +174,44 @@ const iliadBooks: LineDatum[] = [
 
 export function LineChartDemo() {
   return (
-    <ChartGrid>
-      <LineChart
-        caption="Approximate word counts by book in the Odyssey, books I–VIII"
-        categoryLabel="Book"
-        data={odysseyBooks}
-        detail="· Odyssey"
-        format={thousands}
-        formatTick={thousands}
-        title="Words per book"
-        totals={
-          <>
-            <b className="font-medium text-foreground">Book V</b> peaks — put
-            the seminar discussion on Calypso there.
-          </>
-        }
-        valueLabel="Words"
-      />
-      <LineChart
-        caption="Approximate word counts by book in the Iliad, books I–VIII"
-        categoryLabel="Book"
-        data={iliadBooks}
-        detail="· Iliad"
-        format={thousands}
-        formatTick={thousands}
-        title="Words per book"
-        totals={
-          <>
-            <b className="font-medium text-foreground">Book II</b> runs long —
-            split the catalogue reading across two sessions.
-          </>
-        }
-        valueLabel="Words"
-      />
-    </ChartGrid>
+    <PlaygroundFigure code={LINE_CHART_CODE}>
+      <PlaygroundStage className="block p-6">
+        <ChartGrid>
+          <LineChart
+            caption="Approximate word counts by book in the Odyssey, books I–VIII"
+            categoryLabel="Book"
+            data={odysseyBooks}
+            detail="· Odyssey"
+            format={thousands}
+            formatTick={thousands}
+            title="Words per book"
+            totals={
+              <>
+                <b className="font-medium text-foreground">Book V</b> peaks — put
+                the seminar discussion on Calypso there.
+              </>
+            }
+            valueLabel="Words"
+          />
+          <LineChart
+            caption="Approximate word counts by book in the Iliad, books I–VIII"
+            categoryLabel="Book"
+            data={iliadBooks}
+            detail="· Iliad"
+            format={thousands}
+            formatTick={thousands}
+            title="Words per book"
+            totals={
+              <>
+                <b className="font-medium text-foreground">Book II</b> runs long —
+                split the catalogue reading across two sessions.
+              </>
+            }
+            valueLabel="Words"
+          />
+        </ChartGrid>
+      </PlaygroundStage>
+    </PlaygroundFigure>
   )
 }
 

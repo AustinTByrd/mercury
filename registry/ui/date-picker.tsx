@@ -148,6 +148,8 @@ function Calendar({
               <button
                 key={day.toISOString()}
                 type="button"
+                data-ruido="select"
+                data-ruido-emphasis="subtle"
                 data-selected={selected || undefined}
                 data-today={isToday || undefined}
                 className={cn(

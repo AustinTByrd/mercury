@@ -7,7 +7,6 @@ import {
   EmptyVisualFlowDemo,
 } from "@/app/demos/empty-docs"
 import { EmptyDemo } from "@/app/demos/states-docs"
-import { CodeBlock } from "@/components/site/code-block"
 import {
   DocsArticle,
   DocsProse,
@@ -35,13 +34,6 @@ const toc = [
   { id: "api", title: "API" },
 ]
 
-const staticSample = `<Empty
-  icon={<InboxIcon />}
-  title="No orders yet"
-  description="Orders you create will show up here."
-  actions={<Button>New order</Button>}
-/>`
-
 export default function EmptyPage() {
   const item = getCatalogItem("empty")
   if (!item) return null
@@ -62,7 +54,6 @@ export default function EmptyPage() {
           <code>emptyMessage</code>.
         </DocsProse>
         <EmptyDemo />
-        <CodeBlock>{staticSample}</CodeBlock>
       </DocsSection>
 
       <DocsSection id="fix-flow" title="Fix-flow takeover (advanced)">

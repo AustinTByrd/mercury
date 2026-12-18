@@ -687,9 +687,17 @@ export function FoundationsProse() {
 
 export function FoundationsDropCap() {
   const [lines, setLines] = React.useState(2)
+  const code =
+    lines === 2
+      ? `<p className="drop-cap">Once the page settles…</p>`
+      : lines === 3 || lines === 4
+        ? `<p className="drop-cap-${lines}">Once the page settles…</p>`
+        : `<p className="drop-cap" style={{ "--drop-cap-lines": ${lines} } as React.CSSProperties}>
+  Once the page settles…
+</p>`
 
   return (
-    <PlaygroundFigure>
+    <PlaygroundFigure code={code}>
       <PlaygroundStage className="items-stretch justify-start">
         <div
           className={cn("prose w-full", dropCapClass())}
@@ -1188,13 +1196,15 @@ function ConcentricSpecimen({
             >
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
-                alt="Coastal cliff preview"
+                alt="The Harvesters by Pieter Bruegel the Elder"
                 className="aspect-[16/10] w-full object-cover"
-                src="/lightbox/coast-thumb.jpg"
+                decoding="async"
+                loading="lazy"
+                src="/paintings/the-harvesters-thumb.webp"
               />
             </div>
             <div className="flex items-center justify-between px-1 text-xs text-muted-foreground">
-              <span className="font-medium text-foreground">Coastline</span>
+              <span className="font-medium text-foreground">The Harvesters</span>
               <span className="font-mono tabular-nums">{inner}px</span>
             </div>
           </div>
@@ -1263,7 +1273,7 @@ export function FoundationsConcentricRadius() {
 </div>`
         : context === "media"
           ? `<div className="${radiusClass} ${paddingClass} bg-surface-3 shadow-surface-3">
-  <img className="rounded-concentric w-full object-cover" src="/photo.jpg" alt="" />
+  <img className="rounded-concentric w-full object-cover" src="/paintings/the-harvesters.webp" alt="The Harvesters by Pieter Bruegel the Elder" />
 </div>`
           : `<div className="${radiusClass} ${paddingClass} bg-surface-3 shadow-surface-3">
   <button className="rounded-concentric px-2.5 py-1.5 hover:bg-hover">Duplicate</button>
@@ -1316,7 +1326,7 @@ export function FoundationsConcentricRadius() {
         />
       </div>
       <PlaygroundRow label="Token">
-        <div className="flex w-full flex-wrap gap-1">
+        <div className="flex min-w-0 flex-1 flex-wrap gap-1">
           {presets.map((preset) => {
             const active = matchedPreset?.value === preset.value
             return (
@@ -1350,18 +1360,28 @@ export function FoundationsConcentricRadius() {
   )
 }
 
+const FOCUS_CODE = `<MercuryProvider focusStyle="match-hover">
+  {/* default: focus looks like hover */}
+</MercuryProvider>
+
+<MercuryProvider focusStyle="ring">
+  {/* classic keyboard ring */}
+</MercuryProvider>`
+
 export function FoundationsFocus() {
   return (
-    <PreviewWell className="flex flex-wrap items-center gap-3 p-6">
-      <span className="inline-flex h-8 items-center rounded-sm border border-border bg-background px-2.5 text-sm font-medium">
-        Rest
-      </span>
-      <span className="relative isolate inline-flex h-8 items-center rounded-sm border border-transparent bg-background px-2.5 text-sm font-medium before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-hover before:opacity-100">
-        <span className="relative z-[1]">Focus (match hover)</span>
-      </span>
-      <span className="inline-flex h-8 items-center rounded-sm border border-ring bg-background px-2.5 text-sm font-medium outline-none ring-3 ring-ring/50">
-        Focus (ring)
-      </span>
-    </PreviewWell>
+    <PlaygroundFigure code={FOCUS_CODE}>
+      <PlaygroundStage>
+        <span className="inline-flex h-8 items-center rounded-sm border border-border bg-background px-2.5 text-sm font-medium">
+          Rest
+        </span>
+        <span className="relative isolate inline-flex h-8 items-center rounded-sm border border-transparent bg-background px-2.5 text-sm font-medium before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-hover before:opacity-100">
+          <span className="relative z-[1]">Focus (match hover)</span>
+        </span>
+        <span className="inline-flex h-8 items-center rounded-sm border border-ring bg-background px-2.5 text-sm font-medium outline-none ring-3 ring-ring/50">
+          Focus (ring)
+        </span>
+      </PlaygroundStage>
+    </PlaygroundFigure>
   )
 }

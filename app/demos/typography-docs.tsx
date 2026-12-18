@@ -53,6 +53,7 @@ export function TypeScalePlayground() {
       <PlaygroundRow label="sample">
         <Input
           aria-label="Custom sample text"
+          className="w-auto min-w-44 flex-1"
           onChange={(event) => setSample(event.target.value)}
           placeholder="Type to set every row to your own text"
           value={sample}

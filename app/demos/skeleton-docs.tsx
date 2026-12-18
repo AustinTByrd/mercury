@@ -3,7 +3,6 @@
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react"
 import { ExclamationCircleIcon, InboxIcon } from "@heroicons/react/24/outline"
 
-import { CodeBlock } from "@/components/site/code-block"
 import {
   PlaygroundFigure,
   PlaygroundRow,
@@ -36,16 +35,18 @@ function Example({
   options,
   value,
   onValueChange,
+  code,
   children,
 }: {
   label: string
   options: readonly { value: string; label: string }[]
   value: string
   onValueChange: (value: string) => void
+  code?: string
   children: ReactNode
 }) {
   return (
-    <PlaygroundFigure>
+    <PlaygroundFigure code={code}>
       <PlaygroundStage>
         <div className="w-full max-w-sm">{children}</div>
       </PlaygroundStage>
@@ -103,26 +104,24 @@ export function SkeletonRevealDemo() {
   const [loading, setLoading] = useState(true)
 
   return (
-    <>
-      <Example
-        label="Reveal"
-        options={[
-          { value: "loading", label: "Loading" },
-          { value: "reveal", label: "Loaded" },
-        ]}
-        value={loading ? "loading" : "reveal"}
-        onValueChange={(next) => setLoading(next === "loading")}
-      >
-        <Elevated className="rounded-xl p-4" offset={1}>
-          <Skeleton label="Loading profile" loading={loading}>
-            {profile}
-          </Skeleton>
-        </Elevated>
-      </Example>
-      <CodeBlock>{`<Skeleton loading={${loading}} label="Loading profile">
+    <Example
+      code={`<Skeleton loading={${loading}} label="Loading profile">
   <Profile />
-</Skeleton>`}</CodeBlock>
-    </>
+</Skeleton>`}
+      label="Reveal"
+      options={[
+        { value: "loading", label: "Loading" },
+        { value: "reveal", label: "Loaded" },
+      ]}
+      value={loading ? "loading" : "reveal"}
+      onValueChange={(next) => setLoading(next === "loading")}
+    >
+      <Elevated className="rounded-xl p-4" offset={1}>
+        <Skeleton label="Loading profile" loading={loading}>
+          {profile}
+        </Skeleton>
+      </Elevated>
+    </Example>
   )
 }
 
@@ -152,45 +151,8 @@ export function SkeletonPageStatesDemo() {
   const [state, setState] = useState<PageState>("loading")
 
   return (
-    <>
-      <Example
-        label="Page states"
-        options={PAGE_STATES.map((value) => ({
-          value,
-          label: value[0].toUpperCase() + value.slice(1),
-        }))}
-        value={state}
-        onValueChange={(next) => setState(next as PageState)}
-      >
-        <Elevated className="rounded-xl p-4" offset={1}>
-          <Skeleton
-            empty={state === "empty"}
-            emptyMessage={
-              <Empty
-                actions={<Button size="sm">New order</Button>}
-                description="Orders you create will show up here."
-                icon={<InboxIcon />}
-                title="No orders yet"
-              />
-            }
-            error={
-              state === "error" ? (
-                <ErrorState
-                  actions={<Button size="sm">Try again</Button>}
-                  description="The orders could not be loaded. Your place in the list is unchanged."
-                  icon={<ExclamationCircleIcon />}
-                  title="Orders didn't load"
-                />
-              ) : undefined
-            }
-            label="Loading orders"
-            loading={state === "loading"}
-          >
-            {ordersList}
-          </Skeleton>
-        </Elevated>
-      </Example>
-      <CodeBlock>{`<Skeleton
+    <Example
+      code={`<Skeleton
   loading={loading}
   empty={isEmpty}
   emptyMessage={
@@ -214,8 +176,43 @@ export function SkeletonPageStatesDemo() {
   label="Loading orders"
 >
   <OrdersList />
-</Skeleton>`}</CodeBlock>
-    </>
+</Skeleton>`}
+      label="Page states"
+      options={PAGE_STATES.map((value) => ({
+        value,
+        label: value[0].toUpperCase() + value.slice(1),
+      }))}
+      value={state}
+      onValueChange={(next) => setState(next as PageState)}
+    >
+      <Elevated className="rounded-xl p-4" offset={1}>
+        <Skeleton
+          empty={state === "empty"}
+          emptyMessage={
+            <Empty
+              actions={<Button size="sm">New order</Button>}
+              description="Orders you create will show up here."
+              icon={<InboxIcon />}
+              title="No orders yet"
+            />
+          }
+          error={
+            state === "error" ? (
+              <ErrorState
+                actions={<Button size="sm">Try again</Button>}
+                description="The orders could not be loaded. Your place in the list is unchanged."
+                icon={<ExclamationCircleIcon />}
+                title="Orders didn't load"
+              />
+            ) : undefined
+          }
+          label="Loading orders"
+          loading={state === "loading"}
+        >
+          {ordersList}
+        </Skeleton>
+      </Elevated>
+    </Example>
   )
 }
 
@@ -255,30 +252,28 @@ export function SkeletonDataDemo() {
   const member = loading ? null : members[speed]
 
   return (
-    <>
-      <Example
-        label="Load"
-        options={[
-          { value: "fast", label: "Fast load" },
-          { value: "slow", label: "Slow load" },
-        ]}
-        value={speed}
-        onValueChange={(next) => {
-          const key = next as keyof typeof LATENCY
-          setSpeed(key)
-          reload(LATENCY[key])
-        }}
-      >
-        <Elevated className="rounded-xl p-4" offset={1}>
-          <Skeleton data={member} label="Loading member" sample={SAMPLE_MEMBER}>
-            {(loaded) => <MemberCard member={loaded} />}
-          </Skeleton>
-        </Elevated>
-      </Example>
-      <CodeBlock>{`<Skeleton data={member} sample={SAMPLE_MEMBER}>
+    <Example
+      code={`<Skeleton data={member} sample={SAMPLE_MEMBER}>
   {(member) => <MemberCard member={member} />}
-</Skeleton>`}</CodeBlock>
-    </>
+</Skeleton>`}
+      label="Load"
+      options={[
+        { value: "fast", label: "Fast load" },
+        { value: "slow", label: "Slow load" },
+      ]}
+      value={speed}
+      onValueChange={(next) => {
+        const key = next as keyof typeof LATENCY
+        setSpeed(key)
+        reload(LATENCY[key])
+      }}
+    >
+      <Elevated className="rounded-xl p-4" offset={1}>
+        <Skeleton data={member} label="Loading member" sample={SAMPLE_MEMBER}>
+          {(loaded) => <MemberCard member={loaded} />}
+        </Skeleton>
+      </Elevated>
+    </Example>
   )
 }
 
@@ -295,36 +290,34 @@ export function SkeletonRevealModeDemo() {
   const { loading, reload } = useReload(1100)
 
   return (
-    <>
-      <Example
-        label="Reveal mode"
-        options={REVEALS.map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))}
-        value={reveal}
-        onValueChange={(next) => {
-          setReveal(next as (typeof REVEALS)[number])
-          reload()
-        }}
-      >
-        <SkulletProvider reveal={reveal}>
-          <Skeleton label="Loading tasks" loading={loading}>
-            <ul className="flex flex-col gap-3">
-              {rows.map((row) => (
-                <li className="flex flex-col gap-0.5 rounded-lg bg-muted/50 p-3" key={row.title}>
-                  <div className="flex items-baseline justify-between gap-3">
-                    <span className="text-sm font-medium">{row.title}</span>
-                    <span className="text-xs text-muted-foreground">{row.meta}</span>
-                  </div>
-                  <span className="text-sm text-muted-foreground">{row.body}</span>
-                </li>
-              ))}
-            </ul>
-          </Skeleton>
-        </SkulletProvider>
-      </Example>
-      <CodeBlock>{`<SkulletProvider reveal="${reveal}">
+    <Example
+      code={`<SkulletProvider reveal="${reveal}">
   <Skeleton loading={loading}>…</Skeleton>
-</SkulletProvider>`}</CodeBlock>
-    </>
+</SkulletProvider>`}
+      label="Reveal mode"
+      options={REVEALS.map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))}
+      value={reveal}
+      onValueChange={(next) => {
+        setReveal(next as (typeof REVEALS)[number])
+        reload()
+      }}
+    >
+      <SkulletProvider reveal={reveal}>
+        <Skeleton label="Loading tasks" loading={loading}>
+          <ul className="flex flex-col gap-3">
+            {rows.map((row) => (
+              <li className="flex flex-col gap-0.5 rounded-lg bg-muted/50 p-3" key={row.title}>
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="text-sm font-medium">{row.title}</span>
+                  <span className="text-xs text-muted-foreground">{row.meta}</span>
+                </div>
+                <span className="text-sm text-muted-foreground">{row.body}</span>
+              </li>
+            ))}
+          </ul>
+        </Skeleton>
+      </SkulletProvider>
+    </Example>
   )
 }
 
@@ -334,21 +327,19 @@ export function SkeletonAnimationDemo() {
   const [animation, setAnimation] = useState<(typeof ANIMATIONS)[number]>("shimmer")
 
   return (
-    <>
-      <Example
-        label="Animation"
-        options={ANIMATIONS.map((value) => ({ value, label: value }))}
-        value={animation}
-        onValueChange={(next) => setAnimation(next as (typeof ANIMATIONS)[number])}
-      >
-        <div key={animation} style={{ "--skullet-animation": animation } as CSSProperties}>
-          <Skeleton loading>{profile}</Skeleton>
-        </div>
-      </Example>
-      <CodeBlock>{`.my-section {
+    <Example
+      code={`.my-section {
   --skullet-animation: ${animation};
-}`}</CodeBlock>
-    </>
+}`}
+      label="Animation"
+      options={ANIMATIONS.map((value) => ({ value, label: value }))}
+      value={animation}
+      onValueChange={(next) => setAnimation(next as (typeof ANIMATIONS)[number])}
+    >
+      <div key={animation} style={{ "--skullet-animation": animation } as CSSProperties}>
+        <Skeleton loading>{profile}</Skeleton>
+      </div>
+    </Example>
   )
 }
 
@@ -362,24 +353,22 @@ export function SkeletonTextDemo() {
   const { top, bottom } = TEXT[text]
 
   return (
-    <>
-      <Example
-        label="Text lines"
-        options={Object.entries(TEXT).map(([value, item]) => ({ value, label: item.label }))}
-        value={text}
-        onValueChange={(next) => setText(next as keyof typeof TEXT)}
-      >
-        <div
-          key={text}
-          style={{ "--skullet-text-top": top, "--skullet-text-bottom": bottom } as CSSProperties}
-        >
-          <Skeleton loading>{profile}</Skeleton>
-        </div>
-      </Example>
-      <CodeBlock>{`.my-section {
+    <Example
+      code={`.my-section {
   --skullet-text-top: ${top};
   --skullet-text-bottom: ${bottom};
-}`}</CodeBlock>
-    </>
+}`}
+      label="Text lines"
+      options={Object.entries(TEXT).map(([value, item]) => ({ value, label: item.label }))}
+      value={text}
+      onValueChange={(next) => setText(next as keyof typeof TEXT)}
+    >
+      <div
+        key={text}
+        style={{ "--skullet-text-top": top, "--skullet-text-bottom": bottom } as CSSProperties}
+      >
+        <Skeleton loading>{profile}</Skeleton>
+      </div>
+    </Example>
   )
 }

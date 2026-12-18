@@ -2,14 +2,28 @@
 
 import { ExclamationCircleIcon, InboxIcon } from "@heroicons/react/24/outline"
 
+import { PlaygroundFigure } from "@/components/site/playground"
 import { Button } from "@/components/ui/button"
 import { Empty } from "@/components/ui/empty"
 import { ErrorState } from "@/components/ui/error"
-import { Elevated } from "@/lib/elevated"
+
+const EMPTY_CODE = `<Empty
+  icon={<InboxIcon />}
+  title="No orders yet"
+  description="Orders you create will show up here."
+  actions={<Button>New order</Button>}
+/>`
+
+const ERROR_CODE = `<ErrorState
+  icon={<ExclamationCircleIcon />}
+  title="Orders didn't load"
+  description="The orders could not be loaded. Your place in the list is unchanged."
+  actions={<Button>Try again</Button>}
+/>`
 
 export function EmptyDemo() {
   return (
-    <Elevated offset={2} shadowLevel={2}>
+    <PlaygroundFigure code={EMPTY_CODE}>
       <Empty
         actions={
           <Button size="sm">
@@ -20,13 +34,13 @@ export function EmptyDemo() {
         icon={<InboxIcon />}
         title="No orders yet"
       />
-    </Elevated>
+    </PlaygroundFigure>
   )
 }
 
 export function ErrorDemo() {
   return (
-    <Elevated offset={2} shadowLevel={2}>
+    <PlaygroundFigure code={ERROR_CODE}>
       <ErrorState
         actions={
           <Button size="sm">
@@ -37,6 +51,6 @@ export function ErrorDemo() {
         icon={<ExclamationCircleIcon />}
         title="Orders didn't load"
       />
-    </Elevated>
+    </PlaygroundFigure>
   )
 }

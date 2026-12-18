@@ -4,6 +4,7 @@
 import * as React from "react"
 import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox"
 import { CheckIcon, MinusIcon } from "@heroicons/react/16/solid"
+import { emitSound } from "@/lib/theme"
 import { cn } from "@/lib/utils"
 
 /** Shared box chrome for Checkbox and CheckboxGroup items. */
@@ -99,6 +100,7 @@ function Checkbox({
       data-slot="checkbox"
       indeterminate={indeterminate}
       onCheckedChange={(next) => {
+        emitSound("toggle", { emphasis: "subtle" })
         if (checked === undefined) setUncontrolled(next)
         onCheckedChange?.(next)
       }}

@@ -64,6 +64,8 @@ function PaginationLink({
       <a
         data-slot="pagination-link"
         data-active={isActive}
+        data-ruido={isActive ? undefined : "select"}
+        data-ruido-emphasis={isActive ? undefined : "subtle"}
         aria-current={isActive ? "page" : undefined}
         className={shared}
         href={href}
@@ -78,6 +80,8 @@ function PaginationLink({
       type="button"
       data-slot="pagination-link"
       data-active={isActive}
+      data-ruido={isActive ? undefined : "select"}
+      data-ruido-emphasis={isActive ? undefined : "subtle"}
       aria-current={isActive ? "page" : undefined}
       className={shared}
       {...props}

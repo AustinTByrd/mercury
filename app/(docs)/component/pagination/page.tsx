@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 
 import { PaginationDemo } from "@/app/demos/pagination-docs"
-import { CodeBlock } from "@/components/site/code-block"
 import {
   DocsArticle,
   DocsProse,
@@ -22,31 +21,6 @@ const toc = [
   { id: "api", title: "API" },
 ]
 
-const usageSample = `import {
-  Pagination,
-  PaginationContent,
-  PaginationItem,
-  PaginationLink,
-  PaginationNext,
-  PaginationPrevious,
-} from "@/components/ui/pagination"
-
-<Pagination>
-  <PaginationContent>
-    <PaginationItem>
-      <PaginationPrevious href="#" />
-    </PaginationItem>
-    <PaginationItem>
-      <PaginationLink href="#" isActive>
-        1
-      </PaginationLink>
-    </PaginationItem>
-    <PaginationItem>
-      <PaginationNext href="#" />
-    </PaginationItem>
-  </PaginationContent>
-</Pagination>`
-
 export default function PaginationPage() {
   const item = getCatalogItem("pagination")
   if (!item) return null
@@ -65,7 +39,6 @@ export default function PaginationPage() {
           <code>isActive</code>.
         </DocsProse>
         <PaginationDemo />
-        <CodeBlock>{usageSample}</CodeBlock>
       </DocsSection>
       <DocsSection id="api" title="API">
         <DocsTable

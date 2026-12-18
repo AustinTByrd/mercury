@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 
 import { ProgressDemo } from "@/app/demos/progress-docs"
-import { CodeBlock } from "@/components/site/code-block"
 import {
   DocsArticle,
   DocsProse,
@@ -22,22 +21,6 @@ const toc = [
   { id: "api", title: "API" },
 ]
 
-const usageSample = `import {
-  Progress,
-  ProgressIndicator,
-  ProgressLabel,
-  ProgressTrack,
-  ProgressValue,
-} from "@/components/ui/progress"
-
-<Progress value={62}>
-  <ProgressLabel>Uploading</ProgressLabel>
-  <ProgressTrack>
-    <ProgressIndicator />
-  </ProgressTrack>
-  <ProgressValue />
-</Progress>`
-
 export default function ProgressPage() {
   const item = getCatalogItem("progress")
   if (!item) return null
@@ -56,7 +39,6 @@ export default function ProgressPage() {
           <code>ProgressTrack</code>.
         </DocsProse>
         <ProgressDemo />
-        <CodeBlock>{usageSample}</CodeBlock>
       </DocsSection>
       <DocsSection id="api" title="API">
         <DocsTable

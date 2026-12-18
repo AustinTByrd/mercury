@@ -3,7 +3,6 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { LineChartDemo } from "@/app/demos/data-display-docs"
-import { CodeBlock } from "@/components/site/code-block"
 import {
   DocsArticle,
   DocsProse,
@@ -27,40 +26,6 @@ const toc = [
   { id: "api", title: "API" },
 ]
 
-const usageSample = `import {
-  ChartGrid,
-  LineChart,
-  type LineDatum,
-} from "@/components/ui/data-display"
-
-const odysseyBooks: LineDatum[] = [
-  { label: "I", value: 4200 },
-  { label: "II", value: 3800 },
-  { label: "III", value: 5100 },
-  { label: "IV", value: 6400 },
-  { label: "V", value: { value: 7200, note: "Calypso" } },
-  { label: "VI", value: 3900 },
-  // …
-]
-
-<ChartGrid>
-  <LineChart
-    title="Words per book"
-    detail="· Odyssey"
-    caption="Approximate word counts by book in the Odyssey, books I–VIII"
-    data={odysseyBooks}
-    format={(value) => \`\${(value / 1000).toFixed(1)}k\`}
-    totals={
-      <>
-        <b className="font-medium text-foreground">Book V</b> peaks — put
-        the seminar discussion on Calypso there.
-      </>
-    }
-    categoryLabel="Book"
-    valueLabel="Words"
-  />
-</ChartGrid>`
-
 export default function LineChartPage() {
   const item = getCatalogItem("line-chart")
   if (!item) return null
@@ -74,7 +39,6 @@ export default function LineChartPage() {
           foreground ink. Hover a point&apos;s column to read its value.
         </DocsProse>
         <LineChartDemo />
-        <CodeBlock>{usageSample}</CodeBlock>
       </DocsSection>
       <DocsSection id="hover" title="Hover">
         <DocsProse>

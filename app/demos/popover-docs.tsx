@@ -23,6 +23,7 @@ import {
 
 import {
   PlaygroundFigure,
+  PlaygroundGroups,
   PlaygroundOptions,
   PlaygroundRow,
   PlaygroundStage,
@@ -525,19 +526,21 @@ export function PopoverSourceChipDemo() {
           )}
         </Popover>
       </PlaygroundStage>
-      <PlaygroundRow className="flex-wrap justify-between">
-        <PlaygroundOptions
-          label="Trigger"
-          onValueChange={setTriggerMode}
-          options={TRIGGER_MODE_OPTIONS}
-          value={triggerMode}
-        />
-        <PlaygroundOptions
-          label="Arrow"
-          onValueChange={setArrow}
-          options={ARROW_OPTIONS}
-          value={arrow}
-        />
+      <PlaygroundRow>
+        <PlaygroundGroups>
+          <PlaygroundOptions
+            label="Trigger"
+            onValueChange={setTriggerMode}
+            options={TRIGGER_MODE_OPTIONS}
+            value={triggerMode}
+          />
+          <PlaygroundOptions
+            label="Arrow"
+            onValueChange={setArrow}
+            options={ARROW_OPTIONS}
+            value={arrow}
+          />
+        </PlaygroundGroups>
       </PlaygroundRow>
     </PlaygroundFigure>
   )
@@ -927,34 +930,36 @@ export function PopoverPlacementDemo() {
           </PopoverContent>
         </Popover>
       </PlaygroundStage>
-      <PlaygroundRow className="flex-wrap justify-between">
-        <PlaygroundOptions
-          label="Side"
-          onValueChange={(value) => {
-            setSide(value)
-            setOpen(true)
-          }}
-          options={SIDE_OPTIONS}
-          value={side}
-        />
-        <PlaygroundOptions
-          label="Align"
-          onValueChange={(value) => {
-            setAlign(value)
-            setOpen(true)
-          }}
-          options={ALIGN_OPTIONS}
-          value={align}
-        />
-        <PlaygroundOptions
-          label="Arrow"
-          onValueChange={(value) => {
-            setArrow(value)
-            setOpen(true)
-          }}
-          options={ARROW_OPTIONS}
-          value={arrow}
-        />
+      <PlaygroundRow>
+        <PlaygroundGroups>
+          <PlaygroundOptions
+            label="Side"
+            onValueChange={(value) => {
+              setSide(value)
+              setOpen(true)
+            }}
+            options={SIDE_OPTIONS}
+            value={side}
+          />
+          <PlaygroundOptions
+            label="Align"
+            onValueChange={(value) => {
+              setAlign(value)
+              setOpen(true)
+            }}
+            options={ALIGN_OPTIONS}
+            value={align}
+          />
+          <PlaygroundOptions
+            label="Arrow"
+            onValueChange={(value) => {
+              setArrow(value)
+              setOpen(true)
+            }}
+            options={ARROW_OPTIONS}
+            value={arrow}
+          />
+        </PlaygroundGroups>
       </PlaygroundRow>
     </PlaygroundFigure>
   )

@@ -71,7 +71,13 @@ export default function GuidelinesPage() {
             Sidebar <code>resize</code> is <code>none</code> unless a learnable
             rail is the point.
           </li>
-          <li>Faq, Highlight, and Lightbox stay a la carte.</li>
+          <li>Faq, Highlight, Lightbox, and Sound stay a la carte.</li>
+          <li>
+            <Link href="/component/sound">Sound</Link> defaults off in{" "}
+            <code>SoundProvider</code>. Do not wire audio into CRUD apps
+            unprompted, keep text inputs silent by default, and never cue on
+            hover or continuous drags.
+          </li>
           <li>
             Base UI uses <code>render</code>, not Radix <code>asChild</code>.
           </li>

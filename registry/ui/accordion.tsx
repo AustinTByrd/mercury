@@ -7,6 +7,7 @@ import { ChevronDownIcon, PlusIcon } from "@heroicons/react/16/solid"
 import { Elevated, useElevatedLevel } from "@/lib/elevated"
 import { surfaceClasses } from "@/lib/surface-classes"
 import { SurfaceProvider } from "@/lib/surface-context"
+import { emitSound } from "@/lib/theme"
 import { cn } from "@/lib/utils"
 
 export type AccordionVariant = "default" | "contained" | "separated"
@@ -46,9 +47,13 @@ function Accordion<Value = string>({
   hiddenUntilFound = true,
   className,
   onKeyDown,
+  onValueChange,
   children,
   ...props
 }: AccordionProps<Value>) {
+  const openCountRef = React.useRef(
+    (props.value ?? props.defaultValue ?? []).length,
+  )
   const contextValue = React.useMemo(
     () => ({ variant, indicator }),
     [variant, indicator],
@@ -99,6 +104,12 @@ function Accordion<Value = string>({
       data-variant={variant}
       hiddenUntilFound={hiddenUntilFound}
       onKeyDown={handleKeyDown}
+      onValueChange={(next, details) => {
+        const prev = openCountRef.current
+        emitSound(next.length < prev ? "close" : "open", { emphasis: "subtle" })
+        openCountRef.current = next.length
+        onValueChange?.(next, details)
+      }}
       className={cn(
         "flex w-full flex-col",
         variant === "separated" && !grouped && "gap-2.5",

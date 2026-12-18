@@ -22,6 +22,7 @@ import {
   surfaceClasses,
 } from "@/lib/surface-classes"
 import { SurfaceProvider } from "@/lib/surface-context"
+import { emitSound } from "@/lib/theme"
 
 type DrawerContextProps = {
   hasSnapPoints: boolean
@@ -47,6 +48,7 @@ function Drawer({
   showSwipeHandle = false,
   snapPoints,
   swipeDirection = "down",
+  onOpenChange,
   ...props
 }: DrawerPrimitive.Root.Props & {
   showSwipeHandle?: boolean
@@ -64,6 +66,10 @@ function Drawer({
         modal={modal}
         snapPoints={snapPoints}
         swipeDirection={swipeDirection}
+        onOpenChange={(open, details) => {
+          emitSound(open ? "open" : "close")
+          onOpenChange?.(open, details)
+        }}
         {...props}
       />
     </DrawerContext.Provider>
@@ -71,7 +77,13 @@ function Drawer({
 }
 
 function DrawerTrigger({ ...props }: DrawerPrimitive.Trigger.Props) {
-  return <DrawerPrimitive.Trigger data-slot="drawer-trigger" {...props} />
+  return (
+    <DrawerPrimitive.Trigger
+      data-slot="drawer-trigger"
+      data-sound="off"
+      {...props}
+    />
+  )
 }
 
 function DrawerPortal({ className, ...props }: DrawerPrimitive.Portal.Props) {
@@ -85,7 +97,13 @@ function DrawerPortal({ className, ...props }: DrawerPrimitive.Portal.Props) {
 }
 
 function DrawerClose({ ...props }: DrawerPrimitive.Close.Props) {
-  return <DrawerPrimitive.Close data-slot="drawer-close" {...props} />
+  return (
+    <DrawerPrimitive.Close
+      data-slot="drawer-close"
+      data-sound="off"
+      {...props}
+    />
+  )
 }
 
 function DrawerOverlay({

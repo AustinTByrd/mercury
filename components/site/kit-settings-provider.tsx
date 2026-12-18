@@ -14,6 +14,7 @@ import {
 } from "@/lib/kit-settings"
 import { ShapeProvider } from "@/lib/shape-context"
 import { SizeProvider } from "@/lib/size-context"
+import { SoundProvider, type SoundTheme } from "@/lib/sound"
 
 type KitSettingsContextValue = {
   settings: KitSettings
@@ -161,14 +162,43 @@ export function KitSettingsProvider({
     [settings, update]
   )
 
+  const lastSoundThemeRef = React.useRef<SoundTheme>("glass")
+  if (settings.sound !== "off") {
+    lastSoundThemeRef.current = settings.sound
+  }
+
+  const handleSoundEnabledChange = React.useCallback(
+    (enabled: boolean) => {
+      update("sound", enabled ? lastSoundThemeRef.current : "off")
+    },
+    [update],
+  )
+
+  const handleSoundThemeChange = React.useCallback(
+    (nextTheme: SoundTheme) => {
+      lastSoundThemeRef.current = nextTheme
+      update("sound", nextTheme)
+    },
+    [update],
+  )
+
   return (
     <KitSettingsContext.Provider value={value}>
-      <SizeProvider size={settings.size}>
-        <ShapeProvider shape={kitRadiusToShape[settings.radius]}>
-          {ready ? <KitDomSync settings={settings} /> : null}
-          {children}
-        </ShapeProvider>
-      </SizeProvider>
+      <SoundProvider
+        enabled={settings.sound !== "off"}
+        onEnabledChange={handleSoundEnabledChange}
+        theme={
+          settings.sound === "off" ? lastSoundThemeRef.current : settings.sound
+        }
+        onThemeChange={handleSoundThemeChange}
+      >
+        <SizeProvider size={settings.size}>
+          <ShapeProvider shape={kitRadiusToShape[settings.radius]}>
+            {ready ? <KitDomSync settings={settings} /> : null}
+            {children}
+          </ShapeProvider>
+        </SizeProvider>
+      </SoundProvider>
     </KitSettingsContext.Provider>
   )
 }

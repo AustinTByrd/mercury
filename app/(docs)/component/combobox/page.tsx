@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 
 import { ComboboxDemo } from "@/app/demos/combobox-docs"
-import { CodeBlock } from "@/components/site/code-block"
 import {
   DocsArticle,
   DocsProse,
@@ -22,34 +21,6 @@ const toc = [
   { id: "api", title: "API" },
 ]
 
-const usageSample = `import {
-  Combobox,
-  ComboboxContent,
-  ComboboxEmpty,
-  ComboboxInput,
-  ComboboxInputGroup,
-  ComboboxItem,
-  ComboboxList,
-  ComboboxTrigger,
-} from "@/components/ui/combobox"
-
-<Combobox items={fruits}>
-  <ComboboxInputGroup>
-    <ComboboxInput placeholder="Search…" />
-    <ComboboxTrigger aria-label="Open options" />
-  </ComboboxInputGroup>
-  <ComboboxContent>
-    <ComboboxEmpty>No matches.</ComboboxEmpty>
-    <ComboboxList>
-      {(item) => (
-        <ComboboxItem key={item.value} value={item}>
-          {item.label}
-        </ComboboxItem>
-      )}
-    </ComboboxList>
-  </ComboboxContent>
-</Combobox>`
-
 export default function ComboboxPage() {
   const item = getCatalogItem("combobox")
   if (!item) return null
@@ -68,7 +39,6 @@ export default function ComboboxPage() {
           <code>Combobox</code> and render rows from <code>ComboboxList</code>.
         </DocsProse>
         <ComboboxDemo />
-        <CodeBlock>{usageSample}</CodeBlock>
       </DocsSection>
       <DocsSection id="api" title="API">
         <DocsTable

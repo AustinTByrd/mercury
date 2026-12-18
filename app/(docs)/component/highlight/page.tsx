@@ -8,7 +8,6 @@ import {
   HighlightPlaygroundDemo,
   HighlightVariantsDemo,
 } from "@/app/demos/highlight-docs"
-import { CodeBlock } from "@/components/site/code-block"
 import {
   DocsArticle,
   DocsProse,
@@ -41,15 +40,6 @@ const toc = [
   { id: "api", title: "API" },
 ]
 
-const usageSample = `import { Highlight } from "@/components/ui/highlight"
-
-<p className="prose">
-  Surfaces stay legible when{" "}
-  <Highlight>every mark sits in its own stacking context</Highlight>{" "}
-  and <Highlight variant="underline" color="blue">wraps cleanly</Highlight>{" "}
-  inside <Highlight variant="circle" color="sage">body copy</Highlight>.
-</p>`
-
 export default function HighlightPage() {
   const item = getCatalogItem("highlight")
   if (!item) return null
@@ -62,7 +52,6 @@ export default function HighlightPage() {
           behind the text.
         </DocsProse>
         <HighlightPlaygroundDemo />
-        <CodeBlock>{usageSample}</CodeBlock>
       </DocsSection>
 
       <DocsSection id="variants" title="Variants">

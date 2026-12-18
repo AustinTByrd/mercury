@@ -92,6 +92,9 @@
       "@/lib/chart-palette": [
         "./registry/lib/chart-palette.ts"
       ],
+      "@/lib/sound": [
+        "./registry/lib/sound.tsx"
+      ],
       "@/components/ui/accordion": [
         "./registry/ui/accordion.tsx"
       ],
@@ -208,6 +211,9 @@
       ],
       "@/components/ui/avatar": [
         "./registry/ui/avatar.tsx"
+      ],
+      "@/components/ui/image": [
+        "./registry/ui/image.tsx"
       ],
       "@/components/ui/card": [
         "./registry/ui/card.tsx"

@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { ErrorDemo } from "@/app/demos/states-docs"
-import { CodeBlock } from "@/components/site/code-block"
 import {
   DocsArticle,
   DocsProse,
@@ -22,13 +21,6 @@ const toc = [
   { id: "api", title: "API" },
 ]
 
-const sample = `<ErrorState
-  icon={<ExclamationCircleIcon />}
-  title="Orders didn't load"
-  description="The orders could not be loaded. Your place in the list is unchanged."
-  actions={<Button>Try again</Button>}
-/>`
-
 export default function ErrorPage() {
   const item = getCatalogItem("error")
   if (!item) return null
@@ -43,7 +35,6 @@ export default function ErrorPage() {
           as <code>error</code>.
         </DocsProse>
         <ErrorDemo />
-        <CodeBlock>{sample}</CodeBlock>
       </DocsSection>
 
       <DocsSection id="api" title="API">

@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 
 import { FormDemo } from "@/app/demos/form-docs"
-import { CodeBlock } from "@/components/site/code-block"
 import {
   DocsArticle,
   DocsProse,
@@ -22,28 +21,6 @@ const toc = [
   { id: "api", title: "API" },
 ]
 
-const sample = `const schema = z.object({
-  email: z.string().email("Enter a valid email."),
-})
-
-const form = useMercuryForm(schema, {
-  defaultValues: { email: "" },
-})
-
-<Form
-  form={form}
-  onSubmit={async (values) => {
-    const error = await save(values)
-    if (error) {
-      form.setError("root", { message: error })
-    }
-  }}
->
-  <FormInput label="Email" name="email" type="email" />
-  <FormRootError />
-  <FormSubmit>Save</FormSubmit>
-</Form>`
-
 export default function FormPage() {
   const item = getCatalogItem("form")
   if (!item) return null
@@ -58,7 +35,6 @@ export default function FormPage() {
           button.
         </DocsProse>
         <FormDemo />
-        <CodeBlock>{sample}</CodeBlock>
       </DocsSection>
 
       <DocsSection id="api" title="API">

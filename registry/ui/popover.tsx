@@ -25,6 +25,7 @@ import {
   surfaceClasses,
 } from "@/lib/surface-classes"
 import { SurfaceProvider } from "@/lib/surface-context"
+import { emitSound } from "@/lib/theme"
 import { cn } from "@/lib/utils"
 
 const PopoverPopupMotionContext = createContext(false)
@@ -60,15 +61,33 @@ const popoverContentVariants = cva(
 )
 
 function Popover<Payload = unknown>({
+  onOpenChange,
   ...props
 }: PopoverPrimitive.Root.Props<Payload>) {
-  return <PopoverPrimitive.Root data-slot="popover" {...props} />
+  return (
+    <PopoverPrimitive.Root
+      data-slot="popover"
+      onOpenChange={(open, details) => {
+        if (details?.reason !== "trigger-hover") {
+          emitSound(open ? "open" : "close", { emphasis: "subtle" })
+        }
+        onOpenChange?.(open, details)
+      }}
+      {...props}
+    />
+  )
 }
 
 function PopoverTrigger<Payload = unknown>({
   ...props
 }: PopoverPrimitive.Trigger.Props<Payload> & RefAttributes<HTMLElement>) {
-  return <PopoverPrimitive.Trigger data-slot="popover-trigger" {...props} />
+  return (
+    <PopoverPrimitive.Trigger
+      data-slot="popover-trigger"
+      data-sound="off"
+      {...props}
+    />
+  )
 }
 
 function PopoverSourceChip<Payload = unknown>({
@@ -350,7 +369,13 @@ function PopoverFooter({ className, ...props }: ComponentProps<"div">) {
 }
 
 function PopoverClose({ ...props }: PopoverPrimitive.Close.Props) {
-  return <PopoverPrimitive.Close data-slot="popover-close" {...props} />
+  return (
+    <PopoverPrimitive.Close
+      data-slot="popover-close"
+      data-sound="off"
+      {...props}
+    />
+  )
 }
 
 const createPopoverHandle = PopoverPrimitive.createHandle

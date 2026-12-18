@@ -21,38 +21,9 @@ import {
 import { Button } from "@/components/ui/button"
 import { Slider } from "@/components/ui/slider"
 
-function portrait(
-  bgStart: string,
-  bgEnd: string,
-  accent: string,
-  skin: string,
-  hair: string
-) {
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
-    <defs>
-      <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="${bgStart}"/>
-        <stop offset="100%" stop-color="${bgEnd}"/>
-      </linearGradient>
-    </defs>
-    <rect width="96" height="96" fill="url(#g)"/>
-    <circle cx="48" cy="92" r="34" fill="${accent}"/>
-    <circle cx="48" cy="40" r="19" fill="${hair}"/>
-    <circle cx="48" cy="44" r="15.5" fill="${skin}"/>
-    <path d="M31 41c2-11 10-16 17-16s15 5 17 16c-5-4-11-6-17-6s-12 2-17 6z" fill="${hair}"/>
-  </svg>`
-  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`
-}
+import { DOCS_AVATAR_PEOPLE } from "@/lib/docs-paintings"
 
-const PEOPLE: readonly { name: string; src?: string }[] = [
-  { name: "Ada Lovelace", src: portrait("#f59e0b", "#ea580c", "#1c1917", "#fde2c4", "#292524") },
-  { name: "Grace Hopper", src: portrait("#0ea5e9", "#2563eb", "#0f172a", "#f5d0b5", "#334155") },
-  { name: "Alan Turing", src: portrait("#10b981", "#0d9488", "#064e3b", "#f8d9c0", "#451a03") },
-  { name: "Margaret Hamilton", src: portrait("#8b5cf6", "#6d28d9", "#1e1b4b", "#fbdcc4", "#1c1917") },
-  { name: "Donald Knuth", src: portrait("#ec4899", "#db2777", "#500724", "#f3cfa9", "#57534e") },
-  { name: "Barbara Liskov" },
-  { name: "Edsger Dijkstra" },
-]
+const PEOPLE = DOCS_AVATAR_PEOPLE
 
 type Backdrop = "surface" | "gradient" | "checker" | "stripes"
 
@@ -282,11 +253,11 @@ const SIZE_PRESETS: readonly { preset: AvatarSize; px: number }[] = [
 export function AvatarSizesDemo() {
   return (
     <PlaygroundFigure
-      code={`<Avatar size="lg" name="Ada Lovelace" src={ada} />
+      code={`<Avatar size="lg" name="Ginevra de' Benci" src="/paintings/avatars/ginevra-de-benci.webp" />
 
 {/* Or size a whole subtree: every avatar inside inherits it. */}
 <div className="[--avatar-size:56px]">
-  <Avatar name="Grace Hopper" status="online" />
+  <Avatar name="Raphael Sanzio" status="online" />
 </div>`}
     >
       <PlaygroundStage className="items-end gap-6">
@@ -318,27 +289,27 @@ export function AvatarSizesDemo() {
 export function AvatarFallbacksDemo() {
   return (
     <PlaygroundFigure
-      code={`<Avatar name="Ada Lovelace" src={ada} />
-<Avatar name="Broken Image" src="/missing.png" />   {/* falls back to initials */}
-<Avatar fallback="LT" aria-label="Luke Tracy" />
+      code={`<Avatar name="Ginevra de' Benci" src="/paintings/avatars/ginevra-de-benci.webp" />
+<Avatar name="Broken Image" src="/missing.webp" />   {/* falls back to initials */}
+<Avatar fallback="LD" aria-label="Leonardo da Vinci" />
 <Avatar icon={SparklesIcon} aria-label="Assistant" />
 <Avatar aria-label="Anonymous user" />
 
 <Avatar>
-  <AvatarImage alt="Alan Turing" src={turing} />
-  <AvatarFallback>AT</AvatarFallback>
+  <AvatarImage alt="Hermann von Wedigh" src="/paintings/avatars/hermann-von-wedigh.webp" />
+  <AvatarFallback>HW</AvatarFallback>
 </Avatar>`}
     >
       <PlaygroundStage className="[--avatar-size:40px]">
         <Avatar name={PEOPLE[0].name} src={PEOPLE[0].src} />
-        <Avatar name="Broken Image" src="/this-avatar-does-not-exist.png" />
-        <Avatar aria-label="Luke Tracy" fallback="LT" />
+        <Avatar name="Broken Image" src="/this-avatar-does-not-exist.webp" />
+        <Avatar aria-label="Leonardo da Vinci" fallback="LD" />
         <Avatar aria-label="Assistant" icon={SparklesIcon} />
         <Avatar aria-label="Bot" icon={CpuChipIcon} />
         <Avatar aria-label="Anonymous user" />
         <Avatar>
           <AvatarImage alt={PEOPLE[2].name} src={PEOPLE[2].src} />
-          <AvatarFallback>AT</AvatarFallback>
+          <AvatarFallback>HW</AvatarFallback>
         </Avatar>
       </PlaygroundStage>
     </PlaygroundFigure>
@@ -348,10 +319,10 @@ export function AvatarFallbacksDemo() {
 export function AvatarShapeStatusDemo() {
   return (
     <PlaygroundFigure
-      code={`<Avatar name="Ada Lovelace" src={ada} status="online" />
-<Avatar name="Grace Hopper" src={grace} shape="square" status="away" />
-<Avatar name="Alan Turing" shape="square" status="busy" />
-<Avatar name="Margaret Hamilton" status="offline" />`}
+      code={`<Avatar name="Ginevra de' Benci" src="/paintings/avatars/ginevra-de-benci.webp" status="online" />
+<Avatar name="Raphael Sanzio" src="/paintings/avatars/raphael.webp" shape="square" status="away" />
+<Avatar name="Hermann von Wedigh" shape="square" status="busy" />
+<Avatar name="Sofonisba Anguissola" status="offline" />`}
     >
       <PlaygroundStage className="[--avatar-size:40px]">
         <Avatar
@@ -366,8 +337,8 @@ export function AvatarShapeStatusDemo() {
           src={PEOPLE[1].src}
           status="away"
         />
-        <Avatar name="Alan Turing" shape="square" status="busy" />
-        <Avatar name="Margaret Hamilton" status="offline" />
+        <Avatar name="Hermann von Wedigh" shape="square" status="busy" />
+        <Avatar name="Sofonisba Anguissola" status="offline" />
       </PlaygroundStage>
     </PlaygroundFigure>
   )

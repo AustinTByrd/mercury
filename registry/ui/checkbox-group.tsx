@@ -3,6 +3,7 @@
 
 import * as React from "react"
 import { CheckboxGlyph } from "@/components/ui/checkbox"
+import { emitSound } from "@/lib/theme"
 import { cn } from "@/lib/utils"
 import { FluidHoverHighlight, useFluidHover } from "@/lib/fluid-hover"
 
@@ -197,6 +198,10 @@ function CheckboxItem({
 }) {
   const { activeIndex } = useCheckboxGroup()
   const active = activeIndex === index
+  const handleToggle = () => {
+    emitSound("toggle", { emphasis: "subtle" })
+    onToggle()
+  }
 
   return (
       <div
@@ -210,11 +215,11 @@ function CheckboxItem({
         )}
         data-fluid-hover-item=""
         data-slot="checkbox-item"
-        onClick={onToggle}
+        onClick={handleToggle}
         onKeyDown={(event) => {
           if (event.key === " " || event.key === "Enter") {
             event.preventDefault()
-            onToggle()
+            handleToggle()
           }
         }}
         onMouseDown={(event) => {

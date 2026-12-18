@@ -48,14 +48,19 @@ const toc = [
 
 const usageSample = `import { Avatar, AvatarStack } from "@/components/ui/avatar"
 
-<Avatar src="/avatars/ada.png" name="Ada Lovelace" size="md" status="online" />
+<Avatar
+  src="/paintings/avatars/ginevra-de-benci.webp"
+  name="Ginevra de' Benci"
+  size="md"
+  status="online"
+/>
 
 <AvatarStack max={4} label="Contributors" topmost="right">
-  <Avatar src="/avatars/ada.png" name="Ada Lovelace" />
-  <Avatar src="/avatars/grace.png" name="Grace Hopper" />
-  <Avatar name="Alan Turing" />
-  <Avatar name="Margaret Hamilton" />
-  <Avatar name="Donald Knuth" />
+  <Avatar src="/paintings/avatars/ginevra-de-benci.webp" name="Ginevra de' Benci" />
+  <Avatar src="/paintings/avatars/raphael.webp" name="Raphael Sanzio" />
+  <Avatar name="Hermann von Wedigh" />
+  <Avatar name="Sofonisba Anguissola" />
+  <Avatar name="Albrecht Dürer" />
 </AvatarStack>`
 
 export default function AvatarPage() {

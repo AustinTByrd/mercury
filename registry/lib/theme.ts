@@ -12,7 +12,16 @@ export const themeTokens = {
   hoverLight: "bg-hover-light",
   active: "bg-active",
   selected: "bg-selected",
+  mediaBorder: "var(--media-border)",
 } as const
+
+/**
+ * Subtle inset hairline over images and media frames (8% black in light mode,
+ * 8% white in dark mode). Keeps edges crisp against matching backgrounds
+ * without shifting layout or breaking rounded clipping.
+ */
+export const mediaRing =
+  "after:pointer-events-none after:absolute after:inset-0 after:z-10 after:rounded-[inherit] after:shadow-[inset_0_0_0_1px_var(--media-border)]"
 
 /**
  * Focus style helpers.
@@ -45,3 +54,49 @@ export const focusBg =
 
 export const focusBgLight =
   "focus-visible:bg-hover-light in-data-[focus-style=ring]:focus-visible:bg-transparent in-data-[focus-style=ring]:hover:bg-hover-light"
+
+/** Semantic interaction sound cues aligned with @mercury/sound (ruido). */
+export type SoundCue =
+  | "tap"
+  | "type"
+  | "select"
+  | "toggle"
+  | "open"
+  | "close"
+  | "success"
+  | "warning"
+  | "error"
+  | "notify"
+  | "loading"
+
+export type SoundEmphasis = "subtle" | "normal" | "strong"
+
+export type SoundPlayOptions = {
+  emphasis?: SoundEmphasis
+  volume?: number
+  pitch?: number
+  pan?: number
+  theme?: string
+  delay?: number
+  stretch?: number
+}
+
+export const MERCURY_SOUND_EVENT = "mercury:sound"
+
+/**
+ * Zero-dependency sound bridge used by Mercury components.
+ *
+ * Exits immediately unless an active `<SoundProvider>` from `@mercury/sound`
+ * has marked `<html data-mercury-sound="on">`. Apps that do not install
+ * `@mercury/sound` or leave sound off pay zero audio bundle and zero work.
+ */
+export function emitSound(cue: SoundCue, options?: SoundPlayOptions) {
+  if (typeof document === "undefined") return
+  if (document.documentElement.dataset.mercurySound !== "on") return
+  document.dispatchEvent(
+    new CustomEvent(MERCURY_SOUND_EVENT, {
+      detail: { cue, options },
+    }),
+  )
+}
+

@@ -9,7 +9,6 @@ import {
   ButtonStateDemo,
   ButtonVariantDemo,
 } from "@/app/demos/button-docs"
-import { CodeBlock } from "@/components/site/code-block"
 import {
   DocsArticle,
   DocsProse,
@@ -124,18 +123,6 @@ export default function ButtonPage() {
           from the client <code>button</code> module fails in RSCs).
         </DocsProse>
         <ButtonLinkDemo />
-        <CodeBlock>{`<Button nativeButton={false} render={<Link href="/foundations/color" />}>
-  Read the foundations
-  <ArrowRightIcon data-icon="inline-end" />
-</Button>
-<Button
-  nativeButton={false}
-  render={<a href="https://base-ui.com" rel="noreferrer" target="_blank" />}
-  variant="link"
->
-  Base UI docs
-  <ArrowUpRightIcon data-icon="inline-end" />
-</Button>`}</CodeBlock>
       </DocsSection>
 
       <DocsSection id="api" title="API">

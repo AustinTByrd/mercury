@@ -5,6 +5,7 @@ import { MagnifyingGlassIcon } from "@heroicons/react/16/solid"
 
 import {
   PlaygroundFigure,
+  PlaygroundGroups,
   PlaygroundOptions,
   PlaygroundRow,
   PlaygroundStage,
@@ -113,24 +114,26 @@ export function AccordionPlaygroundDemo() {
         </div>
       </PlaygroundStage>
       <PlaygroundRow>
-        <PlaygroundOptions
-          label="Variant"
-          onValueChange={setVariant}
-          options={VARIANTS}
-          value={variant}
-        />
-        <PlaygroundOptions
-          label="Expand"
-          onValueChange={setMode}
-          options={MODES}
-          value={mode}
-        />
-        <PlaygroundOptions
-          label="Indicator"
-          onValueChange={setIndicator}
-          options={INDICATORS}
-          value={indicator}
-        />
+        <PlaygroundGroups>
+          <PlaygroundOptions
+            label="Variant"
+            onValueChange={setVariant}
+            options={VARIANTS}
+            value={variant}
+          />
+          <PlaygroundOptions
+            label="Expand"
+            onValueChange={setMode}
+            options={MODES}
+            value={mode}
+          />
+          <PlaygroundOptions
+            label="Indicator"
+            onValueChange={setIndicator}
+            options={INDICATORS}
+            value={indicator}
+          />
+        </PlaygroundGroups>
       </PlaygroundRow>
     </PlaygroundFigure>
   )

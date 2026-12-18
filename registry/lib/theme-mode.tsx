@@ -345,8 +345,19 @@ function ThemeProviderInner({
 
   React.useEffect(() => {
     if (typeof document === "undefined") return
+    // During hydration, useSyncExternalStore can commit the server snapshot
+    // before syncing the client store. Compute the live resolved theme here so
+    // hydration never flashes dark over ThemeScript's class.
+    const liveTheme = store.theme
+    const liveResolved: ResolvedTheme =
+      forcedTheme ??
+      (liveTheme === "system" && enableSystem
+        ? getSystemTheme()
+        : liveTheme === "system"
+          ? "light"
+          : liveTheme)
     applyThemeClass({
-      resolved: resolvedTheme,
+      resolved: liveResolved,
       attribute,
       disableTransitionOnChange,
       enableColorScheme,
@@ -358,8 +369,11 @@ function ThemeProviderInner({
     defaultTheme,
     disableTransitionOnChange,
     enableColorScheme,
+    enableSystem,
+    forcedTheme,
     nonce,
     resolvedTheme,
+    store,
   ])
 
   const value = React.useMemo<ThemeContextValue>(

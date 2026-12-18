@@ -24,10 +24,6 @@ const toc = [
   { id: "api", title: "API" },
 ]
 
-const usageSample = `import { FileUpload } from "@/components/ui/file-upload"
-
-<FileUpload accept="image/*" onValueChange={setFiles} />`
-
 const formSample = `<FormField
   control={form.control}
   name="attachment"
@@ -55,7 +51,6 @@ export default function FileUploadPage() {
           chosen filenames appear below with a clear control.
         </DocsProse>
         <FileUploadDemo />
-        <CodeBlock>{usageSample}</CodeBlock>
       </DocsSection>
       <DocsSection id="form" title="In a form">
         <DocsProse>

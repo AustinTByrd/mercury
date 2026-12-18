@@ -88,9 +88,10 @@ export function ToastPlaygroundDemo() {
       : null,
     dismiss === "off" ? "  dismissible: false," : null,
   ].filter(Boolean)
-  const code = options.length
+  const call = options.length
     ? `${method}("${TITLES[variant]}", {\n${options.join("\n")}\n})`
     : `${method}("${TITLES[variant]}")`
+  const code = `import { toast } from "@/components/ui/toast"\n\n${call}`
 
   function show() {
     const create = variant === "default" ? toast : toast[variant]

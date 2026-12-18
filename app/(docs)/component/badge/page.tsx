@@ -2,7 +2,6 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { BadgeDemo } from "@/app/demos/badge-docs"
-import { CodeBlock } from "@/components/site/code-block"
 import {
   DocsArticle,
   DocsProse,
@@ -31,12 +30,6 @@ const toc = [
   { id: "api", title: "API" },
 ]
 
-const usageSample = `import { Badge } from "@/components/ui/badge"
-
-<Badge>Draft</Badge>
-<Badge color="blue">Live</Badge>
-<Badge color="sage" size="lg">Healthy</Badge>`
-
 export default function BadgePage() {
   const item = getCatalogItem("badge")
   if (!item) return null
@@ -49,7 +42,6 @@ export default function BadgePage() {
           titles.
         </DocsProse>
         <BadgeDemo />
-        <CodeBlock>{usageSample}</CodeBlock>
       </DocsSection>
       <DocsSection id="variants" title="Variants">
         <DocsSubsection id="color" title="Color">

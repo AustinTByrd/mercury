@@ -1,8 +1,7 @@
 import type { Metadata } from "next"
 import Link from "next/link"
 
-import { DatePickerDemo } from "@/app/demos/date-picker-docs"
-import { CodeBlock } from "@/components/site/code-block"
+import { CalendarDemo, DatePickerDemo } from "@/app/demos/date-picker-docs"
 import {
   DocsArticle,
   DocsProse,
@@ -24,16 +23,6 @@ const toc = [
   { id: "api", title: "API" },
 ]
 
-const usageSample = `import { DatePicker } from "@/components/ui/date-picker"
-
-const [date, setDate] = useState<Date>()
-
-<DatePicker value={date} onValueChange={setDate} placeholder="Due date" />`
-
-const calendarSample = `import { Calendar } from "@/components/ui/date-picker"
-
-<Calendar value={date} onValueChange={setDate} />`
-
 export default function DatePickerPage() {
   const item = getCatalogItem("date-picker")
   if (!item) return null
@@ -49,7 +38,6 @@ export default function DatePickerPage() {
           dependency.
         </DocsProse>
         <DatePickerDemo />
-        <CodeBlock>{usageSample}</CodeBlock>
       </DocsSection>
       <DocsSection id="calendar" title="Calendar alone">
         <DocsProse>
@@ -57,7 +45,7 @@ export default function DatePickerPage() {
           you need. Chevron buttons change month; today gets a hairline border
           and the selected day fills with primary.
         </DocsProse>
-        <CodeBlock>{calendarSample}</CodeBlock>
+        <CalendarDemo />
       </DocsSection>
       <DocsSection id="api" title="API">
         <DocsTable

@@ -5,6 +5,7 @@ import * as React from "react"
 import { ArrowUpTrayIcon, DocumentIcon } from "@heroicons/react/16/solid"
 
 import { Button } from "@/components/ui/button"
+import { emitSound } from "@/lib/theme"
 import { cn } from "@/lib/utils"
 
 type FileUploadProps = Omit<
@@ -38,6 +39,7 @@ function FileUpload({
   const current = value === undefined ? files : value
 
   const assign = (next: FileList | null) => {
+    if (next && next.length > 0) emitSound("select", { emphasis: "subtle" })
     if (value === undefined) setFiles(next)
     onValueChange?.(next)
   }

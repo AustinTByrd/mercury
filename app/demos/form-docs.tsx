@@ -4,6 +4,7 @@ import * as React from "react"
 import { EnvelopeIcon } from "@heroicons/react/16/solid"
 import { z } from "zod"
 
+import { PlaygroundFigure, PlaygroundStage } from "@/components/site/playground"
 import { Checkbox } from "@/components/ui/checkbox"
 import {
   Form,
@@ -14,7 +15,28 @@ import {
   FormTextarea,
   useMercuryForm,
 } from "@/components/ui/form"
-import { Elevated } from "@/lib/elevated"
+
+const FORM_CODE = `const schema = z.object({
+  email: z.string().email("Enter a valid email."),
+})
+
+const form = useMercuryForm(schema, {
+  defaultValues: { email: "" },
+})
+
+<Form
+  form={form}
+  onSubmit={async (values) => {
+    const error = await save(values)
+    if (error) {
+      form.setError("root", { message: error })
+    }
+  }}
+>
+  <FormInput label="Email" name="email" type="email" />
+  <FormRootError />
+  <FormSubmit>Save</FormSubmit>
+</Form>`
 
 const schema = z
   .object({
@@ -52,43 +74,45 @@ export function FormDemo() {
   }
 
   return (
-    <Elevated className="p-6" offset={2} shadowLevel={2}>
-      <Form form={form} onSubmit={onSubmit}>
-        <FormInput autoComplete="name" label="Name" name="name" />
-        <FormInput
-          autoComplete="email"
-          description="Use a @taken.test address to see a root error."
-          inputMode="email"
-          label="Email"
-          name="email"
-          placeholder="you@example.com"
-          start={<EnvelopeIcon />}
-          type="email"
-        />
-        <FormTextarea
-          description="Delivery details or a gift message."
-          label="Note"
-          maxLength={200}
-          name="note"
-          count="characters"
-        />
-        <FormField label="Email me about this order" name="agree" orientation="horizontal">
-          {(field, _invalid, control) => (
-            <Checkbox
-              {...control}
-              checked={field.value}
-              name={field.name}
-              onBlur={field.onBlur}
-              onCheckedChange={field.onChange}
-            />
-          )}
-        </FormField>
-        <FormRootError />
-        <FormSubmit>Save order</FormSubmit>
-        {saved ? (
-          <p className="text-sm text-muted-foreground">Order saved.</p>
-        ) : null}
-      </Form>
-    </Elevated>
+    <PlaygroundFigure code={FORM_CODE}>
+      <PlaygroundStage className="block p-6">
+        <Form form={form} onSubmit={onSubmit}>
+          <FormInput autoComplete="name" label="Name" name="name" />
+          <FormInput
+            autoComplete="email"
+            description="Use a @taken.test address to see a root error."
+            inputMode="email"
+            label="Email"
+            name="email"
+            placeholder="you@example.com"
+            start={<EnvelopeIcon />}
+            type="email"
+          />
+          <FormTextarea
+            description="Delivery details or a gift message."
+            label="Note"
+            maxLength={200}
+            name="note"
+            count="characters"
+          />
+          <FormField label="Email me about this order" name="agree" orientation="horizontal">
+            {(field, _invalid, control) => (
+              <Checkbox
+                {...control}
+                checked={field.value}
+                name={field.name}
+                onBlur={field.onBlur}
+                onCheckedChange={field.onChange}
+              />
+            )}
+          </FormField>
+          <FormRootError />
+          <FormSubmit>Save order</FormSubmit>
+          {saved ? (
+            <p className="text-sm text-muted-foreground">Order saved.</p>
+          ) : null}
+        </Form>
+      </PlaygroundStage>
+    </PlaygroundFigure>
   )
 }

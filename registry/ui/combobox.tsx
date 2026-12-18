@@ -12,9 +12,38 @@ import {
 } from "@/lib/smooth-corners"
 import { SURFACE_OFFSET, SURFACE_SHADOW_LEVEL, surfaceClasses } from "@/lib/surface-classes"
 import { SurfaceProvider } from "@/lib/surface-context"
+import { emitSound } from "@/lib/theme"
 import { CheckIcon, ChevronDownIcon } from "@heroicons/react/16/solid"
 
-const Combobox = ComboboxPrimitive.Root
+function Combobox<Value, Multiple extends boolean | undefined = false>({
+  onOpenChange,
+  onValueChange,
+  ...props
+}: ComboboxPrimitive.Root.Props<Value, Multiple>) {
+  const pickedRef = React.useRef(false)
+
+  return (
+    <ComboboxPrimitive.Root
+      onOpenChange={(open, details) => {
+        if (open) {
+          pickedRef.current = false
+          emitSound("open", { emphasis: "subtle" })
+        } else if (pickedRef.current) {
+          pickedRef.current = false
+        } else {
+          emitSound("close", { emphasis: "subtle" })
+        }
+        onOpenChange?.(open, details)
+      }}
+      onValueChange={(value, details) => {
+        pickedRef.current = true
+        emitSound("select", { emphasis: "subtle" })
+        onValueChange?.(value, details)
+      }}
+      {...props}
+    />
+  )
+}
 
 function ComboboxValue({
   className,
@@ -73,6 +102,7 @@ function ComboboxTrigger({
     <ComboboxPrimitive.Trigger
       ref={forwardedRef}
       data-slot="combobox-trigger"
+      data-sound="off"
       className={cn(
         "inline-flex size-8 shrink-0 cursor-default items-center justify-center rounded-xs text-muted-foreground outline-none select-none hover:text-foreground focus-visible:text-foreground focus-visible:bg-hover in-data-[focus-style=ring]:focus-visible:bg-transparent in-data-[focus-style=ring]:focus-visible:ring-2 in-data-[focus-style=ring]:focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50",
         className,

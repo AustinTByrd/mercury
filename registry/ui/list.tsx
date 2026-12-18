@@ -94,6 +94,8 @@ function ListItem({
           </>
         ),
         "data-fluid-hover-item": "",
+        "data-ruido": "select",
+        "data-ruido-emphasis": "subtle",
         "data-slot": "list-item",
       } as React.ComponentProps<"a">,
       props,

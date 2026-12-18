@@ -18,14 +18,30 @@ import {
   surfaceClasses,
 } from "@/lib/surface-classes"
 import { SurfaceProvider } from "@/lib/surface-context"
+import { emitSound } from "@/lib/theme"
 import { XMarkIcon } from "@heroicons/react/16/solid"
 
-function Dialog({ ...props }: DialogPrimitive.Root.Props) {
-  return <DialogPrimitive.Root data-slot="dialog" {...props} />
+function Dialog({ onOpenChange, ...props }: DialogPrimitive.Root.Props) {
+  return (
+    <DialogPrimitive.Root
+      data-slot="dialog"
+      onOpenChange={(open, details) => {
+        emitSound(open ? "open" : "close")
+        onOpenChange?.(open, details)
+      }}
+      {...props}
+    />
+  )
 }
 
 function DialogTrigger({ ...props }: DialogPrimitive.Trigger.Props) {
-  return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />
+  return (
+    <DialogPrimitive.Trigger
+      data-slot="dialog-trigger"
+      data-sound="off"
+      {...props}
+    />
+  )
 }
 
 function DialogPortal({ className, ...props }: DialogPrimitive.Portal.Props) {
@@ -39,7 +55,13 @@ function DialogPortal({ className, ...props }: DialogPrimitive.Portal.Props) {
 }
 
 function DialogClose({ ...props }: DialogPrimitive.Close.Props) {
-  return <DialogPrimitive.Close data-slot="dialog-close" {...props} />
+  return (
+    <DialogPrimitive.Close
+      data-slot="dialog-close"
+      data-sound="off"
+      {...props}
+    />
+  )
 }
 
 function DialogOverlay({
@@ -100,11 +122,13 @@ function DialogContent({
             {showCloseButton && (
               <DialogPrimitive.Close
                 data-slot="dialog-close"
+                data-sound="off"
                 render={
                   <Button
                     variant="ghost"
                     className="absolute top-2 right-2"
                     size="icon-sm"
+                    sound={false}
                   />
                 }
               >
@@ -148,7 +172,12 @@ function DialogFooter({
     >
       {children}
       {showCloseButton && (
-        <DialogPrimitive.Close render={<Button />}>Close</DialogPrimitive.Close>
+        <DialogPrimitive.Close
+          data-sound="off"
+          render={<Button sound={false} />}
+        >
+          Close
+        </DialogPrimitive.Close>
       )}
     </div>
   )

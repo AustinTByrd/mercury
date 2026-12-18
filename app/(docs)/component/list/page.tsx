@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 
 import { ListDemo } from "@/app/demos/fluid-hover-docs"
-import { CodeBlock } from "@/components/site/code-block"
 import {
   DocsArticle,
   DocsProse,
@@ -23,22 +22,6 @@ const toc = [
   { id: "api", title: "API" },
 ]
 
-const usageSample = `import Link from "next/link"
-import { List, ListItem } from "@/components/ui/list"
-
-<List label="Open roles">
-  {roles.map((role) => (
-    <ListItem href={role.url} key={role.url} meta={role.team} target="_blank">
-      {role.title}
-    </ListItem>
-  ))}
-</List>
-
-// An internal route keeps Next Link prefetching:
-<ListItem meta="Legal" render={<Link href="/careers/counsel" />}>
-  Commercial Counsel
-</ListItem>`
-
 export default function ListPage() {
   const item = getCatalogItem("list")
   if (!item) return null
@@ -51,7 +34,6 @@ export default function ListPage() {
           The fill follows the pointer.
         </DocsProse>
         <ListDemo />
-        <CodeBlock>{usageSample}</CodeBlock>
       </DocsSection>
       <DocsSection id="anatomy" title="Anatomy">
         <DocsTable

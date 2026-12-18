@@ -24,6 +24,7 @@ import {
   surfaceClasses,
 } from "@/lib/surface-classes"
 import { SurfaceProvider } from "@/lib/surface-context"
+import { emitSound } from "@/lib/theme"
 import { XMarkIcon } from "@heroicons/react/16/solid"
 
 type SheetSide = "top" | "right" | "bottom" | "left"
@@ -45,6 +46,7 @@ function rubberBand(overflow: number, maxOverdrag: number) {
 
 function Sheet({
   actionsRef: externalActionsRef,
+  onOpenChange,
   ...props
 }: SheetPrimitive.Root.Props) {
   const internalActionsRef = React.useRef<SheetPrimitive.Root.Actions>({
@@ -64,6 +66,10 @@ function Sheet({
       <SheetPrimitive.Root
         data-slot="sheet"
         actionsRef={actionsRef}
+        onOpenChange={(open, details) => {
+          emitSound(open ? "open" : "close")
+          onOpenChange?.(open, details)
+        }}
         {...props}
       />
     </SheetContext.Provider>
@@ -71,11 +77,23 @@ function Sheet({
 }
 
 function SheetTrigger({ ...props }: SheetPrimitive.Trigger.Props) {
-  return <SheetPrimitive.Trigger data-slot="sheet-trigger" {...props} />
+  return (
+    <SheetPrimitive.Trigger
+      data-slot="sheet-trigger"
+      data-sound="off"
+      {...props}
+    />
+  )
 }
 
 function SheetClose({ ...props }: SheetPrimitive.Close.Props) {
-  return <SheetPrimitive.Close data-slot="sheet-close" {...props} />
+  return (
+    <SheetPrimitive.Close
+      data-slot="sheet-close"
+      data-sound="off"
+      {...props}
+    />
+  )
 }
 
 function SheetPortal({ className, ...props }: SheetPrimitive.Portal.Props) {
@@ -585,11 +603,13 @@ function SheetContent({
             {showCloseButton && (
               <SheetPrimitive.Close
                 data-slot="sheet-close"
+                data-sound="off"
                 render={
                   <Button
                     variant="ghost"
                     className="absolute top-3 right-3 z-30"
                     size="icon-sm"
+                    sound={false}
                   />
                 }
               >

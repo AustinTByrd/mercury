@@ -6,6 +6,7 @@ import * as React from "react"
 import { chartTokens } from "@/lib/chart-palette"
 import { SURFACE_BG } from "@/lib/surface-classes"
 import { useSurface } from "@/lib/surface-context"
+import { mediaRing } from "@/lib/theme"
 import { cn } from "@/lib/utils"
 
 export type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl"
@@ -215,6 +216,7 @@ export function Avatar({
           shape === "square"
             ? "rounded-[calc(var(--_avatar-size)_*_0.24)]"
             : "rounded-full",
+          isImageVisible && mediaRing,
           size && AVATAR_SIZE_CLASSES[size],
           className
         )}

@@ -6,6 +6,7 @@ import { Radio as RadioPrimitive } from "@base-ui/react/radio"
 import { RadioGroup as RadioGroupPrimitive } from "@base-ui/react/radio-group"
 import { cn } from "@/lib/utils"
 import { FluidHoverHighlight, useFluidHover } from "@/lib/fluid-hover"
+import { emitSound } from "@/lib/theme"
 
 type FocusOpts = FocusOptions & { focusVisible?: boolean }
 
@@ -277,6 +278,7 @@ function RadioItem({
       ? selectedValue === value
       : (selected ?? selectedIndex === index)
   const handleSelect = () => {
+    if (!isSelected) emitSound("select", { emphasis: "subtle" })
     if (value !== undefined) onValueChange?.(value)
     onSelect?.()
   }

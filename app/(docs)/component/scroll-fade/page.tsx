@@ -29,20 +29,6 @@ const toc = [
   { id: "api", title: "API" },
 ]
 
-const usageSample = `import { ScrollFade } from "@/lib/scroll-fade"
-
-<ScrollFade className="h-52">
-  {rows}
-</ScrollFade>
-
-<ScrollFade blur className="h-52">
-  {rows}
-</ScrollFade>
-
-<ScrollFade axis="x" blur className="flex gap-2">
-  {chips}
-</ScrollFade>`
-
 const classSample = `<div className="h-52 overflow-y-auto scroll-fade-y">
   {rows}
 </div>
@@ -69,7 +55,6 @@ export default function ScrollFadePage() {
           set overflow. Blur is only on <code>ScrollFade</code>.
         </DocsProse>
         <ScrollFadeDemo />
-        <CodeBlock>{usageSample}</CodeBlock>
         <CodeBlock>{classSample}</CodeBlock>
       </DocsSection>
 

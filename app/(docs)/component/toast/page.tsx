@@ -49,15 +49,6 @@ const setupSample = `import { Toaster, ToastProvider } from "@/components/ui/toa
   <Toaster />
 </ToastProvider>`
 
-const usageSample = `import { toast } from "@/components/ui/toast"
-
-toast("Draft saved")
-
-toast.success("Invite sent", {
-  description: "Ada will get an email with a link to join.",
-  action: { label: "Undo", onClick: revokeInvite },
-})`
-
 const hookSample = `import { useToastManager } from "@/components/ui/toast"
 
 const { toasts, add, close } = useToastManager()`
@@ -80,7 +71,6 @@ export default function ToastPage() {
             is on it. Swipe to dismiss.
           </DocsProse>
           <ToastPlaygroundDemo />
-          <CodeBlock>{usageSample}</CodeBlock>
         </DocsSection>
 
         <DocsSection id="variants" title="Variants">

@@ -52,14 +52,6 @@ const setupSample = `import {
   <FeedbackPopHost />
 </FeedbackPopProvider>`
 
-const usageSample = `import { feedbackPop } from "@/components/ui/feedback-pop"
-
-feedbackPop("+1", event)
-
-feedbackPop("Nice", { event, variant: "bounce" })
-
-feedbackPop("Copied", { anchor: buttonEl })`
-
 export default function FeedbackPopPage() {
   const item = getCatalogItem("feedback-pop")
   if (!item) return null
@@ -88,7 +80,6 @@ export default function FeedbackPopPage() {
             surface.
           </DocsProse>
           <FeedbackPopRiseDemo />
-          <CodeBlock>{usageSample}</CodeBlock>
         </DocsSection>
 
         <DocsSection id="variants" title="Variants">

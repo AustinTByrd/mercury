@@ -8,7 +8,7 @@ import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "@/lib/utils"
 import { useElevatedLevel } from "@/lib/elevated"
 import { SURFACE_BG } from "@/lib/surface-classes"
-import { focusRing } from "@/lib/theme"
+import { emitSound, focusRing } from "@/lib/theme"
 
 /** Steps above the substrate, so an unselected toggle matches a default button. */
 const DEFAULT_LIFT = 2
@@ -41,6 +41,7 @@ const toggleButtonVariants = cva(
 function ToggleButton({
   className,
   size = "default",
+  onPressedChange,
   ref: forwardedRef,
   ...props
 }: TogglePrimitive.Props & VariantProps<typeof toggleButtonVariants>) {
@@ -51,6 +52,10 @@ function ToggleButton({
       ref={forwardedRef}
       data-slot="toggle-button"
       className={cn(toggleButtonVariants({ size }), SURFACE_BG[level], className)}
+      onPressedChange={(pressed, details) => {
+        emitSound("toggle")
+        onPressedChange?.(pressed, details)
+      }}
       {...props}
     />
   )

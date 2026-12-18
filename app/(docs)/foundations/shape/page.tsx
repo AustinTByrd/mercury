@@ -11,7 +11,6 @@ import {
   SmoothCornersHookDemo,
   SmoothCornersSizesDemo,
 } from "@/app/demos/smooth-corners-docs"
-import { CodeBlock } from "@/components/site/code-block"
 import {
   DocsArticle,
   DocsProse,
@@ -88,19 +87,6 @@ export default function ShapeFoundationsPage() {
 
           <DocsSubsection id="presets" title="Presets">
             <SmoothCornersSizesDemo />
-            <CodeBlock>{`import { CORNERS, OVERLAY_CORNERS } from "@/lib/smooth-corners"
-
-CORNERS.xs   // 6
-CORNERS.sm   // 8
-CORNERS.md   // 10
-CORNERS.lg   // 12  — menus
-CORNERS.xl   // 14  — dialogs / panels
-CORNERS["2xl"] // 18
-
-OVERLAY_CORNERS.menu    // lg
-OVERLAY_CORNERS.tooltip // sm
-OVERLAY_CORNERS.dialog  // xl
-OVERLAY_CORNERS.panel   // xl`}</CodeBlock>
           </DocsSubsection>
 
           <DocsSubsection id="elevated" title="Elevated">
@@ -109,17 +95,6 @@ OVERLAY_CORNERS.panel   // xl`}</CodeBlock>
               preset key or a full Lisse options object.
             </DocsProse>
             <SmoothCornersElevatedDemo />
-            <CodeBlock>{`<Elevated offset={2} shadowLevel={3}>
-  Menu
-</Elevated>
-
-<Elevated offset={4} corners="lg">
-  Tighter panel
-</Elevated>
-
-<Elevated offset={4} corners={{ radius: 24 }}>
-  Custom radius (still squircle / smoothing 1)
-</Elevated>`}</CodeBlock>
           </DocsSubsection>
 
           <DocsSubsection id="hook" title="useCornerRef">
@@ -130,10 +105,6 @@ OVERLAY_CORNERS.panel   // xl`}</CodeBlock>
               <code>edgeCorners(side)</code> so only the free edge is rounded.
             </DocsProse>
             <SmoothCornersHookDemo />
-            <CodeBlock>{`const ref = useCornerRef("xl")
-
-return <div ref={ref} className="bg-surface-3 shadow-surface-4">…</div>`}</CodeBlock>
-            <CodeBlock>{`const ref = useCornerRef(edgeCorners("right"))`}</CodeBlock>
           </DocsSubsection>
         </div>
       </DocsSection>
@@ -146,13 +117,6 @@ return <div ref={ref} className="bg-surface-3 shadow-surface-4">…</div>`}</Cod
           is <code>ring-3 ring-ring/50</code> with <code>border-ring</code>.
         </DocsProse>
         <FoundationsFocus />
-        <CodeBlock>{`<MercuryProvider focusStyle="match-hover">
-  {/* default: focus looks like hover */}
-</MercuryProvider>
-
-<MercuryProvider focusStyle="ring">
-  {/* classic keyboard ring */}
-</MercuryProvider>`}</CodeBlock>
       </DocsSection>
     </DocsArticle>
   )

@@ -4,6 +4,7 @@
 import * as React from "react"
 import { Switch as SwitchPrimitive } from "@base-ui/react/switch"
 import { useFocusStyle } from "@/lib/focus-context"
+import { emitSound } from "@/lib/theme"
 import { cn } from "@/lib/utils"
 
 const TRACK_WIDTH = 34
@@ -106,6 +107,11 @@ function Switch({
     setThumbX(Math.max(THUMB_OFFSET, Math.min(max, next)))
   }, [])
 
+  const triggerToggle = React.useCallback(() => {
+    emitSound("toggle")
+    onToggle()
+  }, [onToggle])
+
   const handlePointerUp = React.useCallback(() => {
     if (!pointerStart.current) return
     setPressed(false)
@@ -117,7 +123,7 @@ function Switch({
       const midpoint = (THUMB_OFFSET + max) / 2
       const shouldBeOn = thumbXRef.current > midpoint
       if (shouldBeOn !== checked) {
-        onToggle()
+        triggerToggle()
       } else {
         setThumbX(checked ? THUMB_OFFSET + THUMB_TRAVEL : THUMB_OFFSET)
       }
@@ -126,7 +132,7 @@ function Switch({
       })
     }
     pointerStart.current = null
-  }, [checked, onToggle])
+  }, [checked, triggerToggle])
 
   const handlePointerCancel = React.useCallback(() => {
     if (!pointerStart.current) return
@@ -148,7 +154,7 @@ function Switch({
       data-slot="switch"
       onClick={() => {
         if (disabled || didDrag.current) return
-        onToggle()
+        triggerToggle()
       }}
       onPointerCancel={handlePointerCancel}
       onPointerDown={handlePointerDown}
@@ -180,7 +186,7 @@ function Switch({
         onBlur={() => setKeyboardFocused(false)}
         onCheckedChange={() => {
           if (didDrag.current) return
-          onToggle()
+          triggerToggle()
         }}
         onClick={(event) => event.stopPropagation()}
         onFocus={(event) => {

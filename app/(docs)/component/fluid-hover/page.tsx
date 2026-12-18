@@ -1,7 +1,6 @@
 import type { Metadata } from "next"
 
 import { FluidHoverDemo } from "@/app/demos/fluid-hover-docs"
-import { CodeBlock } from "@/components/site/code-block"
 import {
   DocsArticle,
   DocsProse,
@@ -24,27 +23,6 @@ const toc = [
   { id: "api", title: "API" },
 ]
 
-const usageSample = `import { FluidHoverHighlight, useFluidHover } from "@/lib/fluid-hover"
-
-function Actions() {
-  const hover = useFluidHover<HTMLDivElement>({ nearest: true })
-
-  return (
-    <div ref={hover.ref} className="relative isolate flex flex-col gap-1 p-1" {...hover.handlers}>
-      <FluidHoverHighlight hover={hover} />
-      {actions.map((action) => (
-        <button
-          data-fluid-hover-item=""
-          className="h-8 rounded-md px-2 text-muted-foreground data-fluid-hover-active:text-foreground"
-          key={action}
-        >
-          {action}
-        </button>
-      ))}
-    </div>
-  )
-}`
-
 export default function FluidHoverPage() {
   const item = getCatalogItem("fluid-hover")
   if (!item) return null
@@ -53,7 +31,6 @@ export default function FluidHoverPage() {
     <DocsArticle install={installCommand(item.slug)} lede={item.description} title={item.title} toc={toc}>
       <DocsSection id="anatomy" title="Anatomy">
         <FluidHoverDemo />
-        <CodeBlock>{usageSample}</CodeBlock>
       </DocsSection>
       <DocsSection id="behavior" title="Behavior">
         <DocsTable

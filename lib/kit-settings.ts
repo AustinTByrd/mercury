@@ -8,6 +8,7 @@ export const kitSizes = ["default", "compact"] as const
 export const kitIcons = ["heroicons", "lucide"] as const
 export const kitHovers = ["fluid", "instant"] as const
 export const kitFocusStyles = ["match-hover", "ring"] as const
+export const kitSounds = ["glass", "wood", "synth", "off"] as const
 export const kitPrimitives = ["base-ui"] as const
 
 export type KitTheme = (typeof kitThemes)[number]
@@ -18,6 +19,7 @@ export type KitSize = (typeof kitSizes)[number]
 export type KitIcons = (typeof kitIcons)[number]
 export type KitHover = (typeof kitHovers)[number]
 export type KitFocusStyle = (typeof kitFocusStyles)[number]
+export type KitSound = (typeof kitSounds)[number]
 export type KitPrimitive = (typeof kitPrimitives)[number]
 
 export type KitSettings = {
@@ -29,6 +31,7 @@ export type KitSettings = {
   icons: KitIcons
   hover: KitHover
   focusStyle: KitFocusStyle
+  sound: KitSound
   primitive: KitPrimitive
 }
 
@@ -41,6 +44,7 @@ export const KIT_DEFAULTS: KitSettings = {
   icons: "heroicons",
   hover: "fluid",
   focusStyle: "match-hover",
+  sound: "glass",
   primitive: "base-ui",
 }
 
@@ -92,6 +96,10 @@ export const kitOptionMeta = {
   focusStyle: {
     label: "Focus",
     labels: { "match-hover": "Match hover", ring: "Ring" },
+  },
+  sound: {
+    label: "Sound",
+    labels: { glass: "Glass", wood: "Wood", synth: "Synth", off: "Off" },
   },
   primitive: {
     label: "Primitive",
@@ -151,6 +159,9 @@ export function settingsSummary(settings: KitSettings) {
     kitOptionMeta.headingFont.labels[settings.headingFont],
     `${kitOptionMeta.hover.labels[settings.hover].toLowerCase()} hover`,
     `${kitOptionMeta.focusStyle.labels[settings.focusStyle].toLowerCase()} focus`,
+    settings.sound === "off"
+      ? "sound off"
+      : `${kitOptionMeta.sound.labels[settings.sound].toLowerCase()} sound (a la carte)`,
   ].join(", ")
 }
 
@@ -177,6 +188,10 @@ export function buildInstallPrompt(settings: KitSettings) {
     settings.focusStyle === "match-hover"
       ? "match-hover (keyboard focus reuses the hover wash; no ring)"
       : "classic focus ring (opt-out from match-hover)"
+  const soundNote =
+    settings.sound === "off"
+      ? "Sound: omitted (do not install @mercury/sound)."
+      : `Sound (optional, a la carte): if the app wants interaction sounds, add @mercury/sound and wrap with <SoundProvider defaultEnabled={false} defaultTheme="${settings.sound}" storageKey="app-sound"> plus a user mute control — keep defaultEnabled={false} in consumer apps.`
   const themeDefault =
     settings.theme === "system"
       ? "system"
@@ -197,6 +212,7 @@ What it sets up:
 - components/providers.tsx wraps MercuryProvider and ToastProvider/Toaster: theme mode (default ${themeDefault}), size="${settings.size}", shape="${kitRadiusToShape[settings.radius]}", focusStyle="${settings.focusStyle}", and SurfaceProvider. Change a value there and every component follows.
 - Accent is ${accent.label} (${accent.light} light / ${accent.dark} dark): set --primary, --ring, and related emphasis tokens so focus rings (when opted in) and accented details read it.
 - Control size step: ${settings.size}. Icons: ${icons}. Hover: ${hover}. Focus: ${focusStyle}.
+- ${soundNote}
 - app/page.tsx: an AppShell (sidebar and top bar) around a home screen to replace.
 - components.json registers @mercury, so a later add is short: npx shadcn@latest add @mercury/<name>
 - Upstream shadcn helpers used by Form/Sidebar (not @mercury/*): field, label, spinner, separator.
@@ -227,6 +243,8 @@ export function parseKitSettings(value: unknown): KitSettings | null {
   if (kitHovers.includes(raw.hover as KitHover)) next.hover = raw.hover as KitHover
   if (kitFocusStyles.includes(raw.focusStyle as KitFocusStyle))
     next.focusStyle = raw.focusStyle as KitFocusStyle
+  if (kitSounds.includes(raw.sound as KitSound))
+    next.sound = raw.sound as KitSound
   if (kitPrimitives.includes(raw.primitive as KitPrimitive))
     next.primitive = raw.primitive as KitPrimitive
   return next

@@ -14,6 +14,7 @@ import { cn } from "cn"
 
 import { Button } from "@/components/ui/button"
 import { SurfaceProvider } from "@/lib/surface-context"
+import { emitSound, mediaRing } from "@/lib/theme"
 
 /** One image in a `LightboxGallery`. Pass the real pixel size so the morph target is sized before the image loads. */
 type LightboxGalleryItem = {
@@ -36,8 +37,19 @@ const chromeClassName =
 const controlClassName =
   "data-disabled:pointer-events-none data-disabled:opacity-50"
 
-function Lightbox(props: LightboxPrimitive.LightboxRootProps) {
-  return <LightboxPrimitive.Root {...props} />
+function Lightbox({
+  onOpenChange,
+  ...props
+}: LightboxPrimitive.LightboxRootProps) {
+  return (
+    <LightboxPrimitive.Root
+      onOpenChange={(open) => {
+        emitSound(open ? "open" : "close")
+        onOpenChange?.(open)
+      }}
+      {...props}
+    />
+  )
 }
 
 function LightboxTrigger({
@@ -47,8 +59,10 @@ function LightboxTrigger({
   return (
     <LightboxPrimitive.Trigger
       data-slot="lightbox-trigger"
+      data-sound="off"
       className={cn(
         "relative block cursor-zoom-in overflow-hidden rounded-lg outline-none focus-visible:opacity-100 in-data-[focus-style=ring]:focus-visible:ring-3 in-data-[focus-style=ring]:focus-visible:ring-ring/50 [&_img]:size-full [&_img]:object-cover",
+        mediaRing,
         className
       )}
       {...props}
@@ -152,7 +166,7 @@ function LightboxMedia({
     <LightboxPrimitive.Media
       data-slot="lightbox-media"
       className={cn(
-        "overflow-hidden after:pointer-events-none after:absolute after:inset-0 after:z-10 after:rounded-[inherit] md:rounded-lg md:after:shadow-[inset_0_0_0_0.5px_hsl(0_0%_0%/10%)] dark:md:after:shadow-[inset_0_0_0_0.5px_hsl(0_0%_100%/12%)] [&_img]:select-none",
+        "overflow-hidden after:pointer-events-none after:absolute after:inset-0 after:z-10 after:rounded-[inherit] md:rounded-lg md:after:shadow-[inset_0_0_0_1px_var(--media-border)] [&_img]:select-none",
         className
       )}
       {...props}
