@@ -22,7 +22,7 @@ export default function Home() {
         `npx shadcn@latest create -n my-app -t next ${starterUrl()}`,
         `npx shadcn@latest add ${setupUrl()} --overwrite`,
       ]}
-      lede="Install from the prompt above. Make them yours in the right panel rewrites it."
+      lede="Install with the commands below, or open Customize on the right to copy a tailored agent prompt."
       title="Quick start"
       toc={toc}
     >

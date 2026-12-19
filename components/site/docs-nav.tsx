@@ -39,6 +39,7 @@ import {
   fluidHoverTargetHasFill,
   useFluidHover,
 } from "@/lib/fluid-hover"
+import { useHold } from "@/lib/sound"
 
 const CONTACT_EMAIL = "austinbyrd10@gmail.com"
 
@@ -142,18 +143,21 @@ function DocsMarkLink({ onNavigate }: { onNavigate: () => void }) {
   const [useSprite, setUseSprite] = React.useState(false)
   const hoveringRef = React.useRef(false)
   const intervalRef = React.useRef<number | null>(null)
+  const hold = useHold("loading")
 
   const stopCycling = React.useCallback(() => {
     hoveringRef.current = false
+    hold.release()
     if (intervalRef.current !== null) {
       window.clearInterval(intervalRef.current)
       intervalRef.current = null
     }
-  }, [])
+  }, [hold])
 
   const startCycling = React.useCallback(() => {
     if (hoveringRef.current) return
     hoveringRef.current = true
+    hold.start()
 
     const begin = () => {
       if (!hoveringRef.current || intervalRef.current !== null) return
@@ -169,9 +173,20 @@ function DocsMarkLink({ onNavigate }: { onNavigate: () => void }) {
     } else {
       void preloadMercurySprite().then(begin)
     }
-  }, [])
+  }, [hold])
 
-  React.useEffect(() => stopCycling, [stopCycling])
+  React.useEffect(() => {
+    const onVisibility = () => {
+      if (document.hidden) stopCycling()
+    }
+    window.addEventListener("blur", stopCycling)
+    document.addEventListener("visibilitychange", onVisibility)
+    return () => {
+      window.removeEventListener("blur", stopCycling)
+      document.removeEventListener("visibilitychange", onVisibility)
+      stopCycling()
+    }
+  }, [stopCycling])
 
   const col = frame % MARK_COLS
   const row = Math.floor(frame / MARK_COLS)
