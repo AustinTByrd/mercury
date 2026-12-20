@@ -2,19 +2,29 @@
 "use client"
 
 import * as React from "react"
+import type { CSSProperties } from "react"
 
-import { chartTokens } from "@/lib/chart-palette"
-import { SURFACE_BG } from "@/lib/surface-classes"
-import { useSurface } from "@/lib/surface-context"
+import {
+  chartPalette,
+  chartTokens,
+  isChartColor,
+  type ChartColor,
+} from "@/lib/chart-palette"
 import { mediaRing } from "@/lib/theme"
 import { cn } from "@/lib/utils"
 
 export type AvatarSize = "xs" | "sm" | "md" | "lg" | "xl"
 export type AvatarShape = "circle" | "square"
 export type AvatarStatus = "online" | "offline" | "busy" | "away"
+export type AvatarStatusPosition =
+  | "top-right"
+  | "top-left"
+  | "bottom-right"
+  | "bottom-left"
 export type AvatarLoadingStatus = "idle" | "loading" | "loaded" | "error"
 export type AvatarStackTopmost = "right" | "left"
 export type AvatarStackHover = "none" | "lift" | "expand"
+export type AvatarColor = ChartColor | (string & {})
 
 // Size presets only set `--avatar-size`; every internal dimension derives from it via calc().
 const AVATAR_SIZE_CLASSES: Record<AvatarSize, string> = {
@@ -25,13 +35,37 @@ const AVATAR_SIZE_CLASSES: Record<AvatarSize, string> = {
   xl: "[--avatar-size:3rem]",
 }
 
-// Status dots use the Data Foundations palette (the same one Badge uses), so they
-// stay legible in light and dark without separate colors.
+// Composite every status fill over the page so a photo never shows through,
+// even if a palette token or injected color carries alpha.
+const AVATAR_STATUS_PALETTE_FILLS: Record<ChartColor, string> = {
+  blue: "bg-background [background-image:linear-gradient(var(--bc-blue-edge-hover),var(--bc-blue-edge-hover))]",
+  sand: "bg-background [background-image:linear-gradient(var(--bc-sand-edge-hover),var(--bc-sand-edge-hover))]",
+  terracotta:
+    "bg-background [background-image:linear-gradient(var(--bc-terracotta-edge-hover),var(--bc-terracotta-edge-hover))]",
+  plum: "bg-background [background-image:linear-gradient(var(--bc-plum-edge-hover),var(--bc-plum-edge-hover))]",
+  sage: "bg-background [background-image:linear-gradient(var(--bc-sage-edge-hover),var(--bc-sage-edge-hover))]",
+  amber:
+    "bg-background [background-image:linear-gradient(var(--bc-amber-edge-hover),var(--bc-amber-edge-hover))]",
+}
+
 const AVATAR_STATUS_COLORS: Record<AvatarStatus, string> = {
-  online: "bg-(--bc-sage-edge-hover)",
-  away: "bg-(--bc-amber-edge-hover)",
-  busy: "bg-(--bc-terracotta-edge-hover)",
-  offline: "bg-muted-foreground/60",
+  online: AVATAR_STATUS_PALETTE_FILLS.sage,
+  away: AVATAR_STATUS_PALETTE_FILLS.amber,
+  busy: AVATAR_STATUS_PALETTE_FILLS.terracotta,
+  offline:
+    "bg-background [background-image:linear-gradient(color-mix(in_oklab,var(--muted-foreground)_78%,var(--background)),color-mix(in_oklab,var(--muted-foreground)_78%,var(--background)))]",
+}
+
+const AVATAR_STATUS_POSITIONS: Record<AvatarStatusPosition, string> = {
+  "top-right": "top-0 right-0",
+  "top-left": "top-0 left-0",
+  "bottom-right": "right-0 bottom-0",
+  "bottom-left": "bottom-0 left-0",
+}
+
+const AVATAR_STATUS_SHAPES: Record<AvatarShape, string> = {
+  circle: "rounded-full",
+  square: "rounded-[calc(var(--_avatar-size)_*_0.08)]",
 }
 
 const AVATAR_STATUS_LABELS: Record<AvatarStatus, string> = {
@@ -41,16 +75,41 @@ const AVATAR_STATUS_LABELS: Record<AvatarStatus, string> = {
   offline: "Offline",
 }
 
-// Fallbacks sit on an opaque surface fill with a neutral wash on top. A translucent
-// token like --muted would let overlapped neighbours show through each other.
-const FALLBACK_WASH =
-  "relative before:pointer-events-none before:absolute before:inset-0 before:rounded-[inherit] before:bg-[color-mix(in_oklab,var(--foreground)_8%,transparent)]"
+// Opaque fills so stacked neighbours never show through. Dark palette tokens are
+// translucent, so dark mode mixes the solid edge-hover hue over the page.
+const AVATAR_PALETTE_VARS: Record<ChartColor, string> = {
+  blue: "[--avatar-fill:var(--bc-blue)] [--avatar-ink:var(--bc-blue-text)] dark:[--avatar-fill:color-mix(in_oklab,var(--bc-blue-edge-hover)_46%,var(--background))]",
+  sand: "[--avatar-fill:var(--bc-sand)] [--avatar-ink:var(--bc-sand-text)] dark:[--avatar-fill:color-mix(in_oklab,var(--bc-sand-edge-hover)_46%,var(--background))]",
+  terracotta:
+    "[--avatar-fill:var(--bc-terracotta)] [--avatar-ink:var(--bc-terracotta-text)] dark:[--avatar-fill:color-mix(in_oklab,var(--bc-terracotta-edge-hover)_46%,var(--background))]",
+  plum: "[--avatar-fill:var(--bc-plum)] [--avatar-ink:var(--bc-plum-text)] dark:[--avatar-fill:color-mix(in_oklab,var(--bc-plum-edge-hover)_46%,var(--background))]",
+  sage: "[--avatar-fill:var(--bc-sage)] [--avatar-ink:var(--bc-sage-text)] dark:[--avatar-fill:color-mix(in_oklab,var(--bc-sage-edge-hover)_46%,var(--background))]",
+  amber:
+    "[--avatar-fill:var(--bc-amber)] [--avatar-ink:var(--bc-amber-text)] dark:[--avatar-fill:color-mix(in_oklab,var(--bc-amber-edge-hover)_46%,var(--background))]",
+}
+
+const AVATAR_NEUTRAL_VARS =
+  "[--avatar-fill:color-mix(in_oklab,var(--foreground)_11%,var(--background))] [--avatar-ink:var(--muted-foreground)]"
+
+// Inner lighting from the top lip, a soft floor shade, and a hairline rim.
+// Type scales with size, a little larger at xs so a single letter still reads.
+const AVATAR_FALLBACK_LOOK = cn(
+  "relative isolate overflow-hidden bg-(--avatar-fill) text-(--avatar-ink)",
+  "bg-[linear-gradient(180deg,color-mix(in_oklab,var(--avatar-fill),white_26%)_0%,var(--avatar-fill)_48%,color-mix(in_oklab,var(--avatar-fill),black_11%)_100%)]",
+  "shadow-[inset_0_1px_0_0_rgb(255_255_255/0.58),inset_0_-1px_1.5px_0_rgb(0_0_0/0.12),inset_0_0_0_1px_rgb(0_0_0/0.05),0_1px_1px_rgb(0_0_0/0.05),0_4px_10px_-3px_color-mix(in_oklab,var(--avatar-ink)_28%,transparent)]",
+  "dark:bg-[linear-gradient(180deg,color-mix(in_oklab,var(--avatar-fill),white_14%)_0%,var(--avatar-fill)_50%,color-mix(in_oklab,var(--avatar-fill),black_18%)_100%)]",
+  "dark:shadow-[inset_0_1px_0_0_rgb(255_255_255/0.16),inset_0_-1px_1.5px_0_rgb(0_0_0/0.35),inset_0_0_0_1px_rgb(255_255_255/0.06),0_1px_1px_rgb(0_0_0/0.28),0_4px_10px_-3px_rgb(0_0_0/0.4)]"
+)
+
+const AVATAR_TYPE =
+  "text-[calc(3px_+_var(--_avatar-size)_*_0.3)] leading-none font-semibold tracking-[-0.03em]"
 
 type AvatarContextValue = {
   imageStatus: AvatarLoadingStatus
   setImageStatus: (status: AvatarLoadingStatus) => void
   hasAccessibleLabel: boolean
   registerImageAlt: (alt: string | undefined) => void
+  color?: AvatarColor
 }
 
 const AvatarContext = React.createContext<AvatarContextValue | null>(null)
@@ -59,16 +118,42 @@ function useAvatarContext() {
   return React.useContext(AvatarContext)
 }
 
-function isComponentType(
-  value: unknown
-): value is React.ComponentType<{ className?: string }> {
-  return (
-    typeof value === "function" ||
-    (typeof value === "object" &&
-      value !== null &&
-      "$$typeof" in value &&
-      !React.isValidElement(value))
-  )
+function hashSeed(value: string) {
+  let hash = 2166136261
+  for (let i = 0; i < value.length; i++) {
+    hash ^= value.charCodeAt(i)
+    hash = Math.imul(hash, 16777619)
+  }
+  return hash >>> 0
+}
+
+export function avatarColorFromSeed(seed: string): ChartColor {
+  return chartPalette[hashSeed(seed) % chartPalette.length]
+}
+
+function resolveAvatarColor(
+  color: AvatarColor | undefined,
+  seed: string | undefined
+): AvatarColor | undefined {
+  if (color) return color
+  if (seed) return avatarColorFromSeed(seed)
+  return undefined
+}
+
+function avatarColorClass(color: AvatarColor | undefined) {
+  if (!color) return AVATAR_NEUTRAL_VARS
+  if (isChartColor(color)) return AVATAR_PALETTE_VARS[color]
+  return AVATAR_NEUTRAL_VARS
+}
+
+function avatarCustomColorStyle(
+  color: AvatarColor | undefined
+): CSSProperties | undefined {
+  if (!color || isChartColor(color)) return undefined
+  return {
+    "--avatar-fill": `color-mix(in oklab, ${color} 62%, white)`,
+    "--avatar-ink": `color-mix(in oklab, ${color} 55%, black)`,
+  } as CSSProperties
 }
 
 export function getAvatarInitials(name: string): string {
@@ -78,34 +163,67 @@ export function getAvatarInitials(name: string): string {
   return `${parts[0][0]}${parts[parts.length - 1][0]}`.toUpperCase()
 }
 
-function DefaultAvatarIcon({ className }: { className?: string }) {
+function AvatarInitials({ value }: { value: string }) {
+  const chars = Array.from(value)
+  if (chars.length !== 2) return value
   return (
-    <svg
-      aria-hidden="true"
-      className={className}
-      fill="none"
-      stroke="currentColor"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      strokeWidth={1.75}
-      viewBox="0 0 24 24"
-    >
-      <circle cx="12" cy="8.5" r="4" />
-      <path d="M5 20a7 7 0 0 1 14 0" />
-    </svg>
+    <>
+      <span>{chars[0]}</span>
+      {/* Below 26px a pair of letters crowds the circle, so only the first shows. */}
+      <span className="@max-[1.624rem]/avatar:hidden">{chars[1]}</span>
+    </>
   )
+}
+
+function renderFallbackContent(children: React.ReactNode) {
+  if (typeof children === "string" || typeof children === "number") {
+    return <AvatarInitials value={String(children)} />
+  }
+  return null
+}
+
+function avatarLetters(
+  fallback: string | undefined,
+  name: string | undefined,
+  alt: string | undefined
+) {
+  const explicit = fallback?.trim()
+  if (explicit) return explicit
+  if (name) {
+    const initials = getAvatarInitials(name)
+    if (initials) return initials
+  }
+  if (alt) {
+    const initials = getAvatarInitials(alt)
+    if (initials) return initials
+  }
+  return ""
 }
 
 export interface AvatarProps extends React.ComponentProps<"span"> {
   src?: string
   alt?: string
   name?: string
-  fallback?: React.ReactNode
-  icon?: React.ComponentType<{ className?: string }> | React.ReactNode
+  /** Letters shown when the image is missing. Defaults to initials from `name`. */
+  fallback?: string
   size?: AvatarSize
   shape?: AvatarShape
   status?: AvatarStatus
   statusLabel?: string
+  /**
+   * A Data Foundations palette name, or any CSS color. Overrides the status
+   * preset fill. Custom colors are composited onto the page so they stay opaque.
+   */
+  statusColor?: AvatarColor
+  /** Corner for the status mark. Defaults to `bottom-right`. */
+  statusPosition?: AvatarStatusPosition
+  /** Shape of the status mark. Defaults to `circle`. */
+  statusShape?: AvatarShape
+  /**
+   * A Data Foundations palette name, or any CSS color. When omitted, a named
+   * avatar hashes onto the palette so the same person keeps the same fill.
+   */
+  color?: AvatarColor
   delayMs?: number
   onLoadingStatusChange?: (status: AvatarLoadingStatus) => void
   imgProps?: Omit<React.ComponentProps<"img">, "src" | "alt">
@@ -116,16 +234,20 @@ export function Avatar({
   alt,
   name,
   fallback,
-  icon,
   size,
   shape = "circle",
   status,
   statusLabel,
+  statusColor,
+  statusPosition = "bottom-right",
+  statusShape = "circle",
+  color,
   delayMs = 0,
   onLoadingStatusChange,
   imgProps,
   children,
   className,
+  style,
   "aria-label": ariaLabel,
   "aria-hidden": ariaHidden,
   role,
@@ -159,6 +281,10 @@ export function Avatar({
   const resolvedStatusLabel = status
     ? (statusLabel ?? AVATAR_STATUS_LABELS[status])
     : undefined
+  const resolvedColor = resolveAvatarColor(
+    color,
+    name ?? alt ?? imageAlt ?? ariaLabel
+  )
 
   const isImageVisible = imageStatus === "loaded"
   const shouldExposeRootImgRole =
@@ -175,36 +301,17 @@ export function Avatar({
       setImageStatus,
       hasAccessibleLabel: Boolean(baseAccessibleLabel) || Boolean(ariaHidden),
       registerImageAlt,
+      color: resolvedColor,
     }),
-    [imageStatus, setImageStatus, baseAccessibleLabel, ariaHidden, registerImageAlt]
+    [
+      imageStatus,
+      setImageStatus,
+      baseAccessibleLabel,
+      ariaHidden,
+      registerImageAlt,
+      resolvedColor,
+    ]
   )
-
-  const renderFallbackNode = () => {
-    if (fallback !== undefined && fallback !== null) {
-      return fallback
-    }
-    if (name) {
-      const initials = getAvatarInitials(name)
-      if (initials) return initials
-    }
-    if (icon) {
-      if (React.isValidElement(icon)) return icon
-      if (isComponentType(icon)) {
-        const IconComponent = icon
-        return (
-          <IconComponent className="size-[calc(var(--_avatar-size)_*_0.48)] shrink-0" />
-        )
-      }
-      return icon
-    }
-    if (alt) {
-      const initials = getAvatarInitials(alt)
-      if (initials) return initials
-    }
-    return (
-      <DefaultAvatarIcon className="size-[calc(var(--_avatar-size)_*_0.48)] shrink-0 text-muted-foreground" />
-    )
-  }
 
   return (
     <AvatarContext.Provider value={contextValue}>
@@ -212,7 +319,10 @@ export function Avatar({
         aria-hidden={ariaHidden}
         aria-label={rootAriaLabel}
         className={cn(
-          "[--_avatar-size:var(--avatar-size,2rem)] relative inline-flex shrink-0 select-none items-center justify-center align-middle size-[var(--_avatar-size)] text-[calc(var(--_avatar-size)_*_0.375)] leading-none font-medium",
+          "@container/avatar [--_avatar-size:var(--avatar-size,2rem)] relative inline-flex shrink-0 select-none items-center justify-center align-middle size-[var(--_avatar-size)]",
+          AVATAR_TYPE,
+          chartTokens,
+          avatarColorClass(resolvedColor),
           shape === "square"
             ? "rounded-[calc(var(--_avatar-size)_*_0.24)]"
             : "rounded-full",
@@ -220,10 +330,12 @@ export function Avatar({
           size && AVATAR_SIZE_CLASSES[size],
           className
         )}
+        data-color={resolvedColor}
         data-shape={shape}
         data-slot="avatar"
         data-status={status}
         role={role ?? (shouldExposeRootImgRole ? "img" : undefined)}
+        style={{ ...avatarCustomColorStyle(resolvedColor), ...style }}
         {...props}
       >
         {isComposable ? (
@@ -238,11 +350,14 @@ export function Avatar({
               />
             ) : null}
             <AvatarFallback delayMs={delayMs}>
-              {renderFallbackNode()}
+              {avatarLetters(fallback, name, alt ?? imageAlt)}
             </AvatarFallback>
             {status ? (
               <AvatarBadge
+                color={statusColor}
                 label={resolvedStatusLabel}
+                position={statusPosition}
+                shape={statusShape}
                 status={status}
               />
             ) : null}
@@ -353,17 +468,20 @@ export function AvatarImage({
 
 export interface AvatarFallbackProps extends React.ComponentProps<"span"> {
   delayMs?: number
+  color?: AvatarColor
 }
 
 export function AvatarFallback({
   delayMs = 0,
+  color,
   children,
   className,
+  style,
   ...props
 }: AvatarFallbackProps) {
   const ctx = useAvatarContext()
-  const level = useSurface()
   const [canRender, setCanRender] = React.useState(delayMs <= 0)
+  const resolvedColor = color ?? ctx?.color
 
   React.useEffect(() => {
     if (
@@ -387,19 +505,21 @@ export function AvatarFallback({
     <span
       aria-hidden={ctx?.hasAccessibleLabel ? true : undefined}
       className={cn(
-        "flex size-full items-center justify-center overflow-hidden rounded-[inherit] text-foreground",
-        SURFACE_BG[level],
-        FALLBACK_WASH,
+        "flex size-full items-center justify-center rounded-[inherit]",
+        chartTokens,
+        avatarColorClass(resolvedColor),
+        AVATAR_FALLBACK_LOOK,
         className
       )}
       data-slot="avatar-fallback"
+      style={{ ...avatarCustomColorStyle(resolvedColor), ...style }}
       {...props}
     >
       <span
-        className="relative inline-flex items-center justify-center leading-none tracking-[-0.02em]"
+        className="relative inline-flex items-center justify-center leading-none"
         data-slot="avatar-fallback-content"
       >
-        {children}
+        {renderFallbackContent(children)}
       </span>
     </span>
   )
@@ -408,29 +528,56 @@ export function AvatarFallback({
 export interface AvatarBadgeProps extends React.ComponentProps<"span"> {
   status?: AvatarStatus
   label?: string
+  color?: AvatarColor
+  position?: AvatarStatusPosition
+  shape?: AvatarShape
+}
+
+function avatarStatusColorStyle(
+  color: AvatarColor | undefined
+): CSSProperties | undefined {
+  if (!color || isChartColor(color)) return undefined
+  return {
+    backgroundColor: "var(--background)",
+    backgroundImage: `linear-gradient(${color}, ${color})`,
+  }
 }
 
 export function AvatarBadge({
   status = "online",
   label,
+  color,
+  position = "bottom-right",
+  shape = "circle",
   className,
+  style,
   ...props
 }: AvatarBadgeProps) {
   const ctx = useAvatarContext()
   const resolvedLabel = label ?? AVATAR_STATUS_LABELS[status]
   const exposeSrText = ctx?.imageStatus === "loaded"
+  const paletteColor = color && isChartColor(color) ? color : undefined
 
   return (
     <span
       aria-hidden={exposeSrText ? undefined : true}
       className={cn(
         chartTokens,
-        "pointer-events-none absolute right-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full size-[calc(var(--_avatar-size)_*_0.28)] ring-[calc(var(--_avatar-size)_*_0.06)] ring-background",
-        AVATAR_STATUS_COLORS[status],
+        "pointer-events-none absolute z-10 inline-flex items-center justify-center size-[calc(var(--_avatar-size)_*_0.28)] ring-[calc(var(--_avatar-size)_*_0.06)] ring-background",
+        AVATAR_STATUS_POSITIONS[position],
+        AVATAR_STATUS_SHAPES[shape],
+        paletteColor
+          ? AVATAR_STATUS_PALETTE_FILLS[paletteColor]
+          : color
+            ? "bg-background"
+            : AVATAR_STATUS_COLORS[status],
         className
       )}
+      data-position={position}
+      data-shape={shape}
       data-slot="avatar-badge"
       data-status={status}
+      style={{ ...avatarStatusColorStyle(color), ...style }}
       {...props}
     >
       {exposeSrText ? <span className="sr-only">{resolvedLabel}</span> : null}
@@ -452,7 +599,6 @@ export function AvatarStackCount({
   role,
   ...props
 }: AvatarStackCountProps) {
-  const level = useSurface()
   const displayContent =
     children !== undefined
       ? children
@@ -466,9 +612,11 @@ export function AvatarStackCount({
     <span
       aria-label={resolvedLabel}
       className={cn(
-        "[--_avatar-size:var(--avatar-size,2rem)] relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden rounded-full align-middle size-[var(--_avatar-size)] text-[calc(var(--_avatar-size)_*_0.34)] leading-none font-medium tabular-nums text-muted-foreground",
-        SURFACE_BG[level],
-        FALLBACK_WASH,
+        "@container/avatar [--_avatar-size:var(--avatar-size,2rem)] relative inline-flex shrink-0 select-none items-center justify-center overflow-hidden rounded-full align-middle size-[var(--_avatar-size)] tabular-nums",
+        AVATAR_TYPE,
+        chartTokens,
+        AVATAR_NEUTRAL_VARS,
+        AVATAR_FALLBACK_LOOK,
         className
       )}
       data-slot="avatar"
@@ -478,7 +626,7 @@ export function AvatarStackCount({
     >
       <span
         aria-hidden={resolvedLabel ? true : undefined}
-        className="relative inline-flex items-center justify-center leading-none tracking-[-0.02em]"
+        className="relative inline-flex items-center justify-center leading-none"
         data-slot="avatar-fallback-content"
       >
         {displayContent}
@@ -500,15 +648,93 @@ const LEFT_TOPMOST_CLASSES = cn(
 )
 
 const HOVER_LIFT_CLASSES = cn(
+  "[--avatar-stack-lift:0px]",
+  "[--avatar-stack-shift:0px]",
+  "motion-safe:transition-[--avatar-stack-lift,--avatar-stack-shift] motion-safe:duration-(--duration-standard) motion-safe:ease-(--ease-standard)",
+  "motion-safe:[&:has(>[data-slot=avatar]:hover)]:[--avatar-stack-lift:calc(var(--_avatar-size)_*_-0.12)]",
+  "motion-safe:data-[lift-held]:[--avatar-stack-lift:calc(var(--_avatar-size)_*_-0.12)]",
+  "data-[lift-phase=shift]:[--avatar-stack-shift:var(--_avatar-overlap)]",
+  "data-[lift-phase=exit]:[--avatar-stack-shift:var(--_avatar-overlap)]",
   "[&>[data-slot=avatar]]:motion-safe:transition-transform [&>[data-slot=avatar]]:motion-safe:duration-(--duration-standard) [&>[data-slot=avatar]]:motion-safe:ease-(--ease-standard)",
   "[&>[data-slot=avatar]_[data-slot=avatar-fallback-content]]:motion-safe:transition-transform [&>[data-slot=avatar]_[data-slot=avatar-fallback-content]]:motion-safe:duration-(--duration-standard) [&>[data-slot=avatar]_[data-slot=avatar-fallback-content]]:motion-safe:ease-(--ease-standard)",
-  "[&>[data-slot=avatar]:hover]:z-10",
+  "data-[lift-phase=under]:[&>[data-slot=avatar][data-lifted]]:z-10",
+  "data-[lift-phase=exit]:[&>[data-slot=avatar][data-lifted]]:z-10",
   "[&>[data-slot=avatar]:hover]:motion-safe:-translate-y-[calc(var(--_avatar-size)_*_0.12)]",
-  "[&>[data-slot=avatar]:not(:last-child):hover]:[mask-image:none]",
-  "[&>[data-slot=avatar]:not(:first-child):hover]:[mask-image:none]",
-  "[&>[data-slot=avatar]:not(:last-child):hover_[data-slot=avatar-fallback-content]]:translate-x-0",
-  "[&>[data-slot=avatar]:not(:first-child):hover_[data-slot=avatar-fallback-content]]:translate-x-0"
+  // The lift moves the lower edge out from under a stationary pointer. Hold
+  // the raise while that pointer is still inside the stack.
+  "data-[lift-held]:[&>[data-slot=avatar][data-lifted]]:motion-safe:-translate-y-[calc(var(--_avatar-size)_*_0.12)]",
+  "[&>[data-slot=avatar]:not(:last-child):is(:hover,[data-lifted])_[data-slot=avatar-fallback-content]]:translate-x-0",
+  "[&>[data-slot=avatar]:not(:first-child):is(:hover,[data-lifted])_[data-slot=avatar-fallback-content]]:translate-x-0",
+  // Covering neighbors slide aside, then tuck back underneath the lifted avatar.
+  "motion-safe:data-[topmost=right]:data-[lift-phase=shift]:[&>[data-slot=avatar][data-lifted]~[data-slot=avatar]]:translate-x-[var(--_avatar-overlap)]",
+  "motion-safe:data-[topmost=right]:data-[lift-phase=exit]:[&>[data-slot=avatar][data-lifted]~[data-slot=avatar]]:translate-x-[var(--_avatar-overlap)]",
+  "motion-safe:data-[topmost=left]:data-[lift-phase=shift]:[&>[data-slot=avatar]:has(~[data-slot=avatar][data-lifted])]:-translate-x-[var(--_avatar-overlap)]",
+  "motion-safe:data-[topmost=left]:data-[lift-phase=exit]:[&>[data-slot=avatar]:has(~[data-slot=avatar][data-lifted])]:-translate-x-[var(--_avatar-overlap)]",
+  // The lifted avatar keeps its cut while the covering neighbor slides. The
+  // hole travels with that neighbor, and its Y cancels the lift so the cut
+  // stays locked to the neighbor that does not rise.
+  "data-[topmost=right]:[&>[data-slot=avatar]:not(:last-child):is(:hover,[data-lifted])]:[mask-image:radial-gradient(circle_at_calc(var(--_avatar-size)_*_1.5_-_var(--_avatar-overlap)_+_var(--avatar-stack-shift))_calc(50%_-_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=right]:[&>[data-slot=avatar]:not(:last-child):is(:hover,[data-lifted])]:[-webkit-mask-image:radial-gradient(circle_at_calc(var(--_avatar-size)_*_1.5_-_var(--_avatar-overlap)_+_var(--avatar-stack-shift))_calc(50%_-_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=left]:[&>[data-slot=avatar]:not(:first-child):is(:hover,[data-lifted])]:[mask-image:radial-gradient(circle_at_calc(var(--_avatar-overlap)_-_var(--_avatar-size)_/_2_-_var(--avatar-stack-shift))_calc(50%_-_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=left]:[&>[data-slot=avatar]:not(:first-child):is(:hover,[data-lifted])]:[-webkit-mask-image:radial-gradient(circle_at_calc(var(--_avatar-overlap)_-_var(--_avatar-size)_/_2_-_var(--avatar-stack-shift))_calc(50%_-_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  // Once the neighbor is aside, keep sliding the hole off the lifted avatar
+  // instead of dropping the mask, then park it clear while that neighbor tucks.
+  "data-[topmost=right]:data-[lift-phase=under]:[&>[data-slot=avatar]:not(:last-child):is(:hover,[data-lifted])]:[mask-image:radial-gradient(circle_at_calc(var(--_avatar-size)_*_1.5_+_var(--_avatar-overlap)_-_var(--avatar-stack-shift))_calc(50%_-_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=right]:data-[lift-phase=exit]:[&>[data-slot=avatar]:not(:last-child):is(:hover,[data-lifted])]:[mask-image:radial-gradient(circle_at_calc(var(--_avatar-size)_*_1.5_+_var(--_avatar-overlap))_calc(50%_-_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=right]:data-[lift-phase=under]:[&>[data-slot=avatar]:not(:last-child):is(:hover,[data-lifted])]:[-webkit-mask-image:radial-gradient(circle_at_calc(var(--_avatar-size)_*_1.5_+_var(--_avatar-overlap)_-_var(--avatar-stack-shift))_calc(50%_-_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=right]:data-[lift-phase=exit]:[&>[data-slot=avatar]:not(:last-child):is(:hover,[data-lifted])]:[-webkit-mask-image:radial-gradient(circle_at_calc(var(--_avatar-size)_*_1.5_+_var(--_avatar-overlap))_calc(50%_-_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=left]:data-[lift-phase=under]:[&>[data-slot=avatar]:not(:first-child):is(:hover,[data-lifted])]:[mask-image:radial-gradient(circle_at_calc(var(--avatar-stack-shift)_-_var(--_avatar-size)_/_2_-_var(--_avatar-overlap))_calc(50%_-_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=left]:data-[lift-phase=exit]:[&>[data-slot=avatar]:not(:first-child):is(:hover,[data-lifted])]:[mask-image:radial-gradient(circle_at_calc((var(--_avatar-size)_/_2_+_var(--_avatar-overlap))_*_-1)_calc(50%_-_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=left]:data-[lift-phase=under]:[&>[data-slot=avatar]:not(:first-child):is(:hover,[data-lifted])]:[-webkit-mask-image:radial-gradient(circle_at_calc(var(--avatar-stack-shift)_-_var(--_avatar-size)_/_2_-_var(--_avatar-overlap))_calc(50%_-_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=left]:data-[lift-phase=exit]:[&>[data-slot=avatar]:not(:first-child):is(:hover,[data-lifted])]:[-webkit-mask-image:radial-gradient(circle_at_calc((var(--_avatar-size)_/_2_+_var(--_avatar-overlap))_*_-1)_calc(50%_-_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  // The neighbor behind follows the lift. The neighbor that was in front is
+  // cut as it slides back underneath, and that cut travels with the shift.
+  "data-[topmost=right]:[&>[data-slot=avatar]:has(+[data-slot=avatar]:is(:hover,[data-lifted]))]:[mask-image:radial-gradient(circle_at_calc(var(--_avatar-size)_*_1.5_-_var(--_avatar-overlap))_calc(50%_+_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=right]:[&>[data-slot=avatar]:has(+[data-slot=avatar]:is(:hover,[data-lifted]))]:[-webkit-mask-image:radial-gradient(circle_at_calc(var(--_avatar-size)_*_1.5_-_var(--_avatar-overlap))_calc(50%_+_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=right]:data-[lift-phase=under]:[&>[data-slot=avatar][data-lifted]+[data-slot=avatar]:last-child]:[mask-image:radial-gradient(circle_at_calc(var(--_avatar-overlap)_-_var(--_avatar-size)_/_2_-_var(--avatar-stack-shift))_calc(50%_+_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=right]:data-[lift-phase=exit]:[&>[data-slot=avatar][data-lifted]+[data-slot=avatar]:last-child]:[mask-image:radial-gradient(circle_at_calc(var(--_avatar-overlap)_-_var(--_avatar-size)_/_2_-_var(--avatar-stack-shift))_calc(50%_+_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=right]:data-[lift-phase=under]:[&>[data-slot=avatar][data-lifted]+[data-slot=avatar]:last-child]:[-webkit-mask-image:radial-gradient(circle_at_calc(var(--_avatar-overlap)_-_var(--_avatar-size)_/_2_-_var(--avatar-stack-shift))_calc(50%_+_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=right]:data-[lift-phase=exit]:[&>[data-slot=avatar][data-lifted]+[data-slot=avatar]:last-child]:[-webkit-mask-image:radial-gradient(circle_at_calc(var(--_avatar-overlap)_-_var(--_avatar-size)_/_2_-_var(--avatar-stack-shift))_calc(50%_+_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=right]:data-[lift-phase=under]:[&>[data-slot=avatar][data-lifted]+[data-slot=avatar]:not(:last-child)]:[mask-image:radial-gradient(circle_at_calc(var(--_avatar-overlap)_-_var(--_avatar-size)_/_2_-_var(--avatar-stack-shift))_calc(50%_+_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px)),radial-gradient(circle_at_calc(var(--_avatar-size)_*_1.5_-_var(--_avatar-overlap))_50%,transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=right]:data-[lift-phase=exit]:[&>[data-slot=avatar][data-lifted]+[data-slot=avatar]:not(:last-child)]:[mask-image:radial-gradient(circle_at_calc(var(--_avatar-overlap)_-_var(--_avatar-size)_/_2_-_var(--avatar-stack-shift))_calc(50%_+_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px)),radial-gradient(circle_at_calc(var(--_avatar-size)_*_1.5_-_var(--_avatar-overlap))_50%,transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=right]:data-[lift-phase=under]:[&>[data-slot=avatar][data-lifted]+[data-slot=avatar]:not(:last-child)]:[-webkit-mask-image:radial-gradient(circle_at_calc(var(--_avatar-overlap)_-_var(--_avatar-size)_/_2_-_var(--avatar-stack-shift))_calc(50%_+_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px)),radial-gradient(circle_at_calc(var(--_avatar-size)_*_1.5_-_var(--_avatar-overlap))_50%,transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=right]:data-[lift-phase=exit]:[&>[data-slot=avatar][data-lifted]+[data-slot=avatar]:not(:last-child)]:[-webkit-mask-image:radial-gradient(circle_at_calc(var(--_avatar-overlap)_-_var(--_avatar-size)_/_2_-_var(--avatar-stack-shift))_calc(50%_+_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px)),radial-gradient(circle_at_calc(var(--_avatar-size)_*_1.5_-_var(--_avatar-overlap))_50%,transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=right]:data-[lift-phase=under]:[&>[data-slot=avatar][data-lifted]+[data-slot=avatar]:not(:last-child)]:[mask-composite:intersect]",
+  "data-[topmost=right]:data-[lift-phase=exit]:[&>[data-slot=avatar][data-lifted]+[data-slot=avatar]:not(:last-child)]:[mask-composite:intersect]",
+  "data-[topmost=right]:data-[lift-phase=under]:[&>[data-slot=avatar][data-lifted]+[data-slot=avatar]:not(:last-child)]:[mask-size:100%_100%,100%_100%]",
+  "data-[topmost=right]:data-[lift-phase=exit]:[&>[data-slot=avatar][data-lifted]+[data-slot=avatar]:not(:last-child)]:[mask-size:100%_100%,100%_100%]",
+  "data-[topmost=right]:data-[lift-phase=under]:[&>[data-slot=avatar][data-lifted]+[data-slot=avatar]:not(:last-child)]:[-webkit-mask-size:100%_100%,100%_100%]",
+  "data-[topmost=right]:data-[lift-phase=exit]:[&>[data-slot=avatar][data-lifted]+[data-slot=avatar]:not(:last-child)]:[-webkit-mask-size:100%_100%,100%_100%]",
+  "data-[topmost=left]:[&>[data-slot=avatar]:is(:hover,[data-lifted])+[data-slot=avatar]]:[mask-image:radial-gradient(circle_at_calc(var(--_avatar-overlap)_-_var(--_avatar-size)_/_2)_calc(50%_+_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=left]:[&>[data-slot=avatar]:is(:hover,[data-lifted])+[data-slot=avatar]]:[-webkit-mask-image:radial-gradient(circle_at_calc(var(--_avatar-overlap)_-_var(--_avatar-size)_/_2)_calc(50%_+_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=left]:data-[lift-phase=under]:[&>[data-slot=avatar]:first-child:has(+[data-slot=avatar][data-lifted])]:[mask-image:radial-gradient(circle_at_calc(var(--_avatar-size)_*_1.5_-_var(--_avatar-overlap)_+_var(--avatar-stack-shift))_calc(50%_+_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=left]:data-[lift-phase=exit]:[&>[data-slot=avatar]:first-child:has(+[data-slot=avatar][data-lifted])]:[mask-image:radial-gradient(circle_at_calc(var(--_avatar-size)_*_1.5_-_var(--_avatar-overlap)_+_var(--avatar-stack-shift))_calc(50%_+_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=left]:data-[lift-phase=under]:[&>[data-slot=avatar]:first-child:has(+[data-slot=avatar][data-lifted])]:[-webkit-mask-image:radial-gradient(circle_at_calc(var(--_avatar-size)_*_1.5_-_var(--_avatar-overlap)_+_var(--avatar-stack-shift))_calc(50%_+_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=left]:data-[lift-phase=exit]:[&>[data-slot=avatar]:first-child:has(+[data-slot=avatar][data-lifted])]:[-webkit-mask-image:radial-gradient(circle_at_calc(var(--_avatar-size)_*_1.5_-_var(--_avatar-overlap)_+_var(--avatar-stack-shift))_calc(50%_+_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=left]:data-[lift-phase=under]:[&>[data-slot=avatar]:not(:first-child):has(+[data-slot=avatar][data-lifted])]:[mask-image:radial-gradient(circle_at_calc(var(--_avatar-overlap)_-_var(--_avatar-size)_/_2)_50%,transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px)),radial-gradient(circle_at_calc(var(--_avatar-size)_*_1.5_-_var(--_avatar-overlap)_+_var(--avatar-stack-shift))_calc(50%_+_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=left]:data-[lift-phase=exit]:[&>[data-slot=avatar]:not(:first-child):has(+[data-slot=avatar][data-lifted])]:[mask-image:radial-gradient(circle_at_calc(var(--_avatar-overlap)_-_var(--_avatar-size)_/_2)_50%,transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px)),radial-gradient(circle_at_calc(var(--_avatar-size)_*_1.5_-_var(--_avatar-overlap)_+_var(--avatar-stack-shift))_calc(50%_+_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=left]:data-[lift-phase=under]:[&>[data-slot=avatar]:not(:first-child):has(+[data-slot=avatar][data-lifted])]:[-webkit-mask-image:radial-gradient(circle_at_calc(var(--_avatar-overlap)_-_var(--_avatar-size)_/_2)_50%,transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px)),radial-gradient(circle_at_calc(var(--_avatar-size)_*_1.5_-_var(--_avatar-overlap)_+_var(--avatar-stack-shift))_calc(50%_+_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=left]:data-[lift-phase=exit]:[&>[data-slot=avatar]:not(:first-child):has(+[data-slot=avatar][data-lifted])]:[-webkit-mask-image:radial-gradient(circle_at_calc(var(--_avatar-overlap)_-_var(--_avatar-size)_/_2)_50%,transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px)),radial-gradient(circle_at_calc(var(--_avatar-size)_*_1.5_-_var(--_avatar-overlap)_+_var(--avatar-stack-shift))_calc(50%_+_var(--avatar-stack-lift)),transparent_calc(var(--_avatar-cut-r)_-_0.35px),black_calc(var(--_avatar-cut-r)_+_0.35px))]",
+  "data-[topmost=left]:data-[lift-phase=under]:[&>[data-slot=avatar]:not(:first-child):has(+[data-slot=avatar][data-lifted])]:[mask-composite:intersect]",
+  "data-[topmost=left]:data-[lift-phase=exit]:[&>[data-slot=avatar]:not(:first-child):has(+[data-slot=avatar][data-lifted])]:[mask-composite:intersect]",
+  "data-[topmost=left]:data-[lift-phase=under]:[&>[data-slot=avatar]:not(:first-child):has(+[data-slot=avatar][data-lifted])]:[mask-size:100%_100%,100%_100%]",
+  "data-[topmost=left]:data-[lift-phase=exit]:[&>[data-slot=avatar]:not(:first-child):has(+[data-slot=avatar][data-lifted])]:[mask-size:100%_100%,100%_100%]",
+  "data-[topmost=left]:data-[lift-phase=under]:[&>[data-slot=avatar]:not(:first-child):has(+[data-slot=avatar][data-lifted])]:[-webkit-mask-size:100%_100%,100%_100%]",
+  "data-[topmost=left]:data-[lift-phase=exit]:[&>[data-slot=avatar]:not(:first-child):has(+[data-slot=avatar][data-lifted])]:[-webkit-mask-size:100%_100%,100%_100%]"
 )
+
+type AvatarLiftPhase = "shift" | "under" | "exit" | "settle"
+
+function liftDurationMs(root: HTMLElement) {
+  const raw = getComputedStyle(root).getPropertyValue("--duration-standard").trim()
+  const value = Number.parseFloat(raw)
+  if (!Number.isFinite(value)) return 240
+  return raw.endsWith("s") && !raw.endsWith("ms") ? value * 1000 : value
+}
+
+function prefersReducedMotion() {
+  return window.matchMedia("(prefers-reduced-motion: reduce)").matches
+}
 
 const HOVER_EXPAND_CLASSES = cn(
   "[&>[data-slot=avatar]]:motion-safe:transition-[margin,transform] [&>[data-slot=avatar]]:motion-safe:duration-(--duration-standard) [&>[data-slot=avatar]]:motion-safe:ease-(--ease-standard)",
@@ -540,15 +766,139 @@ export function AvatarStack({
   className,
   "aria-label": ariaLabel,
   "aria-labelledby": ariaLabelledBy,
+  onPointerEnter,
+  onPointerOver,
+  onPointerLeave,
   ...props
 }: AvatarStackProps) {
   const items = React.Children.toArray(children)
   const shouldTruncate = typeof max === "number" && max >= 0 && items.length > max
   const visibleItems = shouldTruncate ? items.slice(0, max) : items
   const overflowCount = shouldTruncate ? items.length - max : 0
+  const rootRef = React.useRef<HTMLDivElement>(null)
+  const [liftIndex, setLiftIndex] = React.useState<number | null>(null)
+  const [liftPhase, setLiftPhase] = React.useState<AvatarLiftPhase | null>(null)
+  const [pointerInside, setPointerInside] = React.useState(false)
+  const liftIndexRef = React.useRef<number | null>(null)
+  const liftPhaseRef = React.useRef<AvatarLiftPhase | null>(null)
+  const clearLiftTimer = React.useRef<number>(0)
+  liftIndexRef.current = liftIndex
+  liftPhaseRef.current = liftPhase
+
+  React.useEffect(() => {
+    return () => window.clearTimeout(clearLiftTimer.current)
+  }, [])
+
+  React.useEffect(() => {
+    if (hover === "lift") return
+    window.clearTimeout(clearLiftTimer.current)
+    setLiftIndex(null)
+    setLiftPhase(null)
+    setPointerInside(false)
+  }, [hover])
+
+  React.useLayoutEffect(() => {
+    const root = rootRef.current
+    if (!root) return
+    if (hover === "lift" && liftPhase) root.setAttribute("data-lift-phase", liftPhase)
+    else root.removeAttribute("data-lift-phase")
+    if (hover === "lift" && pointerInside && liftIndex !== null) {
+      root.setAttribute("data-lift-held", "")
+    } else {
+      root.removeAttribute("data-lift-held")
+    }
+    const avatars = root.querySelectorAll(":scope > [data-slot='avatar']")
+    avatars.forEach((avatar, index) => {
+      if (hover === "lift" && liftIndex === index) {
+        avatar.setAttribute("data-lifted", "")
+      } else {
+        avatar.removeAttribute("data-lifted")
+      }
+    })
+  }, [hover, liftIndex, liftPhase, overflowCount, pointerInside, visibleItems.length])
+
+
+  function avatarIndex(target: EventTarget | null) {
+    const root = rootRef.current
+    if (!root || !(target instanceof Element)) return null
+    const avatar = target.closest("[data-slot='avatar']")
+    if (!avatar || avatar.parentElement !== root) return null
+    return [...root.children].indexOf(avatar)
+  }
+
+  function hoveredAvatarIndex() {
+    const root = rootRef.current
+    if (!root) return null
+    return avatarIndex(root.querySelector(":scope > [data-slot='avatar']:hover"))
+  }
+
+  function coveringNeighbors(index: number) {
+    const root = rootRef.current
+    if (!root) return 0
+    const count = root.querySelectorAll(":scope > [data-slot='avatar']").length
+    return topmost === "left" ? index : count - 1 - index
+  }
+
+  function clearLift() {
+    setLiftIndex(null)
+    setLiftPhase(null)
+  }
+
+  function beginLift(index: number) {
+    const root = rootRef.current
+    window.clearTimeout(clearLiftTimer.current)
+    setLiftIndex(index)
+    if (!root || prefersReducedMotion() || coveringNeighbors(index) === 0) {
+      setLiftPhase("under")
+      return
+    }
+    setLiftPhase("shift")
+    clearLiftTimer.current = window.setTimeout(() => {
+      if (liftIndexRef.current === index) setLiftPhase("under")
+    }, liftDurationMs(root))
+  }
+
+  function endLift() {
+    const root = rootRef.current
+    const index = liftIndexRef.current
+    window.clearTimeout(clearLiftTimer.current)
+    if (!root || prefersReducedMotion() || index === null) {
+      clearLift()
+      return
+    }
+    if (coveringNeighbors(index) === 0) {
+      clearLiftTimer.current = window.setTimeout(() => {
+        const hovered = hoveredAvatarIndex()
+        if (hovered !== null) {
+          beginLift(hovered)
+          return
+        }
+        clearLift()
+      }, liftDurationMs(root))
+      return
+    }
+    setLiftPhase("exit")
+    clearLiftTimer.current = window.setTimeout(() => {
+      const hovered = hoveredAvatarIndex()
+      if (hovered !== null) {
+        beginLift(hovered)
+        return
+      }
+      setLiftPhase("settle")
+      clearLiftTimer.current = window.setTimeout(() => {
+        const nextHovered = hoveredAvatarIndex()
+        if (nextHovered !== null) {
+          beginLift(nextHovered)
+          return
+        }
+        clearLift()
+      }, liftDurationMs(root))
+    }, liftDurationMs(root))
+  }
 
   return (
     <div
+      ref={rootRef}
       aria-label={ariaLabelledBy ? undefined : (ariaLabel ?? label)}
       aria-labelledby={ariaLabelledBy}
       className={cn(
@@ -570,6 +920,29 @@ export function AvatarStack({
       data-topmost={topmost}
       role="group"
       {...props}
+      onPointerEnter={(event) => {
+        onPointerEnter?.(event)
+        if (hover === "lift") setPointerInside(true)
+      }}
+      onPointerOver={(event) => {
+        onPointerOver?.(event)
+        if (hover !== "lift") return
+        const index = avatarIndex(event.target)
+        if (index === null) return
+        if (
+          index === liftIndexRef.current &&
+          (liftPhaseRef.current === "shift" || liftPhaseRef.current === "under")
+        ) {
+          return
+        }
+        beginLift(index)
+      }}
+      onPointerLeave={(event) => {
+        onPointerLeave?.(event)
+        if (hover !== "lift") return
+        setPointerInside(false)
+        endLift()
+      }}
     >
       {visibleItems}
       {overflowCount > 0 ? (

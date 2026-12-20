@@ -43,9 +43,6 @@ import { useHold } from "@/lib/sound"
 
 const CONTACT_EMAIL = "austinbyrd10@gmail.com"
 
-const MERCURY_MARK_PLACEHOLDER =
-  "data:image/webp;base64,UklGRnIBAABXRUJQVlA4WAoAAAAQAAAADwAAFAAAQUxQSLgAAAARf6CgbRsWD0H/IiKODcOPFSQE3Nq2lkX3owItwMmd3GlAU4fYJXWIndwl99gpYDRHK5j55Wsiov9q27Zh3CY7+UObcuhtSoU4NK5nqlG3vfV1OZ2n41z78/V6/Xz3Q6MnwzA/DUXyThEXBm4Mw1zNCNCYaxD4YJh3QQrL/p/59QsgHzyZq5lAmLgzCw1Ai3M1aNBnEBYfzM5MIGv+MVcXofHa0llweW6oAWhTVa8YgFCnVxJQiQgAVlA4IJQAAAAwBACdASoQABUAPsFOoUqnpCMhsAgA8BgJQBWAMXDYHf7vz29OMn45RAAA/o09zFg5JWC5dycSuWx5TC0r60RfiYb95Fe70h1xvKV2fXhAt3dvBnWV5zInedfjxDYYkYOkEeTfFzt5EEtmcj4XSC9n/pMZRkGP2md/AZwdeD73/8/8vt60ClAZGhP/E79wggAqQAAA" as const
-
 const MARK_FRAMES = 19
 const MARK_COLS = 5
 const MARK_ROWS = 4
@@ -205,7 +202,7 @@ function DocsMarkLink({ onNavigate }: { onNavigate: () => void }) {
     >
       <span
         aria-hidden="true"
-        className="relative block h-20 w-[62px] shrink-0 overflow-hidden select-none"
+        className="docs-mark-enter relative block h-20 w-[62px] shrink-0 origin-center overflow-hidden select-none"
       >
         {useSprite ? (
           <Image
@@ -231,7 +228,6 @@ function DocsMarkLink({ onNavigate }: { onNavigate: () => void }) {
             decoding="sync"
             draggable={false}
             height={MARK_HEIGHT}
-            placeholder={MERCURY_MARK_PLACEHOLDER}
             preload
             src={mercuryMark}
             unoptimized

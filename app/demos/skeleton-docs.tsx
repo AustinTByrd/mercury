@@ -5,6 +5,7 @@ import { ExclamationCircleIcon, InboxIcon } from "@heroicons/react/24/outline"
 
 import {
   PlaygroundFigure,
+  PlaygroundOptions,
   PlaygroundRow,
   PlaygroundStage,
 } from "@/components/site/playground"
@@ -12,7 +13,6 @@ import { Button } from "@/components/ui/button"
 import { Empty } from "@/components/ui/empty"
 import { ErrorState } from "@/components/ui/error"
 import { Skeleton, SkulletProvider } from "@/components/ui/skeleton"
-import { Toggle } from "@/components/ui/toggle"
 import { Elevated } from "@/lib/elevated"
 
 const profile = (
@@ -50,36 +50,13 @@ function Example({
       <PlaygroundStage>
         <div className="w-full max-w-sm">{children}</div>
       </PlaygroundStage>
-      <PlaygroundRow className="p-0">
-        <div
-          aria-label={label}
-          className="flex w-full items-center justify-center p-1.5"
-          role="group"
-        >
-          {options.map((option) => {
-            const selected = option.value === value
-            return (
-              <Toggle
-                className="group h-[41px] min-w-0 flex-1 basis-0 rounded-sm bg-transparent p-1.5 hover:bg-transparent aria-pressed:bg-transparent"
-                key={option.value}
-                pressed={selected}
-                onClick={() => onValueChange(option.value)}
-              >
-                <span className="relative flex h-[29px] w-full items-center justify-center rounded-sm px-2.5 text-sm leading-none font-medium transition-[scale] duration-150 ease-[cubic-bezier(0.2,0,0,1)] group-active:scale-[0.96] motion-reduce:transition-none motion-reduce:group-active:scale-100">
-                  <span
-                    aria-hidden
-                    className={
-                      selected
-                        ? "absolute inset-0 scale-100 rounded-sm bg-foreground/10 opacity-100 transition-[scale,opacity] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none"
-                        : "pointer-events-none absolute inset-0 scale-90 rounded-sm bg-foreground/10 opacity-0 transition-[scale,opacity] duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] motion-reduce:transition-none"
-                    }
-                  />
-                  <span className="relative">{option.label}</span>
-                </span>
-              </Toggle>
-            )
-          })}
-        </div>
+      <PlaygroundRow>
+        <PlaygroundOptions
+          label={label}
+          onValueChange={onValueChange}
+          options={options}
+          value={value}
+        />
       </PlaygroundRow>
     </PlaygroundFigure>
   )

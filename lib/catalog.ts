@@ -332,7 +332,7 @@ export const catalog: CatalogItem[] = [
     slug: "avatar",
     title: "Avatar",
     description:
-      "Image or initials, and a stack whose gaps are a real CSS mask.",
+      "Image or initials on Data Foundations fills, and a stack whose gaps are a real CSS mask.",
     category: "Components",
   },
   {

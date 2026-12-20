@@ -726,6 +726,19 @@ html[data-kit-hover="instant"] {
   );
 }
 
+/* Avatar stack lift. Keep in sync with registry/ui (avatar). */
+@property --avatar-stack-lift {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --avatar-stack-shift {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 /* Scroll fades. Keep in sync with registry/lib (scroll-fade). */
 @property --scroll-fade-start {
   syntax: "<length-percentage>";
@@ -1015,6 +1028,50 @@ html[data-kit-hover="instant"] {
 @media (prefers-reduced-transparency: reduce) {
   .scroll-fade-blur {
     display: none;
+  }
+}
+
+/* Sidebar mark: scale up on first paint with a slightly damped easeOutElastic. */
+@keyframes docs-mark-enter {
+  from {
+    scale: 0.4;
+  }
+  to {
+    scale: 1;
+  }
+}
+
+.docs-mark-enter {
+  animation: docs-mark-enter 800ms
+    linear(
+      0,
+      0.7021 5%,
+      0.9522 10%,
+      1.0972 15%,
+      1.1292 20%,
+      1.0914 25%,
+      1.0344 30%,
+      0.9916 35%,
+      0.9737 40%,
+      0.9757 45%,
+      0.9868 50%,
+      0.9979 55%,
+      1.0043 60%,
+      1.0057 65%,
+      1.004 70%,
+      1.0015 75%,
+      0.9996 80%,
+      0.9988 85%,
+      0.9989 90%,
+      0.9994 95%,
+      1
+    )
+    both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .docs-mark-enter {
+    animation: none;
   }
 }
 

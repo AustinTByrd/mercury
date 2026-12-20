@@ -5,7 +5,6 @@ import { Children, type ReactNode } from "react"
 import { CodeBlock } from "@/components/site/code-block"
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group"
 import { Elevated } from "@/lib/elevated"
-import { ScrollFade } from "@/lib/scroll-fade"
 import {
   OVERLAY_CORNERS,
   cornersCssRadius,
@@ -155,33 +154,27 @@ export function PlaygroundOptions<T extends string>({
   className?: string
 }) {
   return (
-    <ScrollFade
-      axis="x"
+    <ToggleGroup
+      aria-label={label}
       className={cn(
-        "min-w-[min(100%,14rem)] max-w-full flex-1 in-data-[playground-groups]:min-w-0 in-data-[playground-groups]:flex-none",
+        "w-max max-w-full min-w-[min(100%,14rem)] flex-1 flex-wrap in-data-[playground-groups]:min-w-0 in-data-[playground-groups]:flex-none",
         className
       )}
-      fade="1.5rem"
+      spacing={1}
+      value={[value]}
+      onValueChange={(next) => {
+        if (next[0]) onValueChange(next[0] as T)
+      }}
     >
-      <ToggleGroup
-        aria-label={label}
-        className="w-max min-w-full flex-nowrap"
-        spacing={1}
-        value={[value]}
-        onValueChange={(next) => {
-          if (next[0]) onValueChange(next[0] as T)
-        }}
-      >
-        {options.map((option) => (
-          <ToggleGroupItem
-            className="grow shrink-0 basis-auto whitespace-nowrap text-muted-foreground aria-pressed:text-foreground"
-            key={option.value}
-            value={option.value}
-          >
-            {option.label}
-          </ToggleGroupItem>
-        ))}
-      </ToggleGroup>
-    </ScrollFade>
+      {options.map((option) => (
+        <ToggleGroupItem
+          className="min-w-max grow shrink-0 basis-auto whitespace-nowrap text-muted-foreground aria-pressed:text-foreground"
+          key={option.value}
+          value={option.value}
+        >
+          {option.label}
+        </ToggleGroupItem>
+      ))}
+    </ToggleGroup>
   )
 }

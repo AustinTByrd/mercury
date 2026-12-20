@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Avatar stack `hover="lift"` stays raised while the pointer rests on the avatar’s lower edge, so that edge no longer jitters.
+- Avatar fallbacks are letters only. `fallback` or initials from `name` replace the image; the icon and default person glyph are gone.
+- Avatar stack `hover="lift"` slides the covering neighbours aside, then tucks them back underneath the lifted avatar. The gaps travel with that motion and cut both neighbours. The cut on the lifted avatar stays locked to the neighbour that does not rise.
+- Avatar status marks stay opaque, so a photo never shows through. `statusColor` accepts a Data Foundations name or any CSS color, `statusPosition` places the mark on a corner, and `statusShape` is `circle` or `square`.
+- Avatar fallbacks use opaque Data Foundations fills, hashed from the name or set with `color`. Initials take a darker ink of the same hue, the circle has a top inner highlight and floor shade, type scales with `--avatar-size`, and below 26px the second letter drops. Docs demos sit on the plain surface.
 - Surface highlight (`--shadow-inset-hi`) uses a Send-style top lip (`inset 0 0.5px 0.5px 0` white at 45% light / 25% dark) plus matching left/right lips (6% light / 4% dark).
 - Skeleton docs gain a Page states composition (loading → Empty → ErrorState → loaded). Agent pack and `llms.txt` recipes cover the same path; Spinner stays on pending controls only.
 - Kit radius presets retarget Soft (the default `--radius`) to 14px / `0.875rem`. Sharp is 4px, Standard 10px, Soft 14px, Rounded 20px. The `xs`–`3xl` ramp and Lisse `CORNERS` mirrors follow Soft, so Soft `lg` is 14px (`sm` 10px on inputs).

@@ -20,7 +20,7 @@ import { getCatalogItem, installCommand } from "@/lib/catalog"
 export const metadata: Metadata = {
   title: "Avatar — Mercury",
   description:
-    "Image or initials avatar and a see-through AvatarStack. Every dimension derives from --avatar-size, and stacked neighbours are cut with a real CSS mask so any background shows through the gaps.",
+    "Image or initials avatar on Data Foundations fills, and a see-through AvatarStack. Every dimension derives from --avatar-size, type and letter count adapt to that size, and stacked neighbours are cut with a real CSS mask so any background shows through the gaps.",
 }
 
 const toc = [
@@ -72,8 +72,8 @@ export default function AvatarPage() {
       <DocsSection id="composition" title="Composition">
         <DocsProse>
           Pass <code>src</code> and <code>name</code>. While the image loads, or
-          if it fails, the avatar falls back to initials with no broken-image
-          icon. Pick a preset with <code>size</code>, or set{" "}
+          if it fails, the avatar falls back to initials on a Data Foundations
+          fill hashed from the name. Pick a preset with <code>size</code>, or set{" "}
           <code>--avatar-size</code> on any parent.
         </DocsProse>
         <CodeBlock>{usageSample}</CodeBlock>
@@ -83,16 +83,22 @@ export default function AvatarPage() {
           <DocsProse>
             The gap is a CSS mask, so the surface behind shows through.{" "}
             <code>--avatar-size</code> scales the stack. Override overlap, gap,
-            or nudge only to tune one of them.
+            or nudge only to tune one of them. With <code>hover=&quot;lift&quot;</code>,
+            the lifted avatar comes forward. Neighbours in front slide aside,
+            then tuck back underneath. The gaps travel with that motion and
+            cut both neighbours.
           </DocsProse>
           <AvatarPlaygroundDemo />
         </DocsSubsection>
         <DocsSubsection id="fallbacks" title="Fallbacks">
           <DocsProse>
-            Fallbacks resolve in order: <code>fallback</code>, initials from{" "}
-            <code>name</code>, <code>icon</code>, then a default person glyph.
-            Compose <code>AvatarImage</code> and <code>AvatarFallback</code> when
-            you need full control.
+            When the image is missing, the fallback is letters:{" "}
+            <code>fallback</code> if you set it, otherwise initials from{" "}
+            <code>name</code>. Initials sit in a darker ink of the same hue, with
+            a top inner highlight and a floor shade. Below 26px the second letter
+            drops so the remaining initial can stay large enough to read. Compose{" "}
+            <code>AvatarImage</code> and <code>AvatarFallback</code> when you
+            need full control.
           </DocsProse>
           <AvatarFallbacksDemo />
         </DocsSubsection>
@@ -110,15 +116,18 @@ export default function AvatarPage() {
           <DocsProse>
             Presets <code>xs</code> to <code>xl</code> only set{" "}
             <code>--avatar-size</code>. Setting it on a parent sizes every avatar
-            inside.
+            inside. Type scales with the circle, and <code>xs</code> keeps a
+            single initial.
           </DocsProse>
           <AvatarSizesDemo />
         </DocsSubsection>
         <DocsSubsection id="shapes-status" title="Shapes and status">
           <DocsProse>
             <code>shape=&quot;square&quot;</code> rounds the corners in proportion
-            to the size. <code>status</code> adds a dot on the Data Foundations
-            palette that scales with the avatar.
+            to the size. <code>status</code> adds an opaque mark that scales with
+            the avatar. Set <code>statusShape</code> to <code>circle</code> or{" "}
+            <code>square</code>, <code>statusPosition</code> to a corner, and{" "}
+            <code>statusColor</code> to a Data Foundations name or any CSS color.
           </DocsProse>
           <AvatarShapeStatusDemo />
         </DocsSubsection>
@@ -130,11 +139,23 @@ export default function AvatarPage() {
           rows={[
             [<code key="p">src</code>, "Image URL. Falls back on error."],
             [<code key="p">name</code>, "Accessible name and source of initials"],
-            [<code key="p">fallback</code>, "Custom fallback node"],
-            [<code key="p">icon</code>, "Component or element when there is no name"],
+            [<code key="p">fallback</code>, "Letters shown when the image is missing"],
             [<code key="p">size</code>, "xs · sm · md · lg · xl"],
             [<code key="p">shape</code>, "circle · square"],
+            [
+              <code key="p">color</code>,
+              "Data Foundations name, any CSS color, or hashed from the name",
+            ],
             [<code key="p">status</code>, "online · away · busy · offline"],
+            [
+              <code key="p">statusColor</code>,
+              "Data Foundations name or any CSS color. Overrides the status fill.",
+            ],
+            [
+              <code key="p">statusPosition</code>,
+              "top-right · top-left · bottom-right (default) · bottom-left",
+            ],
+            [<code key="p">statusShape</code>, "circle (default) · square"],
             [<code key="p">delayMs</code>, "Delay before the fallback renders"],
           ]}
         />
