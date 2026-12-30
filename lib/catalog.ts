@@ -87,6 +87,7 @@ export const dedicatedSlugs = new Set([
   "sidebar",
   "pane",
   "data-table",
+  "settings",
 ])
 
 export const catalog: CatalogItem[] = [
@@ -447,6 +448,13 @@ export const catalog: CatalogItem[] = [
     title: "Data table",
     description:
       "Search, filters, saved views, inline edit, bulk actions, and a row that opens in a pane.",
+    category: "Templates",
+  },
+  {
+    slug: "settings",
+    title: "Settings",
+    description:
+      "Section nav, a save bar, a warning before leaving, and a delete that asks for the name.",
     category: "Templates",
   },
 ]

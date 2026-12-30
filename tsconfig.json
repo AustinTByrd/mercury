@@ -188,6 +188,9 @@
       "@/components/ui/pane": [
         "./registry/ui/pane.tsx"
       ],
+      "@/components/settings/*": [
+        "./registry/templates/settings/*"
+      ],
       "@/components/customers/*": [
         "./registry/templates/data-table/*"
       ],

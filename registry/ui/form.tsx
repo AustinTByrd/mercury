@@ -273,15 +273,17 @@ function FormSubmit({
   children,
   pendingLabel = "Saving",
   className,
+  variant,
 }: {
   children: React.ReactNode
   pendingLabel?: string
   className?: string
+  variant?: React.ComponentProps<typeof Button>["variant"]
 }) {
   const pending = React.useContext(FormPendingContext)
 
   return (
-    <Button className={cn(className)} disabled={pending} type="submit">
+    <Button className={cn(className)} disabled={pending} type="submit" variant={variant}>
       {pending ? <Spinner data-icon="inline-start" /> : null}
       {pending ? pendingLabel : children}
     </Button>

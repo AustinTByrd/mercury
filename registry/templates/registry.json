@@ -86,6 +86,89 @@
         }
       ],
       "docs": "Open /customers. Replace the sample list in components/customers/data.ts with your data. Bulk actions confirm with a toast, so the app needs ToastProvider and Toaster at its root. Apps made with the Mercury starter already have them."
+    },
+    {
+      "name": "settings",
+      "type": "registry:block",
+      "title": "Settings",
+      "description": "A full settings screen: section nav, one form across every section, a save bar with unsaved, saving, saved, and failed states, a warning before leaving, and a delete that asks for the name. Adds /settings with sample data to replace.",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [
+        "@heroicons/react",
+        "motion",
+        "react-hook-form",
+        "zod"
+      ],
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/mercury/app-shell",
+        "AustinTByrd/mercury/button",
+        "AustinTByrd/mercury/dialog",
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/empty",
+        "AustinTByrd/mercury/form",
+        "AustinTByrd/mercury/input",
+        "AustinTByrd/mercury/select",
+        "AustinTByrd/mercury/sidebar",
+        "AustinTByrd/mercury/spinner",
+        "AustinTByrd/mercury/switch",
+        "AustinTByrd/mercury/theme"
+      ],
+      "files": [
+        {
+          "path": "settings/data.ts",
+          "type": "registry:component",
+          "target": "components/settings/data.ts"
+        },
+        {
+          "path": "settings/use-section.ts",
+          "type": "registry:component",
+          "target": "components/settings/use-section.ts"
+        },
+        {
+          "path": "settings/form-fields.tsx",
+          "type": "registry:component",
+          "target": "components/settings/form-fields.tsx"
+        },
+        {
+          "path": "settings/delete-workspace.tsx",
+          "type": "registry:component",
+          "target": "components/settings/delete-workspace.tsx"
+        },
+        {
+          "path": "settings/sections.tsx",
+          "type": "registry:component",
+          "target": "components/settings/sections.tsx"
+        },
+        {
+          "path": "settings/save-bar.tsx",
+          "type": "registry:component",
+          "target": "components/settings/save-bar.tsx"
+        },
+        {
+          "path": "settings/leave-warning.tsx",
+          "type": "registry:component",
+          "target": "components/settings/leave-warning.tsx"
+        },
+        {
+          "path": "settings/settings-nav.tsx",
+          "type": "registry:component",
+          "target": "components/settings/settings-nav.tsx"
+        },
+        {
+          "path": "settings/settings.tsx",
+          "type": "registry:component",
+          "target": "components/settings/settings.tsx"
+        },
+        {
+          "path": "settings/page.tsx",
+          "type": "registry:page",
+          "target": "app/settings/page.tsx"
+        }
+      ],
+      "docs": "Open /settings. Replace the schema, sample values, saveSettings, and deleteWorkspace in components/settings/data.ts with your own. Set backHref on Settings to the page people came from."
     }
   ]
 }

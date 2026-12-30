@@ -2549,6 +2549,89 @@
       "type": "registry:block"
     },
     {
+      "name": "settings",
+      "title": "Settings",
+      "description": "A full settings screen: section nav, one form across every section, a save bar with unsaved, saving, saved, and failed states, a warning before leaving, and a delete that asks for the name. Adds /settings with sample data to replace.",
+      "dependencies": [
+        "@heroicons/react",
+        "motion",
+        "react-hook-form",
+        "zod"
+      ],
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/mercury/app-shell",
+        "AustinTByrd/mercury/button",
+        "AustinTByrd/mercury/dialog",
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/empty",
+        "AustinTByrd/mercury/form",
+        "AustinTByrd/mercury/input",
+        "AustinTByrd/mercury/select",
+        "AustinTByrd/mercury/sidebar",
+        "AustinTByrd/mercury/spinner",
+        "AustinTByrd/mercury/switch",
+        "AustinTByrd/mercury/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/templates/settings/data.ts",
+          "type": "registry:component",
+          "target": "components/settings/data.ts"
+        },
+        {
+          "path": "registry/templates/settings/use-section.ts",
+          "type": "registry:component",
+          "target": "components/settings/use-section.ts"
+        },
+        {
+          "path": "registry/templates/settings/form-fields.tsx",
+          "type": "registry:component",
+          "target": "components/settings/form-fields.tsx"
+        },
+        {
+          "path": "registry/templates/settings/delete-workspace.tsx",
+          "type": "registry:component",
+          "target": "components/settings/delete-workspace.tsx"
+        },
+        {
+          "path": "registry/templates/settings/sections.tsx",
+          "type": "registry:component",
+          "target": "components/settings/sections.tsx"
+        },
+        {
+          "path": "registry/templates/settings/save-bar.tsx",
+          "type": "registry:component",
+          "target": "components/settings/save-bar.tsx"
+        },
+        {
+          "path": "registry/templates/settings/leave-warning.tsx",
+          "type": "registry:component",
+          "target": "components/settings/leave-warning.tsx"
+        },
+        {
+          "path": "registry/templates/settings/settings-nav.tsx",
+          "type": "registry:component",
+          "target": "components/settings/settings-nav.tsx"
+        },
+        {
+          "path": "registry/templates/settings/settings.tsx",
+          "type": "registry:component",
+          "target": "components/settings/settings.tsx"
+        },
+        {
+          "path": "registry/templates/settings/page.tsx",
+          "type": "registry:page",
+          "target": "app/settings/page.tsx"
+        }
+      ],
+      "docs": "Open /settings. Replace the schema, sample values, saveSettings, and deleteWorkspace in components/settings/data.ts with your own. Set backHref on Settings to the page people came from.",
+      "categories": [
+        "templates"
+      ],
+      "type": "registry:block"
+    },
+    {
       "name": "agent",
       "title": "Mercury Agent Pack",
       "description": "Agent instructions and a Cursor skill that tell models to search Mercury before writing UI. Installs with the base so every new project starts with the same conventions.",

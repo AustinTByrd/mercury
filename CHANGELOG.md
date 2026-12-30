@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Settings is a new template, `AustinTByrd/mercury/settings`: section nav, one form across every section, a save bar with unsaved, saving, saved, and failed states, a warning before leaving with unsaved changes, and a delete that asks for the workspace name. It adds `/settings` with sample data. A la carte.
+- `FormSubmit` accepts `variant`.
 - Templates joins the docs, starting with `AustinTByrd/mercury/data-table`: a customers screen with search, filters, saved views, a frozen column, inline edit, expandable rows, bulk actions with Undo, and a row that opens beside the table or over it. It adds `/customers` with sample data. A la carte.
 - Pane is a new component. It holds detail beside a list, table, or canvas and pushes the content, floats over it, or covers it as a sheet. Its header shrinks into a 52px bar as you scroll. Below `breakpoints.md` it is a bottom sheet.
 - Table gains opt-in sideways scroll with a frozen column, sorting, selection, expandable rows, row opening, hidden columns, and keyboard navigation. Tables that do not use them render as before.
