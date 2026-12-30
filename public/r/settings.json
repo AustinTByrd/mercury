@@ -86,7 +86,7 @@
       "target": "app/settings/page.tsx"
     }
   ],
-  "docs": "Open /settings. Replace the schema, sample values, saveSettings, and deleteWorkspace in components/settings/data.ts with your own. Set backHref on Settings to the page people came from.",
+  "docs": "Open /settings. Replace the schema, sample values, saveSettings, and deleteWorkspace in components/settings/data.ts with your own. Set backHref on Settings to the page people came from. Wrap the root layout in MercuryProvider from components/mercury-provider.tsx, or the page will not build. Apps made with the Mercury starter already have it.",
   "categories": [
     "templates"
   ],

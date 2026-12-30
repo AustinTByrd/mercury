@@ -89,7 +89,7 @@
       "target": "app/customers/page.tsx"
     }
   ],
-  "docs": "Open /customers. Replace the sample list in components/customers/data.ts with your data. Bulk actions confirm with a toast, so the app needs ToastProvider and Toaster at its root. Apps made with the Mercury starter already have them.",
+  "docs": "Open /customers. Replace the sample list in components/customers/data.ts with your data. Bulk actions confirm with a toast, so the app needs ToastProvider and Toaster at its root. Wrap the root layout in MercuryProvider from components/mercury-provider.tsx, or the page will not build. Apps made with the Mercury starter already have all three.",
   "categories": [
     "templates"
   ],

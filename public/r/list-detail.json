@@ -65,7 +65,7 @@
       "target": "app/inbox/page.tsx"
     }
   ],
-  "docs": "Open /inbox. Replace the sample conversations, ME, and sendReply in components/inbox/data.ts with your own. Archiving confirms with a toast, so the app needs ToastProvider and Toaster at its root. Apps made with the Mercury starter already have them.",
+  "docs": "Open /inbox. Replace the sample conversations, ME, and sendReply in components/inbox/data.ts with your own. Archiving confirms with a toast, so the app needs ToastProvider and Toaster at its root. Wrap the root layout in MercuryProvider from components/mercury-provider.tsx, or the page will not build. Apps made with the Mercury starter already have all three.",
   "categories": [
     "templates"
   ],
