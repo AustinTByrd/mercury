@@ -199,6 +199,9 @@ export function buildInstallPrompt(settings: KitSettings) {
         ? "light"
         : "dark"
 
+  const guardrails =
+    settings.icons === "lucide" ? 'mercury({ icons: "lucide" })' : "mercury()"
+
   return `Start a new React app with Mercury: the starter kit installed, every system wired, set to ${summary}.
 
 Run (shadcn CLI, Next.js template, asks nothing):
@@ -214,15 +217,20 @@ What it sets up:
 - Control size step: ${settings.size}. Icons: ${icons}. Hover: ${hover}. Focus: ${focusStyle}.
 - ${soundNote}
 - app/page.tsx: an AppShell (sidebar and top bar) around a home screen to replace.
+- eslint.config.mjs runs Mercury Guardrails: ...${guardrails}. After changing UI, run npm run lint and fix every error; each message names the Mercury fix. Then check each changed page at 390px, in dark mode, and with the keyboard only.
 - components.json registers @mercury, so a later add is short: npx shadcn@latest add @mercury/<name>
-- Upstream shadcn helpers used by Form/Sidebar (not @mercury/*): field, label, spinner, separator.
+- Upstream shadcn helpers used by Form/Sidebar (not @mercury/*): field, label, separator.
 
 Already in an app with components.json? Install the same starter components and settings into it instead:
 npx shadcn@latest add ${setupUrl()} --overwrite
 --overwrite replaces same-named stock shadcn files (button.tsx, dialog.tsx, ...) with this library's versions. Without it the CLI prompts per existing file and exits in a non-interactive shell before any component is written.
 Then wrap the root layout's children in the generated Providers (or MercuryProvider + ToastProvider/Toaster) with size="${settings.size}" shape="${kitRadiusToShape[settings.radius]}" focusStyle="${settings.focusStyle}", apply radius ${radius} and the ${accent.label} accent tokens, and default the theme to ${themeDefault}.
+Then turn on Guardrails. Setup leaves the ESLint config alone, and until this is in eslint.config.mjs, spread last in the array, lint checks none of the Mercury rules:
+import { mercury } from "./guardrails/index.mjs"
+...${guardrails}
+Setup writes the agent conventions to MERCURY.md and leaves AGENTS.md alone. Add a line with @MERCURY.md to AGENTS.md or CLAUDE.md so agents read them.
 
-For agent craft and conventions, install the Mercury skill with the kit (agent pack) or follow AGENTS.md from the registry.
+In a new app the agent conventions are in AGENTS.md.
 Docs: ${REGISTRY_HOST}
 Changelog: npx shadcn@latest view AustinTByrd/mercury/changelog`
 }

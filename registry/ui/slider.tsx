@@ -1085,8 +1085,8 @@ const CompactSlider = forwardRef<HTMLDivElement, SliderEngineProps>(
             className="absolute inset-0 opacity-0 pointer-events-none"
             style={{ height: THUMB_SIZE }}
           >
-            <SliderPrimitive.Control className="w-full h-full">
-              <SliderPrimitive.Track className="w-full h-full">
+            <SliderPrimitive.Control className="size-full">
+              <SliderPrimitive.Track className="size-full">
                 <SliderPrimitive.Indicator />
               </SliderPrimitive.Track>
               <SliderPrimitive.Thumb
@@ -1701,8 +1701,8 @@ const ComfortableSlider = forwardRef<HTMLDivElement, SliderComfortableProps>(
           disabled={disabled}
           className="absolute inset-0 opacity-0 pointer-events-none [&_*]:pointer-events-none"
         >
-          <SliderPrimitive.Control className="w-full h-full">
-            <SliderPrimitive.Track className="w-full h-full">
+          <SliderPrimitive.Control className="size-full">
+            <SliderPrimitive.Track className="size-full">
               <SliderPrimitive.Indicator />
             </SliderPrimitive.Track>
             <SliderPrimitive.Thumb

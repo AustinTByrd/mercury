@@ -188,6 +188,9 @@
       "@/components/ui/app-shell": [
         "./registry/ui/app-shell.tsx"
       ],
+      "@/components/ui/spinner": [
+        "./registry/ui/spinner.tsx"
+      ],
       "@/components/ui/skeleton": [
         "./registry/ui/skeleton.tsx"
       ],

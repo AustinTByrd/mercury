@@ -276,7 +276,7 @@ function GapMark({
       }}
     >
       <span
-        className="absolute top-[0.9lh] left-0 h-px w-px origin-top-left bg-current"
+        className="absolute top-[0.9lh] left-0 size-px origin-top-left bg-current"
         style={{ transform: `scaleX(${width})` }}
       >
         <span className="absolute bottom-0 left-0 h-[0.9lh] w-px bg-current opacity-[0.14]" />

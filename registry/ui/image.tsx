@@ -244,7 +244,7 @@ export const Image = React.forwardRef<HTMLImageElement, ImageProps>(
       !wasCached &&
         "transition-[opacity,filter,transform,scale] duration-(--duration-considered) ease-(--ease-standard) motion-reduce:transition-none",
       isLoaded
-        ? "scale-100 opacity-100 blur-0"
+        ? "scale-100 opacity-100 blur-none"
         : hasPlaceholder
           ? blurAmount > 0
             ? "scale-[1.02] opacity-0 blur-[8px] motion-reduce:scale-100 motion-reduce:blur-none"

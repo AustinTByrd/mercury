@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "title": "Spinner",
+  "description": "Loading mark for buttons, inputs, and empty states. Inherits the current text color.",
+  "registryDependencies": [
+    "utils",
+    "AustinTByrd/mercury/theme"
+  ],
+  "files": [
+    {
+      "path": "registry/ui/spinner.tsx",
+      "content": "// @mercury 0.3.0\nimport * as React from \"react\"\n\nimport { cn } from \"@/lib/utils\"\n\nfunction Spinner({ className, ...props }: React.ComponentProps<\"svg\">) {\n  return (\n    <svg\n      aria-label=\"Loading\"\n      className={cn(\"size-4 animate-spin\", className)}\n      data-slot=\"spinner\"\n      fill=\"none\"\n      role=\"status\"\n      viewBox=\"0 0 16 16\"\n      {...props}\n    >\n      <circle\n        cx=\"8\"\n        cy=\"8\"\n        opacity=\"0.25\"\n        r=\"6\"\n        stroke=\"currentColor\"\n        strokeWidth=\"1.5\"\n      />\n      <path\n        d=\"M14 8a6 6 0 0 0-6-6\"\n        stroke=\"currentColor\"\n        strokeLinecap=\"round\"\n        strokeWidth=\"1.5\"\n      />\n    </svg>\n  )\n}\n\nexport { Spinner }\n",
+      "type": "registry:ui",
+      "target": "components/ui/spinner.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

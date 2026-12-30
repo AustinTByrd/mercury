@@ -200,7 +200,7 @@ function Input({
           aria-describedby={[asideId, ariaDescribedBy].filter(Boolean).join(" ") || undefined}
           aria-invalid={invalid || ariaInvalid || undefined}
           id={inputId}
-          className="h-full w-full min-w-0 flex-1 bg-transparent outline-none select-text placeholder:text-muted-foreground disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground"
+          className="size-full min-w-0 flex-1 bg-transparent outline-none select-text placeholder:text-muted-foreground disabled:cursor-not-allowed [&::-webkit-search-cancel-button]:appearance-none [&::-webkit-search-decoration]:appearance-none file:inline-flex file:h-6 file:border-0 file:bg-transparent file:text-sm file:font-medium file:text-foreground"
           data-slot="input-control"
           ref={setRef}
           {...props}

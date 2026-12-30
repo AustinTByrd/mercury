@@ -10,7 +10,7 @@
   ],
   "registryDependencies": [
     "utils",
-    "spinner",
+    "AustinTByrd/mercury/spinner",
     "AustinTByrd/mercury/button",
     "AustinTByrd/mercury/chart-palette",
     "AustinTByrd/mercury/elevated",

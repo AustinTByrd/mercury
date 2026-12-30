@@ -52,6 +52,7 @@
     "AustinTByrd/mercury/table",
     "AustinTByrd/mercury/sidebar",
     "AustinTByrd/mercury/app-shell",
+    "AustinTByrd/mercury/spinner",
     "AustinTByrd/mercury/skeleton",
     "AustinTByrd/mercury/empty",
     "AustinTByrd/mercury/error",
@@ -69,6 +70,7 @@
     "AustinTByrd/mercury/pagination",
     "AustinTByrd/mercury/progress",
     "AustinTByrd/mercury/agent",
+    "AustinTByrd/mercury/guardrails",
     "AustinTByrd/mercury/changelog"
   ],
   "files": [
@@ -83,6 +85,12 @@
       "content": "import { AppShell } from \"@/components/ui/app-shell\"\n\nexport default function Page() {\n  return (\n    <AppShell\n      nav={\n        <div className=\"flex flex-col gap-1 p-2 text-sm text-muted-foreground\">\n          <p className=\"px-2 py-1.5 font-medium text-foreground\">Mercury</p>\n          <p className=\"px-2 py-1.5\">Replace this nav</p>\n        </div>\n      }\n    >\n      <div className=\"flex flex-col gap-3 p-6\">\n        <h1 className=\"font-display text-3xl\">Your app starts here</h1>\n        <p className=\"max-w-prose text-muted-foreground\">\n          The starter kit components are in components/ui (CRUD defaults —\n          Card, Avatar, forms, overlays, AppShell). Optional marketing items\n          like Faq, Highlight, and Lightbox stay a la carte. Edit this page,\n          and change defaults in components/providers.tsx.\n        </p>\n      </div>\n    </AppShell>\n  )\n}\n",
       "type": "registry:page",
       "target": "app/page.tsx"
+    },
+    {
+      "path": "registry/base/starter-eslint.config.mjs",
+      "content": "import { defineConfig, globalIgnores } from \"eslint/config\"\nimport nextVitals from \"eslint-config-next/core-web-vitals\"\nimport nextTs from \"eslint-config-next/typescript\"\n\nimport { mercury } from \"./guardrails/index.mjs\"\n\nexport default defineConfig([\n  ...nextVitals,\n  ...nextTs,\n  // Mercury Guardrails. Pass { names: [\"Acme Cloud\"] } for product names that\n  // keep their capitals, or { icons: \"lucide\" } if you swapped the icon set.\n  ...mercury(),\n  globalIgnores([\".next/**\", \"out/**\", \"build/**\", \"next-env.d.ts\"]),\n])\n",
+      "type": "registry:file",
+      "target": "~/eslint.config.mjs"
     },
     {
       "path": "registry/base/starter-providers.tsx",

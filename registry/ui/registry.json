@@ -167,7 +167,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "spinner",
+        "AustinTByrd/mercury/spinner",
         "AustinTByrd/mercury/button",
         "AustinTByrd/mercury/elevated",
         "AustinTByrd/mercury/theme"
@@ -544,6 +544,23 @@
       ]
     },
     {
+      "name": "spinner",
+      "type": "registry:ui",
+      "title": "Spinner",
+      "description": "Loading mark for buttons, inputs, and empty states. Inherits the current text color.",
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/mercury/theme"
+      ],
+      "files": [
+        {
+          "path": "spinner.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/spinner.tsx"
+        }
+      ]
+    },
+    {
       "name": "skeleton",
       "type": "registry:ui",
       "title": "Skeleton",
@@ -585,7 +602,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "spinner",
+        "AustinTByrd/mercury/spinner",
         "AustinTByrd/mercury/button",
         "AustinTByrd/mercury/chart-palette",
         "AustinTByrd/mercury/elevated",
@@ -635,7 +652,7 @@
         "AustinTByrd/mercury/textarea",
         "AustinTByrd/mercury/checkbox",
         "label",
-        "spinner",
+        "AustinTByrd/mercury/spinner",
         "utils",
         "AustinTByrd/mercury/button",
         "AustinTByrd/mercury/theme"

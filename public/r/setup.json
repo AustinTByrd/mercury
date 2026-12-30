@@ -52,6 +52,7 @@
     "AustinTByrd/mercury/table",
     "AustinTByrd/mercury/sidebar",
     "AustinTByrd/mercury/app-shell",
+    "AustinTByrd/mercury/spinner",
     "AustinTByrd/mercury/skeleton",
     "AustinTByrd/mercury/empty",
     "AustinTByrd/mercury/error",
@@ -68,7 +69,8 @@
     "AustinTByrd/mercury/combobox",
     "AustinTByrd/mercury/pagination",
     "AustinTByrd/mercury/progress",
-    "AustinTByrd/mercury/agent",
+    "AustinTByrd/mercury/agent-existing",
+    "AustinTByrd/mercury/guardrails",
     "AustinTByrd/mercury/changelog"
   ],
   "files": [
@@ -158,6 +160,6 @@
       "hover-light": "rgb(from var(--foreground) r g b / 4%)"
     }
   },
-  "docs": "After install, wrap children in <Providers /> from components/providers.tsx. Docs: https://mercury-ui-rust.vercel.app",
+  "docs": "After install, wrap children in <Providers /> from components/providers.tsx. Add a line with @MERCURY.md to AGENTS.md so agents follow the conventions. For Guardrails, import { mercury } from \"./guardrails/index.mjs\" in eslint.config.mjs and spread ...mercury() last. Docs: https://mercury-ui-rust.vercel.app",
   "type": "registry:block"
 }

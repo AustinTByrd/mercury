@@ -39,6 +39,7 @@ export const dedicatedSlugs = new Set([
   "fluid-hover",
   "scroll-fade",
   "sound",
+  "guardrails",
   "accordion",
   "alert",
   "combobox",
@@ -119,6 +120,13 @@ export const catalog: CatalogItem[] = [
     title: "Sound",
     description:
       "Optional Web Audio cues synthesized live via ruido. A la carte and off by default in consumer apps.",
+    category: "System",
+  },
+  {
+    slug: "guardrails",
+    title: "Guardrails",
+    description:
+      "Lint rules that catch an agent’s mistakes and name the Mercury fix.",
     category: "System",
   },
   {

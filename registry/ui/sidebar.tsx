@@ -519,7 +519,7 @@ function Sidebar({
             <SheetTitle>Sidebar</SheetTitle>
             <SheetDescription>Displays the mobile sidebar.</SheetDescription>
           </SheetHeader>
-          <div className="flex h-full w-full flex-col">{children}</div>
+          <div className="flex size-full flex-col">{children}</div>
         </SheetContent>
       </Sheet>
     )
@@ -595,7 +595,7 @@ function SidebarTrigger({
       {...props}
     >
       <Bars3Icon />
-      <span className="sr-only">Toggle Sidebar</span>
+      <span className="sr-only">Toggle sidebar</span>
     </Button>
   )
 }
@@ -650,7 +650,7 @@ function SidebarRail({
       {...handle.dataAttributes}
       role={isResizable ? "separator" : undefined}
       aria-orientation={isResizable ? "vertical" : undefined}
-      aria-label={isResizable ? "Resize Sidebar" : "Toggle Sidebar"}
+      aria-label={isResizable ? "Resize sidebar" : "Toggle sidebar"}
       aria-expanded={isResizable ? undefined : open}
       aria-valuenow={isResizable ? currentWidth : undefined}
       aria-valuemin={
@@ -747,7 +747,7 @@ function SidebarRail({
         if (event.defaultPrevented || dragged) return
         toggleSidebar()
       }}
-      title={isResizable ? undefined : "Toggle Sidebar"}
+      title={isResizable ? undefined : "Toggle sidebar"}
       className={cn(
         "absolute inset-y-0 z-20 hidden w-4 outline-none transition-colors ease-linear group-data-[side=left]:-right-4 group-data-[side=right]:left-0 after:absolute after:inset-y-0 after:start-1/2 after:w-px after:transition-colors hover:after:bg-sidebar-border sm:flex ltr:-translate-x-1/2 rtl:-translate-x-1/2",
         "in-data-[side=left]:cursor-w-resize in-data-[side=right]:cursor-e-resize",
@@ -840,7 +840,7 @@ function SidebarContent({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="sidebar-content"
       data-sidebar="content"
       className={cn(
-        "no-scrollbar flex min-h-0 flex-1 flex-col gap-6 overflow-auto py-2 group-data-[collapsible=icon]:overflow-hidden",
+        "flex min-h-0 flex-1 flex-col gap-6 overflow-auto py-2 [scrollbar-width:none] group-data-[collapsible=icon]:overflow-hidden [&::-webkit-scrollbar]:hidden",
         className,
       )}
       {...props}

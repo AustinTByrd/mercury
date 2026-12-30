@@ -11,6 +11,7 @@ import {
   type ControllerRenderProps,
   type FieldPath,
   type FieldValues,
+  type Resolver,
   type SubmitHandler,
   type UseFormProps,
   type UseFormReturn,
@@ -45,7 +46,8 @@ function useMercuryForm<T extends FieldValues>(
 ) {
   return useForm<T>({
     ...props,
-    resolver: zodResolver(schema),
+    // Zod 3 and 4 type their schemas differently, so the resolver is typed here.
+    resolver: zodResolver(schema as never) as unknown as Resolver<T>,
   })
 }
 

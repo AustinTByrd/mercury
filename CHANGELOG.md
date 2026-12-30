@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- Spinner is a Mercury item. The upstream one imported a file that does not exist in Heroicons apps, so a new app from the starter failed `npm run build`.
+- `useMercuryForm` accepts Zod 3 and Zod 4 schemas. New apps install Zod 4, and Form did not typecheck there.
+- `setup` keeps an app's own `AGENTS.md`. It writes the agent conventions to `MERCURY.md` and asks for one `@MERCURY.md` line in `AGENTS.md`.
+- Guardrails joins the system. `AustinTByrd/mercury/guardrails` is an ESLint config, `mercury()`, with 27 rules for theme colors, scales, plain type, shadows, motion, component contracts, keyboard access, and UI copy, plus a list of 83 stock AI phrases. Each message names the Mercury fix. Rules that need judgment, and all copy rules, are warnings; the rest are errors. Agents are also told to check each changed page at 390px, in dark mode, and with the keyboard only. It runs on `@shadcn/lint`. The starter ships it wired up, and `setup` installs it without touching an existing ESLint config. The agent pack, install prompt, and `llms.txt` tell agents to check that it is on and run it before they finish. The rules are also at `/component/guardrails.md`.
+- Sidebar’s toggle and resize labels are in sentence case, and its content hides the scrollbar without a class that only this repo defined.
+- Image uses `blur-none`. `blur-0` is not a Tailwind class, so it did nothing.
+- `pnpm lint` runs again. It had been crashing before it checked any file.
 - Avatar stack `hover="lift"` stays raised while the pointer rests on the avatar’s lower edge, so that edge no longer jitters.
 - Avatar fallbacks are letters only. `fallback` or initials from `name` replace the image; the icon and default person glyph are gone.
 - Avatar stack `hover="lift"` slides the covering neighbours aside, then tucks them back underneath the lifted avatar. The gaps travel with that motion and cut both neighbours. The cut on the lifted avatar stays locked to the neighbour that does not rise.

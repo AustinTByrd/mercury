@@ -36,7 +36,7 @@ Bare names like `button` mean official shadcn. Mercury items use `AustinTByrd/me
 | Type | `text-xs` through `text-5xl`. `font-display` from `text-xl`. Long-form uses `prose`. TeX justify is opt-in `ProseJustify` from `@/lib/prose-justify` |
 | Viewport | `breakpoints` from `@/lib/breakpoints`. Mobile split is `breakpoints.md` |
 | Charts | `BarChart`, `LineChart` from `@/components/ui/data-display` |
-| Pastel labels | `Badge` |
+| Status or category | `Badge`. Never as decoration |
 | Inline marks | `Highlight` (a la carte) |
 | Avatars | `Avatar`, `AvatarStack` |
 | Images | `Image` (`--media-border` inset ring, lazy load, `lowSrc`/`blurDataURL` blur-up; `bordered={false}` for transparent cutouts) |
@@ -57,9 +57,56 @@ Dialog = modal. Sheet = side detail. Drawer = swipe or mobile. Popover = anchore
 
 - Space on the 4px soft grid (tokenized Tailwind steps). 4px inside components; 8px for page and section. Assign by proximity and nesting: related or nested closer, separate groups farther. Prefer `gap-*` over `space-y-*`; `size-*` when width equals height.
 - Semantic color tokens (`bg-background`, `text-muted-foreground`, `bg-hover`). Host palette via theme `cssVars` — do not hardcode Mercury hex.
-- Type: Geist for UI/body; `font-display` from `text-xl`; `text-primary` is emphasis, not body; long-form uses `prose`.
+- Type: Geist for UI/body; `font-display` from `text-xl`; `text-primary` is for links and controls, never for a word in a sentence; long-form uses `prose`.
 - Focus matches hover; ring only with `focusStyle="ring"` on `MercuryProvider`.
 - Elevation and radius: `Elevated` + `rounded-*`; do not invent shadows or squircles.
+- Shadows only on things that float: menus, dialogs, toasts, and panels in `Elevated`. Separate flat content with space or a border.
+- Motion under 300ms: `duration-(--duration-standard)` (240ms) or shorter. `--duration-considered` is for Mercury's own components.
+- Wide content shrinks: `w-full max-w-*`, not a fixed width.
+
+### Never
+
+- Italics, bold, or a color on words for emphasis. No gradient text.
+- All caps, or an eyebrow label above a heading.
+- An icon in a rounded box, unless the box is a control. An icon that says nothing the text does not.
+- A pill as decoration.
+- Hex values, `bg-white`, or `text-black`.
+
+## Copy
+
+- Sentence case everywhere: headings, labels, buttons, menus, toasts. "Save changes", not "Save Changes". Names keep their capitals.
+- Buttons and links name the action with a verb and its object: "Send invite", not "Submit", "OK", or "Click here".
+- Errors say what failed and what to do next: "Orders didn't load. Check your connection and try again."
+- Say what the product does. No stock AI phrases: "seamless", "effortless", "unlock", "elevate", "supercharge", "streamline", "it's not just X, it's Y", "the best part?", "let's dive in", "in today's fast-paced world". The full list is in `guardrails/phrases.mjs`.
+- Icons come from the icon set, never from emoji.
+
+## Check your work
+
+Before the first lint run, check that Guardrails is on: `eslint.config.mjs` has to spread `...mercury()` last. The starter does. `setup` does not, and without it lint passes and checks none of the Mercury rules. If it is missing, add it:
+
+```js
+import { mercury } from "./guardrails/index.mjs"
+// Last in the config array. If the app uses Lucide: mercury({ icons: "lucide" })
+...mercury()
+```
+
+- No `guardrails/` folder: `npx shadcn@latest add @mercury/guardrails`.
+- No lint script: add `"lint": "eslint"` to `package.json`.
+- An `.eslintrc` file or another linter: ask before changing it.
+
+After changing UI, run the lint script (`npm run lint`) and fix every error. Read the warnings and fix the ones that are right. Each message names the Mercury fix. In an app that had pages before Mercury, fix the files you changed and report the rest.
+
+Every rule, with a wrong and a right example, is in `guardrails/rules.mjs`. Read it before writing a new page.
+
+Lint cannot see the page. Open every page you changed in a browser and check three things:
+
+1. 390px wide: nothing scrolls sideways, gets cut off, or overlaps, and every control is easy to tap.
+2. Dark mode: text stays readable, borders and icons stay visible, and no surface keeps its light color.
+3. Keyboard only: Tab reaches every control in reading order, focus is always visible, Enter and Space work, and Escape closes what opened.
+
+If you have no browser, say which of the three you did not check.
+
+Disable a rule only with a reason on the same line: `// eslint-disable-next-line shadcn/no-raw-colors -- Partner brand color`. Do not edit `guardrails/` or files in `components/ui` to silence a rule.
 
 ## Do not
 
@@ -69,7 +116,7 @@ Dialog = modal. Sheet = side detail. Drawer = swipe or mobile. Popover = anchore
 - Hand-roll collapsible sidebar groups. Use `SidebarCollapsible`, `SidebarCollapsibleTrigger`, `SidebarCollapsibleContent`, and `useSidebarSections`.
 - Import Lucide. Use Heroicons `16/solid` in controls and `24/outline` on Empty and Error.
 - Use Radix `asChild`. Base UI uses `render`.
-- Use `text-primary` for body copy. It is emphasis.
+- Use `text-primary` for body copy or to stress a word. It is for links and controls.
 - Rely on a host `globals.css`. Tokens ship on `cssVars` (`theme`, `motion`, `elevated`).
 - Hardcode `bg-popover` on an overlay. It already lifts from its substrate.
 - Reinvent squircles. Pill and circle stay `rounded-full`; other controls use CSS `rounded-*`.

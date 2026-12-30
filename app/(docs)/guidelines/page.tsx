@@ -23,6 +23,11 @@ export default function GuidelinesPage() {
       toc={toc}
     >
       <DocsSection id="decisions" title="Decisions">
+        <DocsProse>
+          These are the calls that depend on the page.{" "}
+          <Link href="/component/guardrails">Guardrails</Link> check the ones a
+          linter can decide.
+        </DocsProse>
         <ul className="flex flex-col gap-3 text-base text-foreground/80">
           <li>
             <Link href="/component/button">Button</Link> default is the elevated
@@ -92,7 +97,8 @@ export default function GuidelinesPage() {
           <Link href="/foundations/space">Space</Link>,{" "}
           <Link href="/foundations/shape">Shape</Link>, and{" "}
           <Link href="/foundations/breakpoints">Breakpoints</Link>.{" "}
-          <code>text-primary</code> is emphasis, not body copy.
+          <code>text-primary</code> is for links and controls, not for a word in a
+          sentence.
         </DocsProse>
       </DocsSection>
     </DocsArticle>

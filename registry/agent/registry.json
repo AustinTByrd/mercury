@@ -18,6 +18,53 @@
           "target": "~/.cursor/skills/mercury/SKILL.md"
         }
       ]
+    },
+    {
+      "name": "agent-existing",
+      "type": "registry:item",
+      "title": "Mercury Agent Pack for existing apps",
+      "description": "The same agent instructions, written to MERCURY.md so an app keeps its own AGENTS.md. The setup item installs this one.",
+      "docs": "Add a line with @MERCURY.md to your AGENTS.md or CLAUDE.md so agents read it.",
+      "files": [
+        {
+          "path": "AGENTS.md",
+          "type": "registry:file",
+          "target": "~/MERCURY.md"
+        },
+        {
+          "path": "SKILL.md",
+          "type": "registry:file",
+          "target": "~/.cursor/skills/mercury/SKILL.md"
+        }
+      ]
+    },
+    {
+      "name": "guardrails",
+      "type": "registry:item",
+      "title": "Mercury Guardrails",
+      "description": "ESLint rules that hold an app to Mercury's conventions: theme colors, scales, plain type, shadows, motion, component contracts, keyboard access, and UI copy without stock AI phrases. Each error names the Mercury fix, so an agent can correct its own work.",
+      "docs": "Add it to eslint.config.mjs: import { mercury } from \"./guardrails/index.mjs\", then spread ...mercury() last in the config array. Rules: https://mercury-ui-rust.vercel.app/component/guardrails",
+      "devDependencies": [
+        "@shadcn/lint",
+        "@typescript-eslint/parser"
+      ],
+      "files": [
+        {
+          "path": "guardrails/index.mjs",
+          "type": "registry:file",
+          "target": "~/guardrails/index.mjs"
+        },
+        {
+          "path": "guardrails/phrases.mjs",
+          "type": "registry:file",
+          "target": "~/guardrails/phrases.mjs"
+        },
+        {
+          "path": "guardrails/rules.mjs",
+          "type": "registry:file",
+          "target": "~/guardrails/rules.mjs"
+        }
+      ]
     }
   ]
 }

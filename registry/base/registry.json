@@ -186,6 +186,7 @@
         "AustinTByrd/mercury/table",
         "AustinTByrd/mercury/sidebar",
         "AustinTByrd/mercury/app-shell",
+        "AustinTByrd/mercury/spinner",
         "AustinTByrd/mercury/skeleton",
         "AustinTByrd/mercury/empty",
         "AustinTByrd/mercury/error",
@@ -203,6 +204,7 @@
         "AustinTByrd/mercury/pagination",
         "AustinTByrd/mercury/progress",
         "AustinTByrd/mercury/agent",
+        "AustinTByrd/mercury/guardrails",
         "AustinTByrd/mercury/changelog"
       ],
       "config": {
@@ -308,6 +310,11 @@
           "target": "app/page.tsx"
         },
         {
+          "path": "starter-eslint.config.mjs",
+          "type": "registry:file",
+          "target": "~/eslint.config.mjs"
+        },
+        {
           "path": "starter-providers.tsx",
           "type": "registry:component",
           "target": "components/providers.tsx"
@@ -319,7 +326,7 @@
       "type": "registry:block",
       "title": "Mercury setup",
       "description": "Install the Mercury starter kit and system libs into an existing shadcn app. Use --overwrite. Providers mounts MercuryProvider plus ToastProvider/Toaster. Faq, Highlight, and Lightbox stay a la carte.",
-      "docs": "After install, wrap children in <Providers /> from components/providers.tsx. Docs: https://mercury-ui-rust.vercel.app",
+      "docs": "After install, wrap children in <Providers /> from components/providers.tsx. Add a line with @MERCURY.md to AGENTS.md so agents follow the conventions. For Guardrails, import { mercury } from \"./guardrails/index.mjs\" in eslint.config.mjs and spread ...mercury() last. Docs: https://mercury-ui-rust.vercel.app",
       "dependencies": [
         "class-variance-authority",
         "clsx",
@@ -369,6 +376,7 @@
         "AustinTByrd/mercury/table",
         "AustinTByrd/mercury/sidebar",
         "AustinTByrd/mercury/app-shell",
+        "AustinTByrd/mercury/spinner",
         "AustinTByrd/mercury/skeleton",
         "AustinTByrd/mercury/empty",
         "AustinTByrd/mercury/error",
@@ -385,7 +393,8 @@
         "AustinTByrd/mercury/combobox",
         "AustinTByrd/mercury/pagination",
         "AustinTByrd/mercury/progress",
-        "AustinTByrd/mercury/agent",
+        "AustinTByrd/mercury/agent-existing",
+        "AustinTByrd/mercury/guardrails",
         "AustinTByrd/mercury/changelog"
       ],
       "config": {

@@ -186,6 +186,7 @@
         "AustinTByrd/mercury/table",
         "AustinTByrd/mercury/sidebar",
         "AustinTByrd/mercury/app-shell",
+        "AustinTByrd/mercury/spinner",
         "AustinTByrd/mercury/skeleton",
         "AustinTByrd/mercury/empty",
         "AustinTByrd/mercury/error",
@@ -203,6 +204,7 @@
         "AustinTByrd/mercury/pagination",
         "AustinTByrd/mercury/progress",
         "AustinTByrd/mercury/agent",
+        "AustinTByrd/mercury/guardrails",
         "AustinTByrd/mercury/changelog"
       ],
       "files": [
@@ -215,6 +217,11 @@
           "path": "registry/base/starter-page.tsx",
           "type": "registry:page",
           "target": "app/page.tsx"
+        },
+        {
+          "path": "registry/base/starter-eslint.config.mjs",
+          "type": "registry:file",
+          "target": "~/eslint.config.mjs"
         },
         {
           "path": "registry/base/starter-providers.tsx",
@@ -369,6 +376,7 @@
         "AustinTByrd/mercury/table",
         "AustinTByrd/mercury/sidebar",
         "AustinTByrd/mercury/app-shell",
+        "AustinTByrd/mercury/spinner",
         "AustinTByrd/mercury/skeleton",
         "AustinTByrd/mercury/empty",
         "AustinTByrd/mercury/error",
@@ -385,7 +393,8 @@
         "AustinTByrd/mercury/combobox",
         "AustinTByrd/mercury/pagination",
         "AustinTByrd/mercury/progress",
-        "AustinTByrd/mercury/agent",
+        "AustinTByrd/mercury/agent-existing",
+        "AustinTByrd/mercury/guardrails",
         "AustinTByrd/mercury/changelog"
       ],
       "files": [
@@ -474,7 +483,7 @@
           "hover-light": "rgb(from var(--foreground) r g b / 4%)"
         }
       },
-      "docs": "After install, wrap children in <Providers /> from components/providers.tsx. Docs: https://mercury-ui-rust.vercel.app",
+      "docs": "After install, wrap children in <Providers /> from components/providers.tsx. Add a line with @MERCURY.md to AGENTS.md so agents follow the conventions. For Guardrails, import { mercury } from \"./guardrails/index.mjs\" in eslint.config.mjs and spread ...mercury() last. Docs: https://mercury-ui-rust.vercel.app",
       "type": "registry:block"
     },
     {
@@ -1515,7 +1524,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "spinner",
+        "AustinTByrd/mercury/spinner",
         "AustinTByrd/mercury/button",
         "AustinTByrd/mercury/elevated",
         "AustinTByrd/mercury/theme"
@@ -1893,6 +1902,23 @@
       "type": "registry:ui"
     },
     {
+      "name": "spinner",
+      "title": "Spinner",
+      "description": "Loading mark for buttons, inputs, and empty states. Inherits the current text color.",
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/mercury/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/spinner.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/spinner.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
       "name": "skeleton",
       "title": "Skeleton",
       "description": "Skullet skeletons in Mercury tokens. Wrap the loaded view; the skeleton is measured from it, so nothing moves when the data lands.",
@@ -1933,7 +1959,7 @@
       ],
       "registryDependencies": [
         "utils",
-        "spinner",
+        "AustinTByrd/mercury/spinner",
         "AustinTByrd/mercury/button",
         "AustinTByrd/mercury/chart-palette",
         "AustinTByrd/mercury/elevated",
@@ -1983,7 +2009,7 @@
         "AustinTByrd/mercury/textarea",
         "AustinTByrd/mercury/checkbox",
         "label",
-        "spinner",
+        "AustinTByrd/mercury/spinner",
         "utils",
         "AustinTByrd/mercury/button",
         "AustinTByrd/mercury/theme"
@@ -2396,6 +2422,53 @@
           "target": "~/.cursor/skills/mercury/SKILL.md"
         }
       ],
+      "type": "registry:item"
+    },
+    {
+      "name": "agent-existing",
+      "title": "Mercury Agent Pack for existing apps",
+      "description": "The same agent instructions, written to MERCURY.md so an app keeps its own AGENTS.md. The setup item installs this one.",
+      "files": [
+        {
+          "path": "registry/agent/AGENTS.md",
+          "type": "registry:file",
+          "target": "~/MERCURY.md"
+        },
+        {
+          "path": "registry/agent/SKILL.md",
+          "type": "registry:file",
+          "target": "~/.cursor/skills/mercury/SKILL.md"
+        }
+      ],
+      "docs": "Add a line with @MERCURY.md to your AGENTS.md or CLAUDE.md so agents read it.",
+      "type": "registry:item"
+    },
+    {
+      "name": "guardrails",
+      "title": "Mercury Guardrails",
+      "description": "ESLint rules that hold an app to Mercury's conventions: theme colors, scales, plain type, shadows, motion, component contracts, keyboard access, and UI copy without stock AI phrases. Each error names the Mercury fix, so an agent can correct its own work.",
+      "devDependencies": [
+        "@shadcn/lint",
+        "@typescript-eslint/parser"
+      ],
+      "files": [
+        {
+          "path": "registry/agent/guardrails/index.mjs",
+          "type": "registry:file",
+          "target": "~/guardrails/index.mjs"
+        },
+        {
+          "path": "registry/agent/guardrails/phrases.mjs",
+          "type": "registry:file",
+          "target": "~/guardrails/phrases.mjs"
+        },
+        {
+          "path": "registry/agent/guardrails/rules.mjs",
+          "type": "registry:file",
+          "target": "~/guardrails/rules.mjs"
+        }
+      ],
+      "docs": "Add it to eslint.config.mjs: import { mercury } from \"./guardrails/index.mjs\", then spread ...mercury() last in the config array. Rules: https://mercury-ui-rust.vercel.app/component/guardrails",
       "type": "registry:item"
     }
   ]

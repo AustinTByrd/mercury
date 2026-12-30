@@ -199,7 +199,7 @@ function Switch({
       >
         <SwitchPrimitive.Thumb
           render={(thumbProps) => {
-            const { style: baseStyle, className: _className, ...rest } =
+            const { style: baseStyle, ...rest } =
               thumbProps as React.HTMLAttributes<HTMLSpanElement>
             return (
               <span

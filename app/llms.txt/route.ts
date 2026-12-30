@@ -1,4 +1,5 @@
 import { catalog, initCommand, OWNER_REPO, registrySlug } from "@/lib/catalog"
+import { GUARDRAILS_MARKDOWN_PATH } from "@/lib/guardrails-docs"
 
 function llmsTxt() {
   return [
@@ -35,6 +36,7 @@ function llmsTxt() {
     "- Motion → @/lib/motion",
     "- Sound → @/lib/sound (a la carte; SoundProvider defaults off)",
     "- Theme bridges → AustinTByrd/mercury/theme",
+    `- Checking your work → npm run lint. Fix every error; each message names the Mercury fix. Needs ...mercury() last in eslint.config.mjs: the starter has it, setup does not, and without it lint checks no Mercury rules. Every rule with examples: [Guardrails rules](${GUARDRAILS_MARKDOWN_PATH})`,
     "",
     "## Overlays",
     "",
@@ -44,9 +46,13 @@ function llmsTxt() {
     "",
     "- Space on the 4px soft grid (tokenized Tailwind steps). 4px inside components; 8px for page and section. Assign by proximity and nesting: related or nested closer, separate groups farther. Prefer gap-* over space-y-*; size-* when width equals height.",
     "- Semantic color tokens (bg-background, text-muted-foreground, bg-hover). Host palette via theme cssVars — do not hardcode Mercury hex.",
-    "- Type: Geist for UI/body; font-display from text-xl; text-primary is emphasis, not body; long-form uses prose.",
+    "- Type: Geist for UI/body; font-display from text-xl; text-primary is for links and controls, never for a word in a sentence; long-form uses prose.",
     "- Focus matches hover; ring only with focusStyle=\"ring\" on MercuryProvider.",
     "- Elevation and radius: Elevated + rounded-*; do not invent shadows or squircles.",
+    "- Shadows only on things that float: menus, dialogs, toasts, panels in Elevated",
+    "- Motion under 300ms: duration-(--duration-standard) is 240ms",
+    "- Never: italics, bold, or color on words for emphasis; all caps; eyebrow labels; icons in rounded boxes; decorative pills; hex values",
+    "- Check every changed page at 390px, in dark mode, and with the keyboard only",
     "",
     "## Do not",
     "",
@@ -60,6 +66,13 @@ function llmsTxt() {
     "- Pull faq / highlight / lightbox / sound into CRUD apps by default",
     "- Enable sound without a user mute toggle, or fire cues on hover, continuous drags, or every text keystroke",
     "- Turn on ProseJustify for UI chrome; it is opt-in long-form typesetting",
+    "",
+    "## Copy",
+    "",
+    "- Sentence case everywhere. Names keep their capitals",
+    "- Buttons and links name the action (Send invite), not Submit, OK, or Click here",
+    "- Errors say what failed and what to do next",
+    "- No stock AI phrases (seamless, unlock, streamline, not just X but Y, the best part?) and no emoji as icons",
     "",
     "## Upstream shadcn (not @mercury/*)",
     "",
