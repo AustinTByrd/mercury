@@ -92,6 +92,7 @@ export const dedicatedSlugs = new Set([
   "canvas",
   "canvas-shell",
   "image-canvas",
+  "canvas-workspace",
 ])
 
 export const catalog: CatalogItem[] = [
@@ -487,6 +488,13 @@ export const catalog: CatalogItem[] = [
     title: "Image canvas",
     description:
       "Images that repeat in every direction. Drag to look around, and press one to open it.",
+    category: "Templates",
+  },
+  {
+    slug: "canvas-workspace",
+    title: "Canvas workspace",
+    description:
+      "A board, a gallery, and a page of writing, with controls in the corners and a pane that slides over.",
     category: "Templates",
   },
 ]

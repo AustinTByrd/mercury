@@ -279,6 +279,109 @@
         }
       ],
       "docs": "Open /gallery. Replace the sample paintings in components/image-canvas/data.ts with your images. Each needs its real width and height, and a small version for the canvas."
+    },
+    {
+      "name": "canvas-workspace",
+      "type": "registry:block",
+      "title": "Canvas workspace",
+      "description": "A full screen canvas app: a menu, view switcher, search, filters, zoom, and full screen float in the corners, and a pane slides over the canvas. Moves between a board, an endless gallery, and a page of writing. Adds /workspace with sample paintings to replace.",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "AustinTByrd/mercury/button",
+        "AustinTByrd/mercury/canvas",
+        "AustinTByrd/mercury/canvas-shell",
+        "AustinTByrd/mercury/combobox",
+        "AustinTByrd/mercury/dialog",
+        "AustinTByrd/mercury/empty",
+        "AustinTByrd/mercury/image",
+        "AustinTByrd/mercury/lightbox",
+        "AustinTByrd/mercury/menu",
+        "AustinTByrd/mercury/mercury-provider",
+        "AustinTByrd/mercury/pane",
+        "AustinTByrd/mercury/tabs",
+        "AustinTByrd/mercury/textarea",
+        "AustinTByrd/mercury/theme-mode",
+        "AustinTByrd/mercury/typography",
+        "AustinTByrd/mercury/theme"
+      ],
+      "files": [
+        {
+          "path": "image-canvas/data.ts",
+          "type": "registry:component",
+          "target": "components/image-canvas/data.ts"
+        },
+        {
+          "path": "image-canvas/layout.ts",
+          "type": "registry:component",
+          "target": "components/image-canvas/layout.ts"
+        },
+        {
+          "path": "image-canvas/image-wall.tsx",
+          "type": "registry:component",
+          "target": "components/image-canvas/image-wall.tsx"
+        },
+        {
+          "path": "canvas-workspace/data.ts",
+          "type": "registry:component",
+          "target": "components/workspace/data.ts"
+        },
+        {
+          "path": "canvas-workspace/arrange.ts",
+          "type": "registry:component",
+          "target": "components/workspace/arrange.ts"
+        },
+        {
+          "path": "canvas-workspace/use-location.ts",
+          "type": "registry:component",
+          "target": "components/workspace/use-location.ts"
+        },
+        {
+          "path": "canvas-workspace/use-copy-link.ts",
+          "type": "registry:component",
+          "target": "components/workspace/use-copy-link.ts"
+        },
+        {
+          "path": "canvas-workspace/nav.tsx",
+          "type": "registry:component",
+          "target": "components/workspace/nav.tsx"
+        },
+        {
+          "path": "canvas-workspace/search.tsx",
+          "type": "registry:component",
+          "target": "components/workspace/search.tsx"
+        },
+        {
+          "path": "canvas-workspace/board.tsx",
+          "type": "registry:component",
+          "target": "components/workspace/board.tsx"
+        },
+        {
+          "path": "canvas-workspace/story.tsx",
+          "type": "registry:component",
+          "target": "components/workspace/story.tsx"
+        },
+        {
+          "path": "canvas-workspace/work-pane.tsx",
+          "type": "registry:component",
+          "target": "components/workspace/work-pane.tsx"
+        },
+        {
+          "path": "canvas-workspace/workspace.tsx",
+          "type": "registry:component",
+          "target": "components/workspace/workspace.tsx"
+        },
+        {
+          "path": "canvas-workspace/page.tsx",
+          "type": "registry:page",
+          "target": "app/workspace/page.tsx"
+        }
+      ],
+      "docs": "Open /workspace. Replace the sample paintings in components/workspace/data.ts and components/image-canvas/data.ts, and the writing in components/workspace/story.tsx. Notes are kept in memory, so save them where your app keeps its data."
     }
   ]
 }

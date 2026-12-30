@@ -3,7 +3,10 @@
 ## Unreleased
 
 - Lightbox installs `@ramka/react` 0.0.2, the version it was built for. Later versions changed their API, so new installs did not build. If yours does not, run `npm install @ramka/react@0.0.2`.
+- Canvas workspace is a new template, `AustinTByrd/mercury/canvas-workspace`: a full screen canvas with a menu, view switcher, search, filters, zoom, and full screen in the corners, and a pane that slides over. It moves between a board, an endless gallery, and a page of writing. It adds `/workspace` with sample paintings. A la carte.
 - `AustinTByrd/mercury/canvas-shell` adds `CanvasShell`, `CanvasCorner`, `CanvasBar`, `CanvasButton`, `CanvasSwitcher`, `CanvasZoom`, and `CanvasFullscreen`: floating controls, 48px tall, or 44px on small screens. A la carte.
+- A floating Pane has rounder corners, and buttons in `PaneHeader` can fill its width.
+- `ComboboxEmpty` no longer leaves a gap above the results.
 - Image canvas is a new template, `AustinTByrd/mercury/image-canvas`: a full screen of images that repeats in every direction and opens each one in Lightbox. Closing lands on the image you were looking at. It adds `/gallery` with sample paintings, loaded from the docs site. A la carte.
 - `AustinTByrd/mercury/canvas` adds `Canvas` and `CanvasPlane`: a surface you drag, scroll, pinch, or move with the arrow keys, plus `useCanvas` and `useCanvasValue`. A la carte.
 - List and detail is a new template, `AustinTByrd/mercury/list-detail`: an inbox beside the open conversation, with arrow keys, unread states, search, archive with Undo, and replies that keep their drafts. When narrow it is one column, and Back returns to the same place in the list. It adds `/inbox` with sample data. A la carte.

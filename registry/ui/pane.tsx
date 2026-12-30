@@ -368,7 +368,11 @@ function Pane({
         {...shared}
         className="absolute inset-y-2 right-2 z-30 w-(--pane-size) max-w-[calc(100%-1rem)] outline-none transition-[translate,opacity] duration-(--duration-standard) ease-(--ease-enter) data-closing:translate-x-10 data-closing:opacity-0 motion-reduce:data-closing:translate-x-0 starting:translate-x-10 starting:opacity-0 motion-reduce:starting:translate-x-0"
       >
-        <Elevated className="flex h-full overflow-hidden" offset={SURFACE_OFFSET.dialog}>
+        <Elevated
+          className="flex h-full overflow-hidden"
+          corners="2xl"
+          offset={SURFACE_OFFSET.dialog}
+        >
           <PaneScroller className={className} onClose={close}>
             {content}
           </PaneScroller>
@@ -502,7 +506,7 @@ function PaneHeader({
         </div>
         {children ? (
           <div
-            className="flex flex-wrap items-center gap-2 in-data-collapsed:invisible"
+            className="flex w-full flex-wrap items-center gap-2 in-data-collapsed:invisible"
             style={{ opacity: "calc(1 - var(--pane-progress) * 2.5)" }}
           >
             {children}

@@ -25,6 +25,7 @@ Bare names like `button` mean official shadcn. Mercury items use `AustinTByrd/me
 | An inbox, or any list beside what is open | The `list-detail` template |
 | A board or map of things to drag around and zoom | `Canvas`, with `CanvasPlane` |
 | Floating controls in the corners of a full screen canvas | `CanvasShell`, with `CanvasCorner`, `CanvasButton`, `CanvasSwitcher`, `CanvasZoom`, `CanvasFullscreen` |
+| A whole canvas app, with views, search, filters, and a pane | The `canvas-workspace` template |
 | An endless wall of images | The `image-canvas` template |
 | Inline banner | `Alert` |
 | Determinate progress | `Progress` |
@@ -140,4 +141,5 @@ Disable a rule only with a reason on the same line: `// eslint-disable-next-line
 - Settings: start from the template, `npx shadcn@latest add AustinTByrd/mercury/settings`, then replace `components/settings/data.ts`. By hand: `AppShell` → `Form` → `FormSubmit` → `toast.success`.
 - Data table: start from the template, `npx shadcn@latest add AustinTByrd/mercury/data-table`, then replace `components/customers/data.ts`. By hand: `AppShell` → `PaneLayout` → `DataTable` (`scrollX`, `getRowId`, `openRowId`) with a `Pane` for the row.
 - List and detail: when the detail is the main thing, start from the template, `npx shadcn@latest add AustinTByrd/mercury/list-detail`, then replace `components/inbox/data.ts`. When the list is, `PaneLayout` → `List`, with a `Pane` for the row.
+- Canvas app: start from the template, `npx shadcn@latest add AustinTByrd/mercury/canvas-workspace`, then replace `components/workspace/data.ts` and `components/image-canvas/data.ts`. By hand: `CanvasShell` → `Canvas` → `CanvasCorner` for the controls, with a floating `Pane` for what is open.
 - Page states: `Skeleton` (`data`/`sample` or `loading`) → `empty`/`emptyMessage` with `Empty` → `error` with `ErrorState`. Spinner only on pending controls.

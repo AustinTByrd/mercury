@@ -226,7 +226,7 @@ function ComboboxEmpty({
   return (
     <ComboboxPrimitive.Empty
       data-slot="combobox-empty"
-      className={cn("concentric-p-1 py-3 text-center text-sm text-muted-foreground", className)}
+      className={cn("concentric-p-1 py-3 text-center text-sm text-muted-foreground empty:p-0", className)}
       {...props}
     />
   )

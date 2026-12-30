@@ -194,6 +194,9 @@
       "@/components/ui/canvas": [
         "./registry/ui/canvas.tsx"
       ],
+      "@/components/workspace/*": [
+        "./registry/templates/canvas-workspace/*"
+      ],
       "@/components/image-canvas/*": [
         "./registry/templates/image-canvas/*"
       ],
