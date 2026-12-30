@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- List and detail is a new template, `AustinTByrd/mercury/list-detail`: an inbox beside the open conversation, with arrow keys, unread states, search, archive with Undo, and replies that keep their drafts. When narrow it is one column, and Back returns to the same place in the list. It adds `/inbox` with sample data. A la carte.
 - Settings is a new template, `AustinTByrd/mercury/settings`: section nav, one form across every section, a save bar with unsaved, saving, saved, and failed states, a warning before leaving with unsaved changes, and a delete that asks for the workspace name. It adds `/settings` with sample data. A la carte.
 - `FormSubmit` accepts `variant`.
 - Templates joins the docs, starting with `AustinTByrd/mercury/data-table`: a customers screen with search, filters, saved views, a frozen column, inline edit, expandable rows, bulk actions with Undo, and a row that opens beside the table or over it. It adds `/customers` with sample data. A la carte.

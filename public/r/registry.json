@@ -2632,6 +2632,71 @@
       "type": "registry:block"
     },
     {
+      "name": "list-detail",
+      "title": "List and detail",
+      "description": "A full inbox screen: a list beside the open conversation, arrow keys, unread states, search, archive with Undo, and replies that keep their drafts. One column when narrow, where Back returns to the same place in the list. Adds /inbox with sample data to replace.",
+      "dependencies": [
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/mercury/app-shell",
+        "AustinTByrd/mercury/avatar",
+        "AustinTByrd/mercury/button",
+        "AustinTByrd/mercury/empty",
+        "AustinTByrd/mercury/input",
+        "AustinTByrd/mercury/sidebar",
+        "AustinTByrd/mercury/spinner",
+        "AustinTByrd/mercury/tabs",
+        "AustinTByrd/mercury/textarea",
+        "AustinTByrd/mercury/toast",
+        "AustinTByrd/mercury/tooltip",
+        "AustinTByrd/mercury/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/templates/list-detail/data.ts",
+          "type": "registry:component",
+          "target": "components/inbox/data.ts"
+        },
+        {
+          "path": "registry/templates/list-detail/use-open.ts",
+          "type": "registry:component",
+          "target": "components/inbox/use-open.ts"
+        },
+        {
+          "path": "registry/templates/list-detail/conversation-list.tsx",
+          "type": "registry:component",
+          "target": "components/inbox/conversation-list.tsx"
+        },
+        {
+          "path": "registry/templates/list-detail/reply.tsx",
+          "type": "registry:component",
+          "target": "components/inbox/reply.tsx"
+        },
+        {
+          "path": "registry/templates/list-detail/conversation-view.tsx",
+          "type": "registry:component",
+          "target": "components/inbox/conversation-view.tsx"
+        },
+        {
+          "path": "registry/templates/list-detail/inbox.tsx",
+          "type": "registry:component",
+          "target": "components/inbox/inbox.tsx"
+        },
+        {
+          "path": "registry/templates/list-detail/page.tsx",
+          "type": "registry:page",
+          "target": "app/inbox/page.tsx"
+        }
+      ],
+      "docs": "Open /inbox. Replace the sample conversations, ME, and sendReply in components/inbox/data.ts with your own. Archiving confirms with a toast, so the app needs ToastProvider and Toaster at its root. Apps made with the Mercury starter already have them.",
+      "categories": [
+        "templates"
+      ],
+      "type": "registry:block"
+    },
+    {
       "name": "agent",
       "title": "Mercury Agent Pack",
       "description": "Agent instructions and a Cursor skill that tell models to search Mercury before writing UI. Installs with the base so every new project starts with the same conventions.",

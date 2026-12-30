@@ -169,6 +169,71 @@
         }
       ],
       "docs": "Open /settings. Replace the schema, sample values, saveSettings, and deleteWorkspace in components/settings/data.ts with your own. Set backHref on Settings to the page people came from."
+    },
+    {
+      "name": "list-detail",
+      "type": "registry:block",
+      "title": "List and detail",
+      "description": "A full inbox screen: a list beside the open conversation, arrow keys, unread states, search, archive with Undo, and replies that keep their drafts. One column when narrow, where Back returns to the same place in the list. Adds /inbox with sample data to replace.",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/mercury/app-shell",
+        "AustinTByrd/mercury/avatar",
+        "AustinTByrd/mercury/button",
+        "AustinTByrd/mercury/empty",
+        "AustinTByrd/mercury/input",
+        "AustinTByrd/mercury/sidebar",
+        "AustinTByrd/mercury/spinner",
+        "AustinTByrd/mercury/tabs",
+        "AustinTByrd/mercury/textarea",
+        "AustinTByrd/mercury/toast",
+        "AustinTByrd/mercury/tooltip",
+        "AustinTByrd/mercury/theme"
+      ],
+      "files": [
+        {
+          "path": "list-detail/data.ts",
+          "type": "registry:component",
+          "target": "components/inbox/data.ts"
+        },
+        {
+          "path": "list-detail/use-open.ts",
+          "type": "registry:component",
+          "target": "components/inbox/use-open.ts"
+        },
+        {
+          "path": "list-detail/conversation-list.tsx",
+          "type": "registry:component",
+          "target": "components/inbox/conversation-list.tsx"
+        },
+        {
+          "path": "list-detail/reply.tsx",
+          "type": "registry:component",
+          "target": "components/inbox/reply.tsx"
+        },
+        {
+          "path": "list-detail/conversation-view.tsx",
+          "type": "registry:component",
+          "target": "components/inbox/conversation-view.tsx"
+        },
+        {
+          "path": "list-detail/inbox.tsx",
+          "type": "registry:component",
+          "target": "components/inbox/inbox.tsx"
+        },
+        {
+          "path": "list-detail/page.tsx",
+          "type": "registry:page",
+          "target": "app/inbox/page.tsx"
+        }
+      ],
+      "docs": "Open /inbox. Replace the sample conversations, ME, and sendReply in components/inbox/data.ts with your own. Archiving confirms with a toast, so the app needs ToastProvider and Toaster at its root. Apps made with the Mercury starter already have them."
     }
   ]
 }
