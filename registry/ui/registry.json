@@ -407,7 +407,7 @@
       "title": "Lightbox",
       "description": "ramka lightbox on Mercury tokens: a morph from the thumbnail, swipe, pinch to zoom, pull to dismiss, and Button controls, plus a gallery that builds the whole viewer from an array of images.",
       "dependencies": [
-        "@ramka/react",
+        "@ramka/react@0.0.2",
         "@heroicons/react"
       ],
       "registryDependencies": [
@@ -521,6 +521,51 @@
           "path": "table-edit.tsx",
           "type": "registry:ui",
           "target": "components/ui/table-edit.tsx"
+        }
+      ]
+    },
+    {
+      "name": "canvas",
+      "type": "registry:ui",
+      "title": "Canvas",
+      "description": "A surface that moves in every direction. Drag, scroll, pinch, or use the arrow keys, with hooks that read and move the view.",
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/mercury/motion",
+        "AustinTByrd/mercury/theme"
+      ],
+      "files": [
+        {
+          "path": "canvas.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/canvas.tsx"
+        }
+      ]
+    },
+    {
+      "name": "canvas-shell",
+      "type": "registry:ui",
+      "title": "Canvas shell",
+      "description": "A full screen canvas with controls floating in its corners: a menu, a view switcher, search and actions, zoom, and full screen. Leaves room for a Pane over the right side.",
+      "dependencies": [
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/mercury/button",
+        "AustinTByrd/mercury/canvas",
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/motion",
+        "AustinTByrd/mercury/tabs",
+        "AustinTByrd/mercury/tooltip",
+        "AustinTByrd/mercury/typography",
+        "AustinTByrd/mercury/theme"
+      ],
+      "files": [
+        {
+          "path": "canvas-shell.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/canvas-shell.tsx"
         }
       ]
     },

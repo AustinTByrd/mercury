@@ -188,6 +188,15 @@
       "@/components/ui/pane": [
         "./registry/ui/pane.tsx"
       ],
+      "@/components/ui/canvas-shell": [
+        "./registry/ui/canvas-shell.tsx"
+      ],
+      "@/components/ui/canvas": [
+        "./registry/ui/canvas.tsx"
+      ],
+      "@/components/image-canvas/*": [
+        "./registry/templates/image-canvas/*"
+      ],
       "@/components/inbox/*": [
         "./registry/templates/list-detail/*"
       ],

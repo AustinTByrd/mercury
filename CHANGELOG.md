@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Lightbox installs `@ramka/react` 0.0.2, the version it was built for. Later versions changed their API, so new installs did not build. If yours does not, run `npm install @ramka/react@0.0.2`.
+- `AustinTByrd/mercury/canvas-shell` adds `CanvasShell`, `CanvasCorner`, `CanvasBar`, `CanvasButton`, `CanvasSwitcher`, `CanvasZoom`, and `CanvasFullscreen`: floating controls, 48px tall, or 44px on small screens. A la carte.
+- Image canvas is a new template, `AustinTByrd/mercury/image-canvas`: a full screen of images that repeats in every direction and opens each one in Lightbox. Closing lands on the image you were looking at. It adds `/gallery` with sample paintings, loaded from the docs site. A la carte.
+- `AustinTByrd/mercury/canvas` adds `Canvas` and `CanvasPlane`: a surface you drag, scroll, pinch, or move with the arrow keys, plus `useCanvas` and `useCanvasValue`. A la carte.
 - List and detail is a new template, `AustinTByrd/mercury/list-detail`: an inbox beside the open conversation, with arrow keys, unread states, search, archive with Undo, and replies that keep their drafts. When narrow it is one column, and Back returns to the same place in the list. It adds `/inbox` with sample data. A la carte.
 - Settings is a new template, `AustinTByrd/mercury/settings`: section nav, one form across every section, a save bar with unsaved, saving, saved, and failed states, a warning before leaving with unsaved changes, and a delete that asks for the workspace name. It adds `/settings` with sample data. A la carte.
 - `FormSubmit` accepts `variant`.

@@ -89,6 +89,9 @@ export const dedicatedSlugs = new Set([
   "data-table",
   "settings",
   "list-detail",
+  "canvas",
+  "canvas-shell",
+  "image-canvas",
 ])
 
 export const catalog: CatalogItem[] = [
@@ -160,6 +163,20 @@ export const catalog: CatalogItem[] = [
     title: "Button",
     description:
       "An elevated default. Primary is the one action a view is about.",
+    category: "Components",
+  },
+  {
+    slug: "canvas",
+    title: "Canvas",
+    description:
+      "A surface you drag, scroll, and pinch in every direction.",
+    category: "Components",
+  },
+  {
+    slug: "canvas-shell",
+    title: "Canvas shell",
+    description:
+      "Floating controls for the corners of a full screen canvas, with room for a pane.",
     category: "Components",
   },
   {
@@ -463,6 +480,13 @@ export const catalog: CatalogItem[] = [
     title: "List and detail",
     description:
       "An inbox beside the open conversation. On a phone it is one column, and Back keeps your place.",
+    category: "Templates",
+  },
+  {
+    slug: "image-canvas",
+    title: "Image canvas",
+    description:
+      "Images that repeat in every direction. Drag to look around, and press one to open it.",
     category: "Templates",
   },
 ]

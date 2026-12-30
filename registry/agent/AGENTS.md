@@ -23,6 +23,9 @@ Bare names like `button` mean official shadcn. Mercury items use `AustinTByrd/me
 | A whole data table screen | The `data-table` template |
 | A whole settings screen | The `settings` template |
 | An inbox, or any list beside what is open | The `list-detail` template |
+| A board or map of things to drag around and zoom | `Canvas`, with `CanvasPlane` |
+| Floating controls in the corners of a full screen canvas | `CanvasShell`, with `CanvasCorner`, `CanvasButton`, `CanvasSwitcher`, `CanvasZoom`, `CanvasFullscreen` |
+| An endless wall of images | The `image-canvas` template |
 | Inline banner | `Alert` |
 | Determinate progress | `Progress` |
 | Forms | `useMercuryForm`, `Form`, `FormInput`, `FormTextarea`, `FormField`, `FormSubmit` |

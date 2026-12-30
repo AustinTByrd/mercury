@@ -4,7 +4,7 @@
   "title": "Lightbox",
   "description": "ramka lightbox on Mercury tokens: a morph from the thumbnail, swipe, pinch to zoom, pull to dismiss, and Button controls, plus a gallery that builds the whole viewer from an array of images.",
   "dependencies": [
-    "@ramka/react",
+    "@ramka/react@0.0.2",
     "@heroicons/react"
   ],
   "registryDependencies": [

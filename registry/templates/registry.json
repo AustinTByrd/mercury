@@ -234,6 +234,51 @@
         }
       ],
       "docs": "Open /inbox. Replace the sample conversations, ME, and sendReply in components/inbox/data.ts with your own. Archiving confirms with a toast, so the app needs ToastProvider and Toaster at its root. Apps made with the Mercury starter already have them."
+    },
+    {
+      "name": "image-canvas",
+      "type": "registry:block",
+      "title": "Image canvas",
+      "description": "A full screen of images that repeats in every direction. Drag, scroll, pinch, or use the arrow keys, and press an image to open it in Lightbox. Adds /gallery with sample paintings to replace.",
+      "categories": [
+        "templates"
+      ],
+      "registryDependencies": [
+        "AustinTByrd/mercury/canvas",
+        "AustinTByrd/mercury/canvas-shell",
+        "AustinTByrd/mercury/empty",
+        "AustinTByrd/mercury/image",
+        "AustinTByrd/mercury/lightbox",
+        "AustinTByrd/mercury/theme"
+      ],
+      "files": [
+        {
+          "path": "image-canvas/data.ts",
+          "type": "registry:component",
+          "target": "components/image-canvas/data.ts"
+        },
+        {
+          "path": "image-canvas/layout.ts",
+          "type": "registry:component",
+          "target": "components/image-canvas/layout.ts"
+        },
+        {
+          "path": "image-canvas/image-wall.tsx",
+          "type": "registry:component",
+          "target": "components/image-canvas/image-wall.tsx"
+        },
+        {
+          "path": "image-canvas/image-canvas.tsx",
+          "type": "registry:component",
+          "target": "components/image-canvas/image-canvas.tsx"
+        },
+        {
+          "path": "image-canvas/page.tsx",
+          "type": "registry:page",
+          "target": "app/gallery/page.tsx"
+        }
+      ],
+      "docs": "Open /gallery. Replace the sample paintings in components/image-canvas/data.ts with your images. Each needs its real width and height, and a small version for the canvas."
     }
   ]
 }
