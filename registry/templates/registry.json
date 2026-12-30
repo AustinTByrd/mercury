@@ -1,0 +1,91 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "items": [
+    {
+      "name": "data-table",
+      "type": "registry:block",
+      "title": "Data table",
+      "description": "A full customers screen: search, filters, saved views, a frozen column, inline edit, expandable rows, bulk actions, and a row that opens beside the table or over it. Adds /customers with sample data to replace.",
+      "categories": [
+        "templates"
+      ],
+      "dependencies": [
+        "@heroicons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "AustinTByrd/mercury/app-shell",
+        "AustinTByrd/mercury/avatar",
+        "AustinTByrd/mercury/badge",
+        "AustinTByrd/mercury/button",
+        "AustinTByrd/mercury/dialog",
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/empty",
+        "AustinTByrd/mercury/input",
+        "AustinTByrd/mercury/menu",
+        "AustinTByrd/mercury/mercury-provider",
+        "AustinTByrd/mercury/pane",
+        "AustinTByrd/mercury/sidebar",
+        "AustinTByrd/mercury/table",
+        "AustinTByrd/mercury/table-edit",
+        "AustinTByrd/mercury/tabs",
+        "AustinTByrd/mercury/toast",
+        "AustinTByrd/mercury/tooltip",
+        "AustinTByrd/mercury/theme"
+      ],
+      "files": [
+        {
+          "path": "data-table/data.ts",
+          "type": "registry:component",
+          "target": "components/customers/data.ts"
+        },
+        {
+          "path": "data-table/customer-fields.tsx",
+          "type": "registry:component",
+          "target": "components/customers/customer-fields.tsx"
+        },
+        {
+          "path": "data-table/use-views.ts",
+          "type": "registry:component",
+          "target": "components/customers/use-views.ts"
+        },
+        {
+          "path": "data-table/view-bar.tsx",
+          "type": "registry:component",
+          "target": "components/customers/view-bar.tsx"
+        },
+        {
+          "path": "data-table/toolbar.tsx",
+          "type": "registry:component",
+          "target": "components/customers/toolbar.tsx"
+        },
+        {
+          "path": "data-table/bulk-bar.tsx",
+          "type": "registry:component",
+          "target": "components/customers/bulk-bar.tsx"
+        },
+        {
+          "path": "data-table/invoice-list.tsx",
+          "type": "registry:component",
+          "target": "components/customers/invoice-list.tsx"
+        },
+        {
+          "path": "data-table/customer-pane.tsx",
+          "type": "registry:component",
+          "target": "components/customers/customer-pane.tsx"
+        },
+        {
+          "path": "data-table/customers.tsx",
+          "type": "registry:component",
+          "target": "components/customers/customers.tsx"
+        },
+        {
+          "path": "data-table/page.tsx",
+          "type": "registry:page",
+          "target": "app/customers/page.tsx"
+        }
+      ],
+      "docs": "Open /customers. Replace the sample list in components/customers/data.ts with your data. Bulk actions confirm with a toast, so the app needs ToastProvider and Toaster at its root. Apps made with the Mercury starter already have them."
+    }
+  ]
+}

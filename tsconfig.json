@@ -182,6 +182,15 @@
       "@/components/ui/table": [
         "./registry/ui/table.tsx"
       ],
+      "@/components/ui/table-edit": [
+        "./registry/ui/table-edit.tsx"
+      ],
+      "@/components/ui/pane": [
+        "./registry/ui/pane.tsx"
+      ],
+      "@/components/customers/*": [
+        "./registry/templates/data-table/*"
+      ],
       "@/components/ui/sidebar": [
         "./registry/ui/sidebar.tsx"
       ],

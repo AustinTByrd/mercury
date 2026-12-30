@@ -7,6 +7,7 @@
     "registry/lib/registry.json",
     "registry/ui/registry.json",
     "registry/components/registry.json",
+    "registry/templates/registry.json",
     "registry/agent/registry.json"
   ]
 }

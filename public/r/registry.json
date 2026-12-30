@@ -1834,14 +1834,19 @@
     {
       "name": "table",
       "title": "Table",
-      "description": "TanStack Table and Virtual, with cells that split, stretch, and snap as the container widens. Merged values strain toward their column, then click into place.",
+      "description": "TanStack Table and Virtual. Cells split, stretch, and snap as the container widens, or the table scrolls sideways past a frozen column. Sorting, selection, expandable rows, and row opening are opt-in.",
       "dependencies": [
         "@tanstack/react-table",
-        "@tanstack/react-virtual"
+        "@tanstack/react-virtual",
+        "@heroicons/react"
       ],
       "registryDependencies": [
         "utils",
+        "AustinTByrd/mercury/button",
+        "AustinTByrd/mercury/checkbox",
         "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/fluid-hover",
+        "AustinTByrd/mercury/motion",
         "AustinTByrd/mercury/theme"
       ],
       "files": [
@@ -1849,6 +1854,57 @@
           "path": "registry/ui/table.tsx",
           "type": "registry:ui",
           "target": "components/ui/table.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "table-edit",
+      "title": "Table edit",
+      "description": "Edit a value where it sits: text that becomes an input, and a value picked from a short list. Made for Table cells, and works anywhere.",
+      "dependencies": [
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/mercury/input",
+        "AustinTByrd/mercury/menu",
+        "AustinTByrd/mercury/table",
+        "AustinTByrd/mercury/tooltip",
+        "AustinTByrd/mercury/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/table-edit.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/table-edit.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
+    {
+      "name": "pane",
+      "title": "Pane",
+      "description": "Detail beside a list, table, or canvas. It pushes the content, floats over it, or covers it as a sheet, and its header shrinks into a compact bar as you scroll.",
+      "dependencies": [
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/mercury/button",
+        "AustinTByrd/mercury/drag-handle",
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/mercury-provider",
+        "AustinTByrd/mercury/motion",
+        "AustinTByrd/mercury/sheet",
+        "AustinTByrd/mercury/typography",
+        "AustinTByrd/mercury/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/ui/pane.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pane.tsx"
         }
       ],
       "type": "registry:ui"
@@ -2405,6 +2461,92 @@
         }
       ],
       "type": "registry:component"
+    },
+    {
+      "name": "data-table",
+      "title": "Data table",
+      "description": "A full customers screen: search, filters, saved views, a frozen column, inline edit, expandable rows, bulk actions, and a row that opens beside the table or over it. Adds /customers with sample data to replace.",
+      "dependencies": [
+        "@heroicons/react",
+        "motion"
+      ],
+      "registryDependencies": [
+        "AustinTByrd/mercury/app-shell",
+        "AustinTByrd/mercury/avatar",
+        "AustinTByrd/mercury/badge",
+        "AustinTByrd/mercury/button",
+        "AustinTByrd/mercury/dialog",
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/empty",
+        "AustinTByrd/mercury/input",
+        "AustinTByrd/mercury/menu",
+        "AustinTByrd/mercury/mercury-provider",
+        "AustinTByrd/mercury/pane",
+        "AustinTByrd/mercury/sidebar",
+        "AustinTByrd/mercury/table",
+        "AustinTByrd/mercury/table-edit",
+        "AustinTByrd/mercury/tabs",
+        "AustinTByrd/mercury/toast",
+        "AustinTByrd/mercury/tooltip",
+        "AustinTByrd/mercury/theme"
+      ],
+      "files": [
+        {
+          "path": "registry/templates/data-table/data.ts",
+          "type": "registry:component",
+          "target": "components/customers/data.ts"
+        },
+        {
+          "path": "registry/templates/data-table/customer-fields.tsx",
+          "type": "registry:component",
+          "target": "components/customers/customer-fields.tsx"
+        },
+        {
+          "path": "registry/templates/data-table/use-views.ts",
+          "type": "registry:component",
+          "target": "components/customers/use-views.ts"
+        },
+        {
+          "path": "registry/templates/data-table/view-bar.tsx",
+          "type": "registry:component",
+          "target": "components/customers/view-bar.tsx"
+        },
+        {
+          "path": "registry/templates/data-table/toolbar.tsx",
+          "type": "registry:component",
+          "target": "components/customers/toolbar.tsx"
+        },
+        {
+          "path": "registry/templates/data-table/bulk-bar.tsx",
+          "type": "registry:component",
+          "target": "components/customers/bulk-bar.tsx"
+        },
+        {
+          "path": "registry/templates/data-table/invoice-list.tsx",
+          "type": "registry:component",
+          "target": "components/customers/invoice-list.tsx"
+        },
+        {
+          "path": "registry/templates/data-table/customer-pane.tsx",
+          "type": "registry:component",
+          "target": "components/customers/customer-pane.tsx"
+        },
+        {
+          "path": "registry/templates/data-table/customers.tsx",
+          "type": "registry:component",
+          "target": "components/customers/customers.tsx"
+        },
+        {
+          "path": "registry/templates/data-table/page.tsx",
+          "type": "registry:page",
+          "target": "app/customers/page.tsx"
+        }
+      ],
+      "docs": "Open /customers. Replace the sample list in components/customers/data.ts with your data. Bulk actions confirm with a toast, so the app needs ToastProvider and Toaster at its root. Apps made with the Mercury starter already have them.",
+      "categories": [
+        "templates"
+      ],
+      "type": "registry:block"
     },
     {
       "name": "agent",

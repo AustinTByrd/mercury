@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- Templates joins the docs, starting with `AustinTByrd/mercury/data-table`: a customers screen with search, filters, saved views, a frozen column, inline edit, expandable rows, bulk actions with Undo, and a row that opens beside the table or over it. It adds `/customers` with sample data. A la carte.
+- Pane is a new component. It holds detail beside a list, table, or canvas and pushes the content, floats over it, or covers it as a sheet. Its header shrinks into a 52px bar as you scroll. Below `breakpoints.md` it is a bottom sheet.
+- Table gains opt-in sideways scroll with a frozen column, sorting, selection, expandable rows, row opening, hidden columns, and keyboard navigation. Tables that do not use them render as before.
+- Table edit is a new item with `EditableText` and `EditableSelect`, for changing a value where it sits.
+- AppShell’s main column can shrink, so wide content scrolls inside it instead of widening the page.
 - Spinner is a Mercury item. The upstream one imported a file that does not exist in Heroicons apps, so a new app from the starter failed `npm run build`.
 - `useMercuryForm` accepts Zod 3 and Zod 4 schemas. New apps install Zod 4, and Form did not typecheck there.
 - `setup` keeps an app's own `AGENTS.md`. It writes the agent conventions to `MERCURY.md` and asks for one `@MERCURY.md` line in `AGENTS.md`.

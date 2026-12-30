@@ -18,6 +18,9 @@ Bare names like `button` mean official shadcn. Mercury items use `AustinTByrd/me
 | Page loading | `Skeleton` (not Spinner) |
 | Empty view | `Empty`. `EmptyState` only for onboarding or fix-flow |
 | Failed page | `ErrorState` |
+| Detail beside a list, table, or canvas | `Pane` (push, float, or cover; a bottom sheet on a phone) |
+| Editing a value where it sits | `EditableText`, `EditableSelect` from `table-edit` |
+| A whole data table screen | The `data-table` template |
 | Inline banner | `Alert` |
 | Determinate progress | `Progress` |
 | Forms | `useMercuryForm`, `Form`, `FormInput`, `FormTextarea`, `FormField`, `FormSubmit` |
@@ -51,7 +54,7 @@ Dialog = modal. Sheet = side detail. Drawer = swipe or mobile. Popover = anchore
 
 ### Upstream shadcn (not `@mercury/*`)
 
-`field`, `label`, `spinner`, `separator` — installed by Form and Sidebar. File pickers: `@mercury/file-upload` a la carte.
+`field`, `label`, `separator` — installed by Form and Sidebar. File pickers: `@mercury/file-upload` a la carte.
 
 ## Style
 
@@ -130,6 +133,6 @@ Disable a rule only with a reason on the same line: `// eslint-disable-next-line
 ## Recipes
 
 - Settings: `AppShell` → `Form` → `FormSubmit` → `toast.success`.
-- Data table: `AppShell` → `Table` → `Pagination` → row opens `Sheet` or `Dialog`.
-- List and detail: `List` → row opens `Sheet`.
+- Data table: start from the template, `npx shadcn@latest add AustinTByrd/mercury/data-table`, then replace `components/customers/data.ts`. By hand: `AppShell` → `PaneLayout` → `DataTable` (`scrollX`, `getRowId`, `openRowId`) with a `Pane` for the row.
+- List and detail: `PaneLayout` → `List`, with a `Pane` for the row.
 - Page states: `Skeleton` (`data`/`sample` or `loading`) → `empty`/`emptyMessage` with `Empty` → `error` with `ErrorState`. Spinner only on pending controls.

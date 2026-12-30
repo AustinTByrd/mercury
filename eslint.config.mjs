@@ -12,7 +12,8 @@ export default defineConfig([
   ...nextTs,
   ...mercury({
     names: ["Data Foundations", "Fluid Functionalism"],
-    source: ["registry/**", "components/ui/**"],
+    // Templates are app code once installed, so they meet every rule.
+    source: ["registry/{agent,base,components,lib,ui}/**", "components/ui/**"],
   }),
   {
     // Components resolve to registry/ui here, outside the components.json path.
@@ -20,6 +21,10 @@ export default defineConfig([
     // Consumers get these switched off for installed files. Here they stay
     // visible: they are findings in Mercury's own source.
     rules: asWarnings(sourceExemptions),
+  },
+  {
+    files: ["registry/templates/**"],
+    rules: Object.fromEntries(rules.map((rule) => [rule.id, "error"])),
   },
   {
     // Off for installed files, but Mercury's own source keeps to one icon set.

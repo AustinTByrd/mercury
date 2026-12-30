@@ -5,6 +5,7 @@ export const categories = [
   "Components",
   "Blocks",
   "Data display",
+  "Templates",
 ] as const
 
 export type CatalogCategory = (typeof categories)[number]
@@ -84,6 +85,8 @@ export const dedicatedSlugs = new Set([
   "dialog",
   "drawer",
   "sidebar",
+  "pane",
+  "data-table",
 ])
 
 export const catalog: CatalogItem[] = [
@@ -229,6 +232,13 @@ export const catalog: CatalogItem[] = [
     category: "Components",
   },
   {
+    slug: "pane",
+    title: "Pane",
+    description:
+      "Detail that pushes the content, floats over it, or covers it.",
+    category: "Components",
+  },
+  {
     slug: "popover",
     title: "Popover",
     description:
@@ -293,7 +303,8 @@ export const catalog: CatalogItem[] = [
   {
     slug: "table",
     title: "Table",
-    description: "Cells split, stretch, and snap as the container widens.",
+    description:
+      "Cells split and snap as the container widens, or scroll past a frozen column.",
     category: "Components",
   },
   {
@@ -431,14 +442,26 @@ export const catalog: CatalogItem[] = [
     category: "Data display",
     registry: "data-display",
   },
+  {
+    slug: "data-table",
+    title: "Data table",
+    description:
+      "Search, filters, saved views, inline edit, bulk actions, and a row that opens in a pane.",
+    category: "Templates",
+  },
 ]
+
+/** Templates are whole screens, so they live outside /component. */
+export function docsUrl(item: CatalogItem) {
+  return item.category === "Templates" ? `/templates/${item.slug}` : `/component/${item.slug}`
+}
 
 function navItemsFor(category: CatalogCategory) {
   return catalog
     .filter((item) => item.category === category && !item.hideFromNav)
     .map((item) => ({
       title: item.title,
-      url: `/component/${item.slug}`,
+      url: docsUrl(item),
     }))
 }
 
@@ -486,6 +509,11 @@ export function getDocsNav(): DocsNavItem[] {
       title: "Data display",
       url: firstUrl("Data display"),
       items: navItemsFor("Data display"),
+    },
+    {
+      title: "Templates",
+      url: firstUrl("Templates"),
+      items: navItemsFor("Templates"),
     },
   ]
 }

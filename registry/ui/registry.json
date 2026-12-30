@@ -477,14 +477,19 @@
       "name": "table",
       "type": "registry:ui",
       "title": "Table",
-      "description": "TanStack Table and Virtual, with cells that split, stretch, and snap as the container widens. Merged values strain toward their column, then click into place.",
+      "description": "TanStack Table and Virtual. Cells split, stretch, and snap as the container widens, or the table scrolls sideways past a frozen column. Sorting, selection, expandable rows, and row opening are opt-in.",
       "dependencies": [
         "@tanstack/react-table",
-        "@tanstack/react-virtual"
+        "@tanstack/react-virtual",
+        "@heroicons/react"
       ],
       "registryDependencies": [
         "utils",
+        "AustinTByrd/mercury/button",
+        "AustinTByrd/mercury/checkbox",
         "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/fluid-hover",
+        "AustinTByrd/mercury/motion",
         "AustinTByrd/mercury/theme"
       ],
       "files": [
@@ -492,6 +497,57 @@
           "path": "table.tsx",
           "type": "registry:ui",
           "target": "components/ui/table.tsx"
+        }
+      ]
+    },
+    {
+      "name": "table-edit",
+      "type": "registry:ui",
+      "title": "Table edit",
+      "description": "Edit a value where it sits: text that becomes an input, and a value picked from a short list. Made for Table cells, and works anywhere.",
+      "dependencies": [
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/mercury/input",
+        "AustinTByrd/mercury/menu",
+        "AustinTByrd/mercury/table",
+        "AustinTByrd/mercury/tooltip",
+        "AustinTByrd/mercury/theme"
+      ],
+      "files": [
+        {
+          "path": "table-edit.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/table-edit.tsx"
+        }
+      ]
+    },
+    {
+      "name": "pane",
+      "type": "registry:ui",
+      "title": "Pane",
+      "description": "Detail beside a list, table, or canvas. It pushes the content, floats over it, or covers it as a sheet, and its header shrinks into a compact bar as you scroll.",
+      "dependencies": [
+        "@heroicons/react"
+      ],
+      "registryDependencies": [
+        "utils",
+        "AustinTByrd/mercury/button",
+        "AustinTByrd/mercury/drag-handle",
+        "AustinTByrd/mercury/elevated",
+        "AustinTByrd/mercury/mercury-provider",
+        "AustinTByrd/mercury/motion",
+        "AustinTByrd/mercury/sheet",
+        "AustinTByrd/mercury/typography",
+        "AustinTByrd/mercury/theme"
+      ],
+      "files": [
+        {
+          "path": "pane.tsx",
+          "type": "registry:ui",
+          "target": "components/ui/pane.tsx"
         }
       ]
     },

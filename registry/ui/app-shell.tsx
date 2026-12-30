@@ -45,7 +45,7 @@ function AppShell({
         ) : null}
         <SidebarContent>{nav}</SidebarContent>
       </Sidebar>
-      <SidebarInset className="h-svh min-h-0">
+      <SidebarInset className="h-svh min-h-0 min-w-0">
         <header className="flex h-12 shrink-0 items-center gap-2 border-b border-border px-3">
           <SidebarTrigger />
           {title ? (

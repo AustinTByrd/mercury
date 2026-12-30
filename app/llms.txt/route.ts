@@ -1,4 +1,4 @@
-import { catalog, initCommand, OWNER_REPO, registrySlug } from "@/lib/catalog"
+import { catalog, docsUrl, initCommand, OWNER_REPO, registrySlug } from "@/lib/catalog"
 import { GUARDRAILS_MARKDOWN_PATH } from "@/lib/guardrails-docs"
 
 function llmsTxt() {
@@ -25,6 +25,9 @@ function llmsTxt() {
     "- Failed page → ErrorState",
     "- Inline banner → Alert (not ErrorState)",
     "- Progress bar → Progress",
+    "- Detail beside a list, table, or canvas → Pane (push, float, or cover). A bottom sheet on a phone",
+    "- Editing a value where it sits → EditableText / EditableSelect (table-edit)",
+    "- A whole data table screen → the data-table template",
     "- Forms → useMercuryForm + Form / FormInput / FormTextarea / FormField / FormSubmit",
     "- Searchable select → Combobox",
     "- Date field → DatePicker",
@@ -76,13 +79,13 @@ function llmsTxt() {
     "",
     "## Upstream shadcn (not @mercury/*)",
     "",
-    "field, label, spinner, separator — pulled by Form/Sidebar. File pickers: @mercury/file-upload a la carte.",
+    "field, label, separator — pulled by Form/Sidebar. File pickers: @mercury/file-upload a la carte.",
     "",
     "## Recipes",
     "",
     "- Settings form: AppShell → Form + Combobox/Switch → FormSubmit → toast.success",
-    "- Data table: AppShell → Table → Pagination → Sheet/Dialog for row",
-    "- List + detail: List → Sheet on select",
+    `- Data table: start from the template, npx shadcn@latest add ${OWNER_REPO}/data-table, then replace components/customers/data.ts. By hand: AppShell → PaneLayout → DataTable (scrollX, getRowId, openRowId) + Pane for the row`,
+    "- List + detail: PaneLayout → List + Pane on select",
     "- Page states: Skeleton (data/sample or loading) → empty/emptyMessage with Empty → error with ErrorState. Spinner only on pending controls.",
     "",
     "## Documentation",
@@ -134,6 +137,17 @@ function llmsTxt() {
       .map(
         (item) =>
           `- [${item.title}](/component/${item.slug}): ${item.description} [Install](/r/${registrySlug(item.slug)}.json) — npx shadcn@latest add ${OWNER_REPO}/${registrySlug(item.slug)}`
+      ),
+    "",
+    "## Templates",
+    "",
+    "Whole screens. Each installs its page, its parts, and sample data to replace.",
+    "",
+    ...catalog
+      .filter((item) => item.category === "Templates")
+      .map(
+        (item) =>
+          `- [${item.title}](${docsUrl(item)}): ${item.description} [Install](/r/${registrySlug(item.slug)}.json) — npx shadcn@latest add ${OWNER_REPO}/${registrySlug(item.slug)}`
       ),
     "",
   ].join("\n")
