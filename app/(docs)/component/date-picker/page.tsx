@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { CalendarDemo, DatePickerDemo } from "@/app/demos/date-picker-docs"
+import { CodeBlock } from "@/components/site/code-block"
 import {
   DocsArticle,
   DocsProse,
@@ -20,8 +21,15 @@ const toc = [
   { id: "overview", title: "Overview" },
   { id: "picker", title: "Date picker" },
   { id: "calendar", title: "Calendar alone" },
+  { id: "form", title: "In a form" },
   { id: "api", title: "API" },
 ]
+
+const formSample = `<FormField label="Deliver by" name="due">
+  {(field) => (
+    <DatePicker onValueChange={field.onChange} value={field.value} />
+  )}
+</FormField>`
 
 export default function DatePickerPage() {
   const item = getCatalogItem("date-picker")
@@ -46,6 +54,14 @@ export default function DatePickerPage() {
           and the selected day fills with primary.
         </DocsProse>
         <CalendarDemo />
+      </DocsSection>
+      <DocsSection id="form" title="In a form">
+        <DocsProse>
+          Inside <Link href="/component/form">Form</Link>, wrap DatePicker in{" "}
+          <code>FormField</code> and bind <code>value</code> and{" "}
+          <code>onValueChange</code>.
+        </DocsProse>
+        <CodeBlock>{formSample}</CodeBlock>
       </DocsSection>
       <DocsSection id="api" title="API">
         <DocsTable

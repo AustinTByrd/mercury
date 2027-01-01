@@ -526,6 +526,8 @@ function FeedbackPopItem({ entry }: { entry: FeedbackPopEntry }) {
   )
 }
 
+const neverChanges = () => () => {}
+
 /** Renders active pops for the nearest provider root (or the viewport). */
 function FeedbackPopHost() {
   const root = React.useContext(FeedbackPopRootContext)
@@ -534,11 +536,11 @@ function FeedbackPopHost() {
     getSnapshot,
     getServerSnapshot
   )
-  const [mounted, setMounted] = React.useState(false)
-
-  React.useEffect(() => {
-    setMounted(true)
-  }, [])
+  const mounted = React.useSyncExternalStore(
+    neverChanges,
+    () => true,
+    () => false
+  )
 
   if (!mounted) return null
 

@@ -1138,8 +1138,9 @@ const INSTALLED_SOURCE = [
 const KEPT_IN_SOURCE = new Set(["shadcn/no-raw-colors", "shadcn/no-unknown-classes"])
 
 /**
- * Rules from other plugins that Mercury's own source does not follow. Fixing
- * them in an app would fork the component, so they are off for installed files.
+ * Rules from other plugins that Mercury's source does not follow, or did not in
+ * versions an app may still have. Fixing them in an app would fork the
+ * component, so they are off for installed files.
  */
 export const sourceExemptions = [
   "@next/next/no-img-element",

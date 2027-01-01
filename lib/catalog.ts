@@ -371,7 +371,7 @@ export const catalog: CatalogItem[] = [
     slug: "avatar",
     title: "Avatar",
     description:
-      "Image or initials on Data Foundations fills, and a stack whose gaps are a real CSS mask.",
+      "Image or initials on quiet Data Foundations tints, and a stack whose gaps are a real CSS mask.",
     category: "Components",
   },
   {
@@ -522,7 +522,7 @@ export function getDocsNav(): DocsNavItem[] {
       title: "Overview",
       url: "/",
       items: [
-        { title: "Quick start", url: "/" },
+        { title: "Introduction", url: "/" },
         { title: "Showcase", url: "/showcase" },
         { title: "Design guidelines", url: "/guidelines" },
       ],

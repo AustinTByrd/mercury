@@ -2,6 +2,7 @@ import type { Metadata } from "next"
 import Link from "next/link"
 
 import { SelectDemo } from "@/app/demos/select-docs"
+import { CodeBlock } from "@/components/site/code-block"
 import {
   DocsArticle,
   DocsProse,
@@ -19,8 +20,20 @@ export const metadata: Metadata = {
 const toc = [
   { id: "overview", title: "Overview" },
   { id: "anatomy", title: "Anatomy" },
+  { id: "form", title: "In a form" },
   { id: "api", title: "API" },
 ]
+
+const formSample = `<FormField label="Shipping" name="ship">
+  {(field, _invalid, control) => (
+    <Select onValueChange={field.onChange} value={field.value}>
+      <SelectTrigger {...control} className="w-full" onBlur={field.onBlur} ref={field.ref}>
+        <SelectValue />
+      </SelectTrigger>
+      <SelectContent>{/* SelectItem */}</SelectContent>
+    </Select>
+  )}
+</FormField>`
 
 export default function SelectPage() {
   const item = getCatalogItem("select")
@@ -40,6 +53,15 @@ export default function SelectPage() {
           <Link href="/component/combobox">Combobox</Link>.
         </DocsProse>
         <SelectDemo />
+      </DocsSection>
+      <DocsSection id="form" title="In a form">
+        <DocsProse>
+          Inside <Link href="/component/form">Form</Link>, wrap Select in{" "}
+          <code>FormField</code>. Spread <code>control</code> onto{" "}
+          <code>SelectTrigger</code>, and bind <code>value</code> and{" "}
+          <code>onValueChange</code>.
+        </DocsProse>
+        <CodeBlock>{formSample}</CodeBlock>
       </DocsSection>
       <DocsSection id="api" title="API">
         <DocsTable

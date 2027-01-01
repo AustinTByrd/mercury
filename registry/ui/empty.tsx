@@ -104,6 +104,20 @@ function useEmptyState() {
   return ctx
 }
 
+/** Remembers that someone pressed or typed, until the answer is taken. */
+function useInteraction() {
+  const interacted = React.useRef(false)
+  const mark = React.useCallback(() => {
+    interacted.current = true
+  }, [])
+  const take = React.useCallback(() => {
+    const value = interacted.current
+    interacted.current = false
+    return value
+  }, [])
+  return { mark, take }
+}
+
 export interface EmptyStateProps
   extends useRender.ComponentProps<"div">,
     React.ComponentProps<"div"> {
@@ -151,18 +165,13 @@ function EmptyState({
     [isControlled, onStatusChange]
   )
 
-  const rootRef = React.useRef<HTMLDivElement | null>(null)
   const contentRef = React.useRef<HTMLDivElement | null>(null)
-  const interactedRef = React.useRef(false)
+  const { mark: markInteraction, take: takeInteraction } = useInteraction()
   const prevStatusRef = React.useRef<EmptyStateStatus>(effectiveStatus)
   const prevRevealedRef = React.useRef(isRevealed)
   const copyAnnouncementRef = React.useRef("")
 
   const [liveMessage, setLiveMessage] = React.useState("")
-
-  const markInteraction = React.useCallback(() => {
-    interactedRef.current = true
-  }, [])
 
   const registerCopyAnnouncement = React.useCallback((text: string) => {
     copyAnnouncementRef.current = text
@@ -191,18 +200,16 @@ function EmptyState({
     const wasRevealed = prevRevealedRef.current
     prevRevealedRef.current = isRevealed
 
-    if (!wasRevealed && isRevealed && interactedRef.current) {
-      interactedRef.current = false
+    if (wasRevealed === isRevealed) return
+    const interacted = takeInteraction()
+
+    if (isRevealed && interacted) {
       const frame = window.requestAnimationFrame(() => {
         contentRef.current?.focus({ preventScroll: true })
       })
       return () => window.cancelAnimationFrame(frame)
     }
-
-    if (wasRevealed && !isRevealed) {
-      interactedRef.current = false
-    }
-  }, [isRevealed])
+  }, [isRevealed, takeInteraction])
 
   const contextValue = React.useMemo<EmptyStateContextValue>(
     () => ({
@@ -230,7 +237,6 @@ function EmptyState({
     <EmptyStateContext.Provider value={contextValue}>
       {useRender({
         defaultTagName: "div",
-        ref: rootRef,
         props: mergeProps<"div">(
           {
             "aria-busy": isBusy ? true : undefined,
@@ -239,10 +245,10 @@ function EmptyState({
             "data-slot": "empty-state",
             "data-status": effectiveStatus,
             onPointerDownCapture: () => {
-              if (!isRevealed) interactedRef.current = true
+              if (!isRevealed) markInteraction()
             },
             onKeyDownCapture: () => {
-              if (!isRevealed) interactedRef.current = true
+              if (!isRevealed) markInteraction()
             },
             children: (
               <>

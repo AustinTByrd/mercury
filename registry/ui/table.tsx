@@ -172,7 +172,9 @@ function useColumnSplits(
   splits: readonly ColumnSplit[]
 ) {
   const splitsRef = useRef(splits)
-  splitsRef.current = splits
+  useLayoutEffect(() => {
+    splitsRef.current = splits
+  }, [splits])
 
   useLayoutEffect(() => {
     const el = ref.current
@@ -630,7 +632,9 @@ function RowPanel({
 }) {
   const ref = useRef<HTMLDivElement>(null)
   const measureRef = useRef(onMeasure)
-  measureRef.current = onMeasure
+  useLayoutEffect(() => {
+    measureRef.current = onMeasure
+  }, [onMeasure])
 
   useLayoutEffect(() => {
     const el = ref.current

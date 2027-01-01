@@ -171,7 +171,7 @@ function PaneResizeHandle({
 }) {
   const [dragging, setDragging] = React.useState(false)
   const start = React.useRef({ x: 0, size: 0 })
-  const handle = useDragHandle<HTMLDivElement>({ orientation: "vertical", dragging })
+  const { ref, handlers, dataAttributes, ...grip } = useDragHandle<HTMLDivElement>({ orientation: "vertical", dragging })
   const clamp = (next: number) => Math.round(Math.min(max, Math.max(min, next)))
 
   const end = () => {
@@ -188,13 +188,13 @@ function PaneResizeHandle({
       aria-valuenow={size}
       className="absolute inset-y-0 left-0 z-40 flex w-3 cursor-ew-resize touch-none items-center justify-center outline-none"
       data-slot="pane-resize"
-      ref={handle.ref}
+      ref={ref}
       role="separator"
       tabIndex={0}
-      {...handle.dataAttributes}
-      onBlur={() => handle.handlers.onBlur()}
+      {...dataAttributes}
+      onBlur={() => handlers.onBlur()}
       onDoubleClick={() => onResize(initial)}
-      onFocus={handle.handlers.onFocus}
+      onFocus={handlers.onFocus}
       onKeyDown={(event) => {
         const step = event.shiftKey ? 48 : 16
         if (event.key === "ArrowLeft") onResize(clamp(size + step))
@@ -213,15 +213,15 @@ function PaneResizeHandle({
         setDragging(true)
         onDragging(true)
       }}
-      onPointerEnter={handle.handlers.onPointerEnter}
-      onPointerLeave={handle.handlers.onPointerLeave}
+      onPointerEnter={handlers.onPointerEnter}
+      onPointerLeave={handlers.onPointerLeave}
       onPointerMove={(event) => {
-        handle.handlers.onPointerMove(event)
+        handlers.onPointerMove(event)
         if (dragging) onResize(clamp(start.current.size + start.current.x - event.clientX))
       }}
       onPointerUp={end}
     >
-      <DragHandleGrip handle={handle} />
+      <DragHandleGrip handle={grip} />
     </div>
   )
 }

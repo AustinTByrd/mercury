@@ -97,7 +97,7 @@ function llmsTxt() {
     "",
     "## Documentation",
     "",
-    "- [Quick start](/)",
+    "- [Introduction](/)",
     "- [Design guidelines](/guidelines)",
     "- [Registry index](/r/registry.json)",
     "- [AGENTS.md](/r/agent.json) — install agent pack for project conventions",

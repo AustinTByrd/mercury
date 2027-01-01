@@ -53,6 +53,12 @@ function getStore(storageKey: string, fallback: ThemeMode): ThemeStore {
   return store
 }
 
+/** Every provider on the same key hears about it. */
+function writeStore(store: ThemeStore, theme: ThemeMode) {
+  store.theme = theme
+  store.listeners.forEach((listener) => listener())
+}
+
 function subscribeStore(store: ThemeStore, onStoreChange: () => void) {
   store.listeners.add(onStoreChange)
   return () => {
@@ -298,8 +304,7 @@ function ThemeProviderInner({
           event.newValue === "system"
             ? event.newValue
             : defaultTheme
-        store.theme = next
-        store.listeners.forEach((listener) => listener())
+        writeStore(store, next)
       }
       window.addEventListener("storage", onStorage)
       return () => {
@@ -324,13 +329,12 @@ function ThemeProviderInner({
 
   const setTheme = React.useCallback(
     (next: ThemeMode) => {
-      store.theme = next
       try {
         localStorage.setItem(storageKey, next)
       } catch {
         // ignore
       }
-      store.listeners.forEach((listener) => listener())
+      writeStore(store, next)
     },
     [store, storageKey]
   )

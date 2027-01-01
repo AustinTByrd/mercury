@@ -65,18 +65,18 @@ const SCROLL_FADE_CODE = `import { ScrollFade } from "@/lib/scroll-fade"
 export function ScrollFadeDemo() {
   return (
     <PlaygroundFigure code={SCROLL_FADE_CODE}>
-      <PlaygroundStage className="flex-col items-stretch gap-6 p-6">
-        <div className="flex flex-col gap-2">
+      <PlaygroundStage className="w-full min-w-0 flex-col flex-nowrap items-stretch gap-6 p-6">
+        <div className="flex w-full min-w-0 flex-col gap-2">
           <p className="text-sm text-muted-foreground">Vertical</p>
-          <div className="overflow-hidden rounded-xl border border-border bg-surface-1">
+          <div className="w-full min-w-0 overflow-hidden rounded-xl border border-border bg-surface-1">
             <ScrollFade blur className="h-52 overscroll-contain" scrollbar="none">
               <TaskList />
             </ScrollFade>
           </div>
         </div>
-        <div className="flex flex-col gap-2">
+        <div className="flex w-full min-w-0 flex-col gap-2">
           <p className="text-sm text-muted-foreground">Horizontal</p>
-          <div className="overflow-hidden rounded-xl border border-border bg-surface-1">
+          <div className="w-full min-w-0 overflow-hidden rounded-xl border border-border bg-surface-1">
             <ScrollFade
               axis="x"
               blur
@@ -100,10 +100,10 @@ export function ScrollFadeDemo() {
 
 export function ScrollFadeSurfaceDemo() {
   return (
-    <div className="grid grid-cols-2 gap-4">
+    <div className="grid w-full min-w-0 grid-cols-2 gap-4">
       <div className="flex min-w-0 flex-col gap-2">
         <p className="text-sm text-muted-foreground">Mask grows</p>
-        <div className="overflow-hidden rounded-xl border border-border bg-surface-1">
+        <div className="min-w-0 overflow-hidden rounded-xl border border-border bg-surface-1">
           <ScrollFade className="h-56 overscroll-contain" scrollbar="none">
             <div className="p-3">
               <SurfaceCard note="Date picker" title="Focus ring" />
@@ -113,7 +113,7 @@ export function ScrollFadeSurfaceDemo() {
       </div>
       <div className="flex min-w-0 flex-col gap-2">
         <p className="text-sm text-muted-foreground">Blur fades in</p>
-        <div className="overflow-hidden rounded-xl border border-border bg-surface-1">
+        <div className="min-w-0 overflow-hidden rounded-xl border border-border bg-surface-1">
           <ScrollFade blur className="h-56 overscroll-contain" scrollbar="none">
             <div className="p-3">
               <SurfaceCard note="Rewrite copy" title="Empty state" />

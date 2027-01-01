@@ -151,7 +151,7 @@ function SheetDragHandle({
     ? "vertical"
     : "horizontal"
 
-  const handle = useDragHandle<HTMLButtonElement>({
+  const { ref, handlers, dataAttributes, ...grip } = useDragHandle<HTMLButtonElement>({
     orientation,
     dragging,
     restVisibility: "centered",
@@ -165,12 +165,12 @@ function SheetDragHandle({
 
   return (
     <button
-      ref={handle.ref}
+      ref={ref}
       type="button"
       data-slot="sheet-drag-handle"
       data-side={side}
       data-mode={mode}
-      {...handle.dataAttributes}
+      {...dataAttributes}
       role={isResize ? "separator" : undefined}
       aria-orientation={isResize ? orientation : undefined}
       aria-label={isResize ? "Resize sheet" : "Drag to close sheet"}
@@ -184,23 +184,23 @@ function SheetDragHandle({
       }
       onPointerEnter={(event) => {
         onPointerEnter?.(event)
-        handle.handlers.onPointerEnter(event)
+        handlers.onPointerEnter(event)
       }}
       onPointerMove={(event) => {
         onPointerMove?.(event)
-        handle.handlers.onPointerMove(event)
+        handlers.onPointerMove(event)
       }}
       onPointerLeave={(event) => {
         onPointerLeave?.(event)
-        handle.handlers.onPointerLeave(event)
+        handlers.onPointerLeave(event)
       }}
       onFocus={(event) => {
         onFocus?.(event)
-        handle.handlers.onFocus(event)
+        handlers.onFocus(event)
       }}
       onBlur={(event) => {
         onBlur?.(event)
-        handle.handlers.onBlur()
+        handlers.onBlur()
       }}
       className={cn(
         "absolute z-20 flex touch-none items-center justify-center outline-none select-none",
@@ -218,7 +218,7 @@ function SheetDragHandle({
       {...props}
     >
       <DragHandleGrip
-        handle={handle}
+        handle={grip}
         className={cn(
           "bg-white/60 backdrop-blur-xl backdrop-brightness-150 backdrop-saturate-150 data-active:bg-white/75 data-dragging:bg-white/90",
           gripClassName,
@@ -275,12 +275,14 @@ function SheetContent({
   const [dragging, setDragging] = React.useState(false)
   const dismissResetRef = React.useRef<number | null>(null)
 
-  React.useEffect(() => {
+  const [origin, setOrigin] = React.useState({ side, resolvedDefaultSize })
+  if (origin.side !== side || origin.resolvedDefaultSize !== resolvedDefaultSize) {
+    setOrigin({ side, resolvedDefaultSize })
     setSize(resolvedDefaultSize)
     setDragSize(null)
     setDismissOffset(0)
     setDragging(false)
-  }, [side, resolvedDefaultSize])
+  }
 
   React.useEffect(() => {
     return () => {

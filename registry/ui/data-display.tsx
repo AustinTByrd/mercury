@@ -56,8 +56,8 @@ function useLanded(ref: RefObject<Element | null>) {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
       !("IntersectionObserver" in window)
     ) {
-      setLanded(true)
-      return
+      const frame = requestAnimationFrame(() => setLanded(true))
+      return () => cancelAnimationFrame(frame)
     }
     const observer = new IntersectionObserver((entries) => {
       if (!entries.some((entry) => entry.isIntersecting)) return

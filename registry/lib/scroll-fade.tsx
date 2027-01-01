@@ -115,6 +115,7 @@ export function ScrollFade({
   const scroller = (
     <div
       className={cn(
+        "w-full min-w-0 max-w-full",
         axis === "y"
           ? "overflow-x-hidden overflow-y-auto scroll-fade-y"
           : "overflow-x-auto overflow-y-hidden scroll-fade-x",
@@ -134,7 +135,7 @@ export function ScrollFade({
 
   return (
     <div
-      className="scroll-fade-frame relative min-h-0 min-w-0"
+      className="scroll-fade-frame relative min-h-0 w-full min-w-0 max-w-full"
       data-axis={axis}
       data-slot="scroll-fade-frame"
       style={fadeVars}

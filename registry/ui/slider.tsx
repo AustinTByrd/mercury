@@ -101,6 +101,8 @@ const TRACK_BG_HEIGHT = 18;
 // Step dots grow 1.25x (4px → 5px) while the slider is hovered.
 const DOT_SIZE = 4;
 const PIP_SIZE = 5;
+// Clearance between a pip and the label or value text, in px.
+const PIP_TEXT_GAP = 4;
 // Inset track BG so its rounded-end centers align with thumb centers at min/max
 const TRACK_INSET = (THUMB_SIZE - TRACK_BG_HEIGHT) / 2;
 
@@ -1324,7 +1326,15 @@ const ComfortableSlider = forwardRef<HTMLDivElement, SliderComfortableProps>(
     // The value slot's reserved width, in ch: the longer of the scale's two
     // ends, since a negative min prints a minus sign max doesn't have.
     const valueCh = Math.max(String(formatValue(min)).length, String(formatValue(max)).length);
+    const formattedValue = formatValue(value);
     const containerRef = useRef<HTMLDivElement>(null);
+    const pipsLayerRef = useRef<HTMLDivElement>(null);
+    const labelTextRef = useRef<HTMLSpanElement>(null);
+    const valueTextRef = useRef<HTMLSpanElement>(null);
+    // True for pips whose boxes would sit under the label or value text.
+    // Layout slots stay so justify-between keeps the remaining pips on
+    // their step positions.
+    const [occludedPips, setOccludedPips] = useState<boolean[]>([]);
     // Row presses and the scrubber's handle strip track their drags apart.
     const dragging = useRef(false);
     const handleDragging = useRef(false);
@@ -1371,6 +1381,47 @@ const ComfortableSlider = forwardRef<HTMLDivElement, SliderComfortableProps>(
       [min, max, step]
     );
     const pipCount = pipSteps.length;
+
+    // Hide pips that collide with the left label or the right value.
+    // Measured from the painted boxes so a long label, a wide formatted
+    // value, or a narrow row can drop more than the end pips.
+    useLayoutEffect(() => {
+      if (variant !== "pips") return;
+
+      const measure = () => {
+        const layer = pipsLayerRef.current;
+        if (!layer) return;
+        const texts: DOMRect[] = [];
+        if (labelTextRef.current) {
+          texts.push(labelTextRef.current.getBoundingClientRect());
+        }
+        if (valueTextRef.current) {
+          texts.push(valueTextRef.current.getBoundingClientRect());
+        }
+        const next = Array.from(layer.children, (pip) => {
+          const box = pip.getBoundingClientRect();
+          return texts.some(
+            (text) =>
+              box.right + PIP_TEXT_GAP > text.left &&
+              box.left - PIP_TEXT_GAP < text.right
+          );
+        });
+        setOccludedPips((prev) =>
+          prev.length === next.length &&
+          prev.every((hidden, i) => hidden === next[i])
+            ? prev
+            : next
+        );
+      };
+
+      measure();
+      const ro = new ResizeObserver(measure);
+      if (containerRef.current) ro.observe(containerRef.current);
+      if (pipsLayerRef.current) ro.observe(pipsLayerRef.current);
+      if (labelTextRef.current) ro.observe(labelTextRef.current);
+      if (valueTextRef.current) ro.observe(valueTextRef.current);
+      return () => ro.disconnect();
+    }, [variant, label, formattedValue, pipCount, valueCh]);
 
     // Fill motion value
     const fillPercent = useMotionValue(
@@ -1738,18 +1789,25 @@ const ComfortableSlider = forwardRef<HTMLDivElement, SliderComfortableProps>(
         {/* Pips: dots layer — z-[1] */}
         {variant === "pips" && (
           <motion.div
+            ref={pipsLayerRef}
             className="absolute inset-0 flex justify-between items-center px-3 pointer-events-none z-[1]"
             style={{ WebkitMaskImage: pipsMaskStyle, maskImage: pipsMaskStyle }}
           >
-            {pipSteps.map((pipValue) => {
+            {pipSteps.map((pipValue, index) => {
               // The active pip goes full foreground. At rest it only shows at
               // min; elsewhere the mask hides it behind the handle line.
+              // Pips under the label or value stay in the row as empty slots.
               const isActivePip = pipValue === value;
+              const hidden = occludedPips[index] === true;
               return (
                 <div
                   key={pipValue}
                   className="relative flex items-center justify-center"
-                  style={{ width: PIP_SIZE, height: PIP_SIZE }}
+                  style={{
+                    width: PIP_SIZE,
+                    height: PIP_SIZE,
+                    visibility: hidden ? "hidden" : "visible",
+                  }}
                 >
                   <motion.div
                     className="rounded-full"
@@ -1808,6 +1866,7 @@ const ComfortableSlider = forwardRef<HTMLDivElement, SliderComfortableProps>(
           <div className="absolute inset-0 flex items-center px-2 z-[3] pointer-events-none">
             {label && (
               <motion.span
+                ref={labelTextRef}
                 className="text-[length:var(--fs-body,13px)] leading-[var(--lh-body,20px)] px-2"
                 initial={false}
                 animate={{ color: isActive ? "var(--foreground)" : "var(--muted-foreground)" }}
@@ -1819,13 +1878,14 @@ const ComfortableSlider = forwardRef<HTMLDivElement, SliderComfortableProps>(
             {/* minWidth reserves the widest end's length in ch, so the value
                 slot keeps its width as the number changes. */}
             <motion.span
+              ref={valueTextRef}
               className="text-[length:var(--fs-body,13px)] leading-[var(--lh-body,20px)] tabular-nums ml-auto px-2"
               initial={false}
               animate={{ color: isActive ? "var(--foreground)" : "var(--muted-foreground)" }}
               transition={spring.fast}
               style={{ minWidth: `${valueCh}ch`, textAlign: "right" }}
             >
-              {formatValue(value)}
+              {formattedValue}
             </motion.span>
           </div>
         )}

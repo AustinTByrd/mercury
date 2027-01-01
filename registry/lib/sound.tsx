@@ -125,9 +125,19 @@ type PersistedSoundState = {
   volume?: number
 }
 
-function readPersistedState(storageKey: string): PersistedSoundState | null {
+const neverChanges = () => () => {}
+
+function readRaw(storageKey: string | undefined) {
+  if (!storageKey) return null
   try {
-    const raw = window.localStorage.getItem(storageKey)
+    return window.localStorage.getItem(storageKey)
+  } catch {
+    return null
+  }
+}
+
+function parsePersistedState(raw: string | null): PersistedSoundState | null {
+  try {
     if (!raw) return null
     const parsed = JSON.parse(raw) as PersistedSoundState
     if (!parsed || typeof parsed !== "object") return null
@@ -210,7 +220,17 @@ export function SoundProvider({
   const [uncontrolledVolume, setUncontrolledVolume] = React.useState(() =>
     clampVolume(defaultVolume),
   )
-  const [hydrated, setHydrated] = React.useState(!storageKey)
+  const hydrated = React.useSyncExternalStore(
+    neverChanges,
+    () => true,
+    () => false,
+  )
+  const saved = React.useSyncExternalStore(
+    neverChanges,
+    () => readRaw(storageKey),
+    () => null,
+  )
+  const [restored, setRestored] = React.useState<string | null>(null)
   const [reducedMotion, setReducedMotion] = React.useState(false)
 
   const enabled = controlledEnabled ?? uncontrolledEnabled
@@ -222,10 +242,7 @@ export function SoundProvider({
 
   // Track prefers-reduced-motion when requested.
   React.useEffect(() => {
-    if (!respectReducedMotion || typeof window === "undefined") {
-      setReducedMotion(false)
-      return
-    }
+    if (!respectReducedMotion) return
     const media = window.matchMedia("(prefers-reduced-motion: reduce)")
     const update = () => setReducedMotion(media.matches)
     update()
@@ -233,23 +250,14 @@ export function SoundProvider({
     return () => media.removeEventListener("change", update)
   }, [respectReducedMotion])
 
-  // Hydrate persisted preferences once on mount.
-  React.useEffect(() => {
-    if (!storageKey) return
-    const persisted = readPersistedState(storageKey)
-    if (persisted) {
-      if (controlledEnabled === undefined && persisted.enabled !== undefined) {
-        setUncontrolledEnabled(persisted.enabled)
-      }
-      if (controlledTheme === undefined && persisted.theme !== undefined) {
-        setUncontrolledTheme(persisted.theme)
-      }
-      if (controlledVolume === undefined && persisted.volume !== undefined) {
-        setUncontrolledVolume(persisted.volume)
-      }
-    }
-    setHydrated(true)
-  }, [storageKey, controlledEnabled, controlledTheme, controlledVolume])
+  // Restore saved preferences. Controlled values win over these.
+  if (restored !== saved) {
+    setRestored(saved)
+    const persisted = parsePersistedState(saved)
+    if (persisted?.enabled !== undefined) setUncontrolledEnabled(persisted.enabled)
+    if (persisted?.theme !== undefined) setUncontrolledTheme(persisted.theme)
+    if (persisted?.volume !== undefined) setUncontrolledVolume(persisted.volume)
+  }
 
   // Persist uncontrolled preferences.
   React.useEffect(() => {
@@ -440,9 +448,11 @@ export function useSoundSettings(): SoundSettingsContextValue {
 export function useSound(cue: SoundCue, options?: SoundPlayOptions) {
   const { active } = useSoundSettings()
   const latestOptions = React.useRef(options)
-  latestOptions.current = options
   const activeRef = React.useRef(active)
-  activeRef.current = active
+  React.useLayoutEffect(() => {
+    latestOptions.current = options
+    activeRef.current = active
+  })
 
   return React.useCallback(
     (overrides?: SoundPlayOptions) => {
@@ -477,9 +487,11 @@ export function useSound(cue: SoundCue, options?: SoundPlayOptions) {
 export function useHold(cue: SoundCue, options?: SoundPlayOptions) {
   const { active } = useSoundSettings()
   const latestOptions = React.useRef(options)
-  latestOptions.current = options
   const activeRef = React.useRef(active)
-  activeRef.current = active
+  React.useLayoutEffect(() => {
+    latestOptions.current = options
+    activeRef.current = active
+  })
   const handleRef = React.useRef<Handle | null>(null)
   const tokenRef = React.useRef(0)
 

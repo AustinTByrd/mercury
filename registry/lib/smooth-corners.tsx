@@ -230,18 +230,16 @@ export function edgeCorners(
   }
 }
 
+function assignRef<T>(ref: Ref<T> | undefined, node: T | null) {
+  if (typeof ref === "function") ref(node)
+  else if (ref) ref.current = node
+}
+
 export function composeRefs<T>(
   ...refs: Array<Ref<T> | undefined>
 ): RefCallback<T> {
   return (node) => {
-    for (const ref of refs) {
-      if (!ref) continue
-      if (typeof ref === "function") {
-        ref(node)
-      } else {
-        ref.current = node
-      }
-    }
+    for (const ref of refs) assignRef(ref, node)
   }
 }
 
@@ -370,12 +368,7 @@ export function useCornerRef<T extends HTMLElement>(
       // Approximate radius until clip-path lands (cleared when data-state=ready).
       if (el) el.style.borderRadius = fallbackBorderRadius
       setNode(el)
-      if (!forwardedRef) return
-      if (typeof forwardedRef === "function") {
-        forwardedRef(el)
-      } else {
-        forwardedRef.current = el
-      }
+      assignRef(forwardedRef, el)
     },
     [forwardedRef, fallbackBorderRadius]
   )

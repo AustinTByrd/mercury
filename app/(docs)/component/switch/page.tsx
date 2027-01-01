@@ -1,6 +1,8 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 
 import { SwitchDemo } from "@/app/demos/switch-docs"
+import { CodeBlock } from "@/components/site/code-block"
 import {
   DocsArticle,
   DocsProse,
@@ -18,8 +20,17 @@ export const metadata: Metadata = {
 const toc = [
   { id: "overview", title: "Overview" },
   { id: "anatomy", title: "Anatomy" },
+  { id: "form", title: "In a form" },
   { id: "api", title: "API" },
 ]
+
+const formSample = `const weekly = form.watch("weekly")
+
+<Switch
+  checked={weekly}
+  label="Send a weekly summary"
+  onToggle={() => form.setValue("weekly", !weekly, { shouldDirty: true })}
+/>`
 
 export default function SwitchPage() {
   const item = getCatalogItem("switch")
@@ -34,6 +45,14 @@ export default function SwitchPage() {
           the label lifts from muted to foreground with the state.
         </DocsProse>
         <SwitchDemo />
+      </DocsSection>
+      <DocsSection id="form" title="In a form">
+        <DocsProse>
+          Switch already has a label, so it sits beside{" "}
+          <Link href="/component/form">Form</Link> fields. Read{" "}
+          <code>form.watch</code> and write <code>form.setValue</code>.
+        </DocsProse>
+        <CodeBlock>{formSample}</CodeBlock>
       </DocsSection>
       <DocsSection id="api" title="API">
         <DocsTable

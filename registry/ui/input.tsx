@@ -71,6 +71,13 @@ function ensureFocusModalityListeners() {
   )
 }
 
+/** Optical inset so a label lines up with the rounded field, not the bounding box. */
+const INPUT_LABEL_INSET = {
+  sm: "[--input-label-inset:calc(var(--radius-xs)/3)]",
+  default: "[--input-label-inset:calc(var(--radius-sm)/3)]",
+  lg: "[--input-label-inset:calc(var(--radius-sm)/3)]",
+} as const
+
 const inputVariants = cva(
   "group/input relative flex w-full min-w-0 cursor-text items-center rounded-sm border bg-clip-padding text-base transition-[border-color,box-shadow,background-color,opacity] duration-(--duration-fast) ease-(--ease-standard) has-[input:disabled]:cursor-not-allowed has-[input:disabled]:opacity-50 md:text-sm [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
   {
@@ -249,11 +256,11 @@ function Input({
 
   return (
     <div
-      className="flex w-full flex-col gap-2"
+      className={cn("flex w-full flex-col gap-2", INPUT_LABEL_INSET[size ?? "default"])}
       data-disabled={props.disabled || undefined}
       data-slot="input-field"
     >
-      <div className="flex items-baseline gap-1.5 text-sm leading-none in-data-disabled:opacity-50">
+      <div className="flex items-baseline gap-1.5 ps-(--input-label-inset) text-sm leading-none in-data-disabled:opacity-50">
         {label ? (
           <label
             className="flex items-baseline gap-1.5 font-medium text-foreground select-none"

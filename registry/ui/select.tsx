@@ -14,11 +14,15 @@ import {
   useCornerRef,
 } from "@/lib/smooth-corners"
 import {
+  SURFACE_BG,
   SURFACE_OFFSET,
   SURFACE_SHADOW_LEVEL,
   surfaceClasses,
 } from "@/lib/surface-classes"
 import { SurfaceProvider } from "@/lib/surface-context"
+
+/** Same lift as Input, so a select and a text field sit on the same well. */
+const SELECT_LIFT = 1
 
 function Select<Value, Multiple extends boolean | undefined = false>({
   onOpenChange,
@@ -85,6 +89,8 @@ function SelectTrigger({
 }: SelectPrimitive.Trigger.Props & {
   size?: "sm" | "default"
 }) {
+  const level = useElevatedLevel(SELECT_LIFT)
+
   return (
     <SelectPrimitive.Trigger
       ref={forwardedRef}
@@ -92,9 +98,10 @@ function SelectTrigger({
       data-sound="off"
       data-size={size}
       className={cn(
-        "flex w-fit items-center justify-between gap-1.5 rounded-sm border border-input bg-transparent py-2 pr-2 pl-2.5 text-sm whitespace-nowrap transition-colors outline-none select-none disabled:cursor-not-allowed disabled:opacity-50 aria-invalid:border-destructive aria-invalid:ring-3 aria-invalid:ring-destructive/20 data-placeholder:text-muted-foreground data-[size=default]:h-8 data-[size=sm]:h-7 data-[size=sm]:rounded-xs *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 dark:bg-input/30 dark:hover:bg-input/50 dark:aria-invalid:border-destructive/50 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        "flex w-fit items-center justify-between gap-1.5 rounded-sm border border-input bg-clip-padding py-2 pr-2 pl-2.5 text-sm whitespace-nowrap transition-[border-color,box-shadow,background-color,opacity] duration-(--duration-fast) ease-(--ease-standard) outline-none select-none hover:border-foreground/20 focus:border-foreground/40 data-pressed:border-foreground/40 data-popup-open:border-foreground/40 data-readonly:bg-muted/50 data-readonly:hover:border-input disabled:cursor-not-allowed disabled:opacity-50 disabled:hover:border-input data-disabled:pointer-events-none data-disabled:opacity-50 aria-invalid:border-destructive aria-invalid:hover:border-destructive aria-invalid:focus:border-destructive data-invalid:border-destructive data-placeholder:text-muted-foreground data-[size=default]:h-8 data-[size=sm]:h-7 data-[size=sm]:rounded-xs dark:aria-invalid:border-destructive/50 dark:data-invalid:border-destructive/50 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center *:data-[slot=select-value]:gap-1.5 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*='size-'])]:size-4",
+        SURFACE_BG[level],
         focusRing,
-        "focus-visible:border-foreground/20 in-data-[focus-style=ring]:focus-visible:border-ring dark:focus-visible:bg-input/50 dark:in-data-[focus-style=ring]:focus-visible:bg-input/30",
+        "in-data-[focus-style=ring]:focus-visible:border-ring in-data-[focus-style=ring]:data-popup-open:border-ring aria-invalid:in-data-[focus-style=ring]:focus-visible:ring-destructive/20 data-invalid:in-data-[focus-style=ring]:focus-visible:ring-destructive/20",
         className
       )}
       {...props}

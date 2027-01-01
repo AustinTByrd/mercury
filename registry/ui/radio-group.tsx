@@ -61,7 +61,10 @@ function RadioGroup({
   value?: string
   onValueChange?: (value: string) => void
 }) {
-  const hover = useFluidHover<HTMLDivElement>({ nearest: true, axis: "y" })
+  const { ref, handlers, rect, visible, glide } = useFluidHover<HTMLDivElement>({
+    nearest: true,
+    axis: "y",
+  })
   const [rects, setRects] = React.useState<ItemRect[]>([])
 
   const childValues = React.Children.toArray(children)
@@ -80,13 +83,13 @@ function RadioGroup({
       .some((child) => (child.props as { selected?: boolean }).selected === true)
 
   const measure = React.useCallback(() => {
-    if (!hover.ref.current) return
-    setRects(measureItems(hover.ref.current))
-  }, [hover.ref])
+    if (!ref.current) return
+    setRects(measureItems(ref.current))
+  }, [ref])
 
   React.useLayoutEffect(() => {
     measure()
-    const container = hover.ref.current
+    const container = ref.current
     if (!container || typeof ResizeObserver === "undefined") return
     const observer = new ResizeObserver(measure)
     observer.observe(container)
@@ -94,22 +97,22 @@ function RadioGroup({
       observer.observe(item)
     }
     return () => observer.disconnect()
-  }, [measure, hover.ref, children])
+  }, [measure, ref, children])
 
   const activeIndex = React.useMemo(() => {
-    if (!hover.rect || rects.length === 0) return null
-    const mid = hover.rect.y + hover.rect.height / 2
+    if (!rect || rects.length === 0) return null
+    const mid = rect.y + rect.height / 2
     let nearest = 0
     let best = Infinity
-    rects.forEach((rect, index) => {
-      const distance = Math.abs(rect.top + rect.height / 2 - mid)
+    rects.forEach((item, index) => {
+      const distance = Math.abs(item.top + item.height / 2 - mid)
       if (distance < best) {
         best = distance
         nearest = index
       }
     })
-    return hover.visible ? nearest : null
-  }, [hover.rect, hover.visible, rects])
+    return visible ? nearest : null
+  }, [rect, visible, rects])
 
   const selectedRect =
     resolvedSelectedIndex >= 0 ? rects[resolvedSelectedIndex] : null
@@ -121,12 +124,12 @@ function RadioGroup({
         className,
       )}
       data-slot="radio-group"
-      ref={hover.ref}
+      ref={ref}
       role="radiogroup"
-      {...hover.handlers}
+      {...handlers}
       onKeyDown={(event) => {
         const items = Array.from(
-          hover.ref.current?.querySelectorAll<HTMLElement>(
+          ref.current?.querySelectorAll<HTMLElement>(
             "[data-fluid-hover-item]",
           ) ?? [],
         )
@@ -182,7 +185,7 @@ function RadioGroup({
         />
       ) : null}
       <FluidHoverHighlight
-        hover={hover}
+        hover={{ rect, visible, glide }}
         onFill={
           activeIndex !== null && activeIndex === resolvedSelectedIndex
         }

@@ -149,7 +149,7 @@ function DrawerSwipeHandle({
     }
   }, [dragging])
 
-  const handle = useDragHandle<HTMLDivElement>({
+  const { ref, handlers, dataAttributes, ...grip } = useDragHandle<HTMLDivElement>({
     orientation,
     dragging,
     restVisibility: "centered",
@@ -160,21 +160,21 @@ function DrawerSwipeHandle({
 
   return (
     <div
-      ref={handle.ref}
+      ref={ref}
       data-slot="drawer-swipe-handle"
       aria-hidden="true"
-      {...handle.dataAttributes}
+      {...dataAttributes}
       onPointerEnter={(event) => {
         onPointerEnter?.(event)
-        handle.handlers.onPointerEnter(event)
+        handlers.onPointerEnter(event)
       }}
       onPointerMove={(event) => {
         onPointerMove?.(event)
-        handle.handlers.onPointerMove(event)
+        handlers.onPointerMove(event)
       }}
       onPointerLeave={(event) => {
         onPointerLeave?.(event)
-        handle.handlers.onPointerLeave(event)
+        handlers.onPointerLeave(event)
       }}
       onPointerDown={(event) => {
         onPointerDown?.(event)
@@ -187,7 +187,7 @@ function DrawerSwipeHandle({
       {...props}
     >
       <DragHandleGrip
-        handle={handle}
+        handle={grip}
         className="bg-white/60 backdrop-blur-xl backdrop-brightness-150 backdrop-saturate-150 data-active:bg-white/75 data-dragging:bg-white/90"
       />
     </div>

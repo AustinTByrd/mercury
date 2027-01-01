@@ -75,30 +75,30 @@ const AVATAR_STATUS_LABELS: Record<AvatarStatus, string> = {
   offline: "Offline",
 }
 
-// Opaque fills so stacked neighbours never show through. Dark palette tokens are
-// translucent, so dark mode mixes the solid edge-hover hue over the page.
+// Opaque tints so stacked neighbours never show through. Each fill starts from
+// a quiet gray of the page, then takes a whisper of the Data Foundations hue
+// so initials sit under names and photos. Dark palette tokens are translucent,
+// so dark mode mixes the solid edge-hover hue over that same gray.
 const AVATAR_PALETTE_VARS: Record<ChartColor, string> = {
-  blue: "[--avatar-fill:var(--bc-blue)] [--avatar-ink:var(--bc-blue-text)] dark:[--avatar-fill:color-mix(in_oklab,var(--bc-blue-edge-hover)_46%,var(--background))]",
-  sand: "[--avatar-fill:var(--bc-sand)] [--avatar-ink:var(--bc-sand-text)] dark:[--avatar-fill:color-mix(in_oklab,var(--bc-sand-edge-hover)_46%,var(--background))]",
+  blue: "[--avatar-base:color-mix(in_oklab,var(--foreground)_9%,var(--background))] [--avatar-fill:color-mix(in_oklab,var(--bc-blue)_16%,var(--avatar-base))] [--avatar-ink:color-mix(in_oklab,var(--bc-blue-text)_18%,var(--muted-foreground))] dark:[--avatar-fill:color-mix(in_oklab,var(--bc-blue-edge-hover)_16%,var(--avatar-base))] dark:[--avatar-ink:color-mix(in_oklab,var(--bc-blue-text)_22%,var(--muted-foreground))]",
+  sand: "[--avatar-base:color-mix(in_oklab,var(--foreground)_9%,var(--background))] [--avatar-fill:color-mix(in_oklab,var(--bc-sand)_16%,var(--avatar-base))] [--avatar-ink:color-mix(in_oklab,var(--bc-sand-text)_18%,var(--muted-foreground))] dark:[--avatar-fill:color-mix(in_oklab,var(--bc-sand-edge-hover)_16%,var(--avatar-base))] dark:[--avatar-ink:color-mix(in_oklab,var(--bc-sand-text)_22%,var(--muted-foreground))]",
   terracotta:
-    "[--avatar-fill:var(--bc-terracotta)] [--avatar-ink:var(--bc-terracotta-text)] dark:[--avatar-fill:color-mix(in_oklab,var(--bc-terracotta-edge-hover)_46%,var(--background))]",
-  plum: "[--avatar-fill:var(--bc-plum)] [--avatar-ink:var(--bc-plum-text)] dark:[--avatar-fill:color-mix(in_oklab,var(--bc-plum-edge-hover)_46%,var(--background))]",
-  sage: "[--avatar-fill:var(--bc-sage)] [--avatar-ink:var(--bc-sage-text)] dark:[--avatar-fill:color-mix(in_oklab,var(--bc-sage-edge-hover)_46%,var(--background))]",
+    "[--avatar-base:color-mix(in_oklab,var(--foreground)_9%,var(--background))] [--avatar-fill:color-mix(in_oklab,var(--bc-terracotta)_16%,var(--avatar-base))] [--avatar-ink:color-mix(in_oklab,var(--bc-terracotta-text)_18%,var(--muted-foreground))] dark:[--avatar-fill:color-mix(in_oklab,var(--bc-terracotta-edge-hover)_16%,var(--avatar-base))] dark:[--avatar-ink:color-mix(in_oklab,var(--bc-terracotta-text)_22%,var(--muted-foreground))]",
+  plum: "[--avatar-base:color-mix(in_oklab,var(--foreground)_9%,var(--background))] [--avatar-fill:color-mix(in_oklab,var(--bc-plum)_16%,var(--avatar-base))] [--avatar-ink:color-mix(in_oklab,var(--bc-plum-text)_18%,var(--muted-foreground))] dark:[--avatar-fill:color-mix(in_oklab,var(--bc-plum-edge-hover)_16%,var(--avatar-base))] dark:[--avatar-ink:color-mix(in_oklab,var(--bc-plum-text)_22%,var(--muted-foreground))]",
+  sage: "[--avatar-base:color-mix(in_oklab,var(--foreground)_9%,var(--background))] [--avatar-fill:color-mix(in_oklab,var(--bc-sage)_16%,var(--avatar-base))] [--avatar-ink:color-mix(in_oklab,var(--bc-sage-text)_18%,var(--muted-foreground))] dark:[--avatar-fill:color-mix(in_oklab,var(--bc-sage-edge-hover)_16%,var(--avatar-base))] dark:[--avatar-ink:color-mix(in_oklab,var(--bc-sage-text)_22%,var(--muted-foreground))]",
   amber:
-    "[--avatar-fill:var(--bc-amber)] [--avatar-ink:var(--bc-amber-text)] dark:[--avatar-fill:color-mix(in_oklab,var(--bc-amber-edge-hover)_46%,var(--background))]",
+    "[--avatar-base:color-mix(in_oklab,var(--foreground)_9%,var(--background))] [--avatar-fill:color-mix(in_oklab,var(--bc-amber)_16%,var(--avatar-base))] [--avatar-ink:color-mix(in_oklab,var(--bc-amber-text)_18%,var(--muted-foreground))] dark:[--avatar-fill:color-mix(in_oklab,var(--bc-amber-edge-hover)_16%,var(--avatar-base))] dark:[--avatar-ink:color-mix(in_oklab,var(--bc-amber-text)_22%,var(--muted-foreground))]",
 }
 
 const AVATAR_NEUTRAL_VARS =
-  "[--avatar-fill:color-mix(in_oklab,var(--foreground)_11%,var(--background))] [--avatar-ink:var(--muted-foreground)]"
+  "[--avatar-fill:color-mix(in_oklab,var(--foreground)_9%,var(--background))] [--avatar-ink:var(--muted-foreground)]"
 
-// Inner lighting from the top lip, a soft floor shade, and a hairline rim.
-// Type scales with size, a little larger at xs so a single letter still reads.
+// Flat fill with a hairline rim. Type scales with size, a little larger at xs
+// so a single letter still reads.
 const AVATAR_FALLBACK_LOOK = cn(
   "relative isolate overflow-hidden bg-(--avatar-fill) text-(--avatar-ink)",
-  "bg-[linear-gradient(180deg,color-mix(in_oklab,var(--avatar-fill),white_26%)_0%,var(--avatar-fill)_48%,color-mix(in_oklab,var(--avatar-fill),black_11%)_100%)]",
-  "shadow-[inset_0_1px_0_0_rgb(255_255_255/0.58),inset_0_-1px_1.5px_0_rgb(0_0_0/0.12),inset_0_0_0_1px_rgb(0_0_0/0.05),0_1px_1px_rgb(0_0_0/0.05),0_4px_10px_-3px_color-mix(in_oklab,var(--avatar-ink)_28%,transparent)]",
-  "dark:bg-[linear-gradient(180deg,color-mix(in_oklab,var(--avatar-fill),white_14%)_0%,var(--avatar-fill)_50%,color-mix(in_oklab,var(--avatar-fill),black_18%)_100%)]",
-  "dark:shadow-[inset_0_1px_0_0_rgb(255_255_255/0.16),inset_0_-1px_1.5px_0_rgb(0_0_0/0.35),inset_0_0_0_1px_rgb(255_255_255/0.06),0_1px_1px_rgb(0_0_0/0.28),0_4px_10px_-3px_rgb(0_0_0/0.4)]"
+  "shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--foreground)_7%,transparent)]",
+  "dark:shadow-[inset_0_0_0_1px_color-mix(in_oklab,var(--foreground)_10%,transparent)]"
 )
 
 const AVATAR_TYPE =
@@ -151,8 +151,8 @@ function avatarCustomColorStyle(
 ): CSSProperties | undefined {
   if (!color || isChartColor(color)) return undefined
   return {
-    "--avatar-fill": `color-mix(in oklab, ${color} 62%, white)`,
-    "--avatar-ink": `color-mix(in oklab, ${color} 55%, black)`,
+    "--avatar-fill": `color-mix(in oklab, ${color} 16%, color-mix(in oklab, var(--foreground) 9%, var(--background)))`,
+    "--avatar-ink": `color-mix(in oklab, ${color} 18%, var(--muted-foreground))`,
   } as CSSProperties
 }
 
@@ -258,7 +258,9 @@ export function Avatar({
   const [imageAlt, setImageAlt] = React.useState<string | undefined>(undefined)
 
   const onLoadingStatusChangeRef = React.useRef(onLoadingStatusChange)
-  onLoadingStatusChangeRef.current = onLoadingStatusChange
+  React.useLayoutEffect(() => {
+    onLoadingStatusChangeRef.current = onLoadingStatusChange
+  }, [onLoadingStatusChange])
 
   const setImageStatus = React.useCallback((next: AvatarLoadingStatus) => {
     setImageStatusState((prev) => {
@@ -396,16 +398,22 @@ export function AvatarImage({
   }
 
   const onLoadingStatusChangeRef = React.useRef(onLoadingStatusChange)
-  onLoadingStatusChangeRef.current = onLoadingStatusChange
+  React.useLayoutEffect(() => {
+    onLoadingStatusChangeRef.current = onLoadingStatusChange
+  }, [onLoadingStatusChange])
 
-  const updateStatus = React.useCallback(
+  const reportStatus = React.useCallback(
     (next: AvatarLoadingStatus) => {
-      setLocalStatus(next)
       setImageStatus?.(next)
       onLoadingStatusChangeRef.current?.(next)
     },
     [setImageStatus]
   )
+
+  const updateStatus = (next: AvatarLoadingStatus) => {
+    setLocalStatus(next)
+    reportStatus(next)
+  }
 
   React.useEffect(() => {
     registerImageAlt?.(alt || undefined)
@@ -419,23 +427,22 @@ export function AvatarImage({
   }, [setImageStatus])
 
   React.useEffect(() => {
+    // `localStatus` already starts at "error" or "loading" for each `src`.
     if (!src) {
-      updateStatus("error")
+      reportStatus("error")
       return
     }
 
     const img = imgRef.current
     if (img && img.complete) {
-      if (img.naturalWidth > 0) {
-        updateStatus("loaded")
-      } else {
-        updateStatus("error")
-      }
+      const next = img.naturalWidth > 0 ? "loaded" : "error"
+      setLocalStatus(next)
+      reportStatus(next)
       return
     }
 
-    updateStatus("loading")
-  }, [src, updateStatus])
+    reportStatus("loading")
+  }, [src, reportStatus])
 
   if (!src || localStatus === "error") {
     return null
@@ -480,24 +487,23 @@ export function AvatarFallback({
   ...props
 }: AvatarFallbackProps) {
   const ctx = useAvatarContext()
-  const [canRender, setCanRender] = React.useState(delayMs <= 0)
+  const [waited, setWaited] = React.useState(false)
   const resolvedColor = color ?? ctx?.color
 
-  React.useEffect(() => {
-    if (
-      delayMs <= 0 ||
-      ctx?.imageStatus === "idle" ||
-      ctx?.imageStatus === "error"
-    ) {
-      setCanRender(true)
-      return
-    }
-    setCanRender(false)
-    const timer = window.setTimeout(() => setCanRender(true), delayMs)
-    return () => window.clearTimeout(timer)
-  }, [delayMs, ctx?.imageStatus])
+  const imageStatus = ctx?.imageStatus
+  const immediate =
+    delayMs <= 0 || imageStatus === "idle" || imageStatus === "error"
 
-  if (ctx?.imageStatus === "loaded" || !canRender) {
+  React.useEffect(() => {
+    if (immediate) return
+    const timer = window.setTimeout(() => setWaited(true), delayMs)
+    return () => {
+      window.clearTimeout(timer)
+      setWaited(false)
+    }
+  }, [delayMs, imageStatus, immediate])
+
+  if (imageStatus === "loaded" || !(immediate || waited)) {
     return null
   }
 
@@ -650,13 +656,13 @@ const LEFT_TOPMOST_CLASSES = cn(
 const HOVER_LIFT_CLASSES = cn(
   "[--avatar-stack-lift:0px]",
   "[--avatar-stack-shift:0px]",
-  "motion-safe:transition-[--avatar-stack-lift,--avatar-stack-shift] motion-safe:duration-(--duration-standard) motion-safe:ease-(--ease-standard)",
+  "motion-safe:transition-[--avatar-stack-lift,--avatar-stack-shift] motion-safe:duration-(--duration-standard) motion-safe:ease-in-out",
   "motion-safe:[&:has(>[data-slot=avatar]:hover)]:[--avatar-stack-lift:calc(var(--_avatar-size)_*_-0.12)]",
   "motion-safe:data-[lift-held]:[--avatar-stack-lift:calc(var(--_avatar-size)_*_-0.12)]",
   "data-[lift-phase=shift]:[--avatar-stack-shift:var(--_avatar-overlap)]",
   "data-[lift-phase=exit]:[--avatar-stack-shift:var(--_avatar-overlap)]",
-  "[&>[data-slot=avatar]]:motion-safe:transition-transform [&>[data-slot=avatar]]:motion-safe:duration-(--duration-standard) [&>[data-slot=avatar]]:motion-safe:ease-(--ease-standard)",
-  "[&>[data-slot=avatar]_[data-slot=avatar-fallback-content]]:motion-safe:transition-transform [&>[data-slot=avatar]_[data-slot=avatar-fallback-content]]:motion-safe:duration-(--duration-standard) [&>[data-slot=avatar]_[data-slot=avatar-fallback-content]]:motion-safe:ease-(--ease-standard)",
+  "[&>[data-slot=avatar]]:motion-safe:transition-transform [&>[data-slot=avatar]]:motion-safe:duration-(--duration-standard) [&>[data-slot=avatar]]:motion-safe:ease-in-out",
+  "[&>[data-slot=avatar]_[data-slot=avatar-fallback-content]]:motion-safe:transition-transform [&>[data-slot=avatar]_[data-slot=avatar-fallback-content]]:motion-safe:duration-(--duration-standard) [&>[data-slot=avatar]_[data-slot=avatar-fallback-content]]:motion-safe:ease-in-out",
   "data-[lift-phase=under]:[&>[data-slot=avatar][data-lifted]]:z-10",
   "data-[lift-phase=exit]:[&>[data-slot=avatar][data-lifted]]:z-10",
   "[&>[data-slot=avatar]:hover]:motion-safe:-translate-y-[calc(var(--_avatar-size)_*_0.12)]",
@@ -782,19 +788,21 @@ export function AvatarStack({
   const liftIndexRef = React.useRef<number | null>(null)
   const liftPhaseRef = React.useRef<AvatarLiftPhase | null>(null)
   const clearLiftTimer = React.useRef<number>(0)
-  liftIndexRef.current = liftIndex
-  liftPhaseRef.current = liftPhase
+  React.useLayoutEffect(() => {
+    liftIndexRef.current = liftIndex
+    liftPhaseRef.current = liftPhase
+  }, [liftIndex, liftPhase])
 
-  React.useEffect(() => {
-    return () => window.clearTimeout(clearLiftTimer.current)
-  }, [])
-
-  React.useEffect(() => {
-    if (hover === "lift") return
-    window.clearTimeout(clearLiftTimer.current)
+  const [previousHover, setPreviousHover] = React.useState(hover)
+  if (previousHover !== hover) {
+    setPreviousHover(hover)
     setLiftIndex(null)
     setLiftPhase(null)
     setPointerInside(false)
+  }
+
+  React.useEffect(() => {
+    return () => window.clearTimeout(clearLiftTimer.current)
   }, [hover])
 
   React.useLayoutEffect(() => {

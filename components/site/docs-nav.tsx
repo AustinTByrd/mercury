@@ -32,6 +32,7 @@ import {
 import {
   Tooltip,
   TooltipContent,
+  TooltipProvider,
   TooltipTrigger,
 } from "@/components/ui/tooltip"
 import {
@@ -476,21 +477,23 @@ export function DocsNav({ onNavigate }: { onNavigate?: () => void }) {
         </Button>
       </div>
 
-      <div className="flex items-center gap-0.5 px-1">
-        <ToolButton label="Expand all" onClick={sections.expandAll}>
-          <ExpandAllIcon />
-        </ToolButton>
-        <ToolButton label="Collapse all" onClick={sections.collapseAll}>
-          <CollapseAllIcon />
-        </ToolButton>
-        <ToolButton
-          label={searchOpen ? "Close search" : "Search"}
-          onClick={() => (searchOpen ? closeSearch() : openSearch())}
-          shortcut="F"
-        >
-          <MagnifyingGlassIcon className="size-4" />
-        </ToolButton>
-      </div>
+      <TooltipProvider delay={300}>
+        <div className="flex items-center gap-0.5 px-1">
+          <ToolButton label="Expand all" onClick={sections.expandAll}>
+            <ExpandAllIcon />
+          </ToolButton>
+          <ToolButton label="Collapse all" onClick={sections.collapseAll}>
+            <CollapseAllIcon />
+          </ToolButton>
+          <ToolButton
+            label={searchOpen ? "Close search" : "Search"}
+            onClick={() => (searchOpen ? closeSearch() : openSearch())}
+            shortcut="F"
+          >
+            <MagnifyingGlassIcon className="size-4" />
+          </ToolButton>
+        </div>
+      </TooltipProvider>
 
       {searchOpen ? (
         <div className="-mt-2 px-2">

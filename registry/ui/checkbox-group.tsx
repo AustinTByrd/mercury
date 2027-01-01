@@ -52,7 +52,10 @@ function CheckboxGroup({
   /** Checked row indices. The group needs the whole set to merge contiguous rows. */
   checkedIndices: Set<number>
 }) {
-  const hover = useFluidHover<HTMLDivElement>({ nearest: true, axis: "y" })
+  const { ref, handlers, rect, visible, glide } = useFluidHover<HTMLDivElement>({
+    nearest: true,
+    axis: "y",
+  })
   const [rects, setRects] = React.useState<ItemRect[]>([])
   const checkedList = React.useMemo(
     () => [...checkedIndices].sort((a, b) => a - b),
@@ -60,13 +63,13 @@ function CheckboxGroup({
   )
 
   const measure = React.useCallback(() => {
-    if (!hover.ref.current) return
-    setRects(measureItems(hover.ref.current))
-  }, [hover.ref])
+    if (!ref.current) return
+    setRects(measureItems(ref.current))
+  }, [ref])
 
   React.useLayoutEffect(() => {
     measure()
-    const container = hover.ref.current
+    const container = ref.current
     if (!container || typeof ResizeObserver === "undefined") return
     const observer = new ResizeObserver(measure)
     observer.observe(container)
@@ -74,22 +77,22 @@ function CheckboxGroup({
       observer.observe(item)
     }
     return () => observer.disconnect()
-  }, [measure, hover.ref, children])
+  }, [measure, ref, children])
 
   const activeIndex = React.useMemo(() => {
-    if (!hover.rect || rects.length === 0) return null
-    const mid = hover.rect.y + hover.rect.height / 2
+    if (!rect || rects.length === 0) return null
+    const mid = rect.y + rect.height / 2
     let nearest = 0
     let best = Infinity
-    rects.forEach((rect, index) => {
-      const distance = Math.abs(rect.top + rect.height / 2 - mid)
+    rects.forEach((item, index) => {
+      const distance = Math.abs(item.top + item.height / 2 - mid)
       if (distance < best) {
         best = distance
         nearest = index
       }
     })
-    return hover.visible ? nearest : null
-  }, [hover.rect, hover.visible, rects])
+    return visible ? nearest : null
+  }, [rect, visible, rects])
 
   return (
     <CheckboxGroupContext.Provider value={{ activeIndex }}>
@@ -99,12 +102,12 @@ function CheckboxGroup({
           className,
         )}
         data-slot="checkbox-group"
-        ref={hover.ref}
+        ref={ref}
         role="group"
-        {...hover.handlers}
+        {...handlers}
         onKeyDown={(event) => {
           const items = Array.from(
-            hover.ref.current?.querySelectorAll<HTMLElement>(
+            ref.current?.querySelectorAll<HTMLElement>(
               "[data-fluid-hover-item]",
             ) ?? [],
           )
@@ -129,8 +132,8 @@ function CheckboxGroup({
         {...props}
       >
         {checkedList.map((index) => {
-          const rect = rects[index]
-          if (!rect) return null
+          const row = rects[index]
+          if (!row) return null
           const joinsAbove =
             checkedIndices.has(index - 1) || activeIndex === index - 1
           const joinsBelow =
@@ -141,10 +144,10 @@ function CheckboxGroup({
               className="pointer-events-none absolute z-0 bg-muted motion-safe:transition-[border-radius,top,left,width,height] motion-safe:duration-(--duration-fast) motion-safe:ease-(--ease-standard)"
               key={index}
               style={{
-                top: rect.top,
-                left: rect.left,
-                width: rect.width,
-                height: rect.height,
+                top: row.top,
+                left: row.left,
+                width: row.width,
+                height: row.height,
                 borderTopLeftRadius: joinsAbove ? 0 : SELECTION_RADIUS,
                 borderTopRightRadius: joinsAbove ? 0 : SELECTION_RADIUS,
                 borderBottomLeftRadius: joinsBelow ? 0 : SELECTION_RADIUS,
@@ -155,7 +158,7 @@ function CheckboxGroup({
         })}
         <FluidHoverHighlight
           className="rounded-none"
-          hover={hover}
+          hover={{ rect, visible, glide }}
           onFill={activeIndex !== null && checkedIndices.has(activeIndex)}
           style={{
             borderTopLeftRadius:

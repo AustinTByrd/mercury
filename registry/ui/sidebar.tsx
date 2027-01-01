@@ -13,8 +13,8 @@ import {
 } from "@/lib/drag-handle"
 import {
   FluidHoverHighlight,
-  fluidHoverTargetHasFill,
   useFluidHover,
+  useFluidHoverFill,
 } from "@/lib/fluid-hover"
 import { emitSound } from "@/lib/theme"
 import { useMercury } from "@/components/mercury-provider"
@@ -122,9 +122,27 @@ function learnedSidebarWidth(
   return peak?.width ?? null
 }
 
-function readSidebarResize(storageKey: string) {
+const neverChanges = () => () => {}
+
+/** The saved JSON, or null on the server and while hydrating. */
+function useSavedResize(storageKey: string, enabled: boolean) {
+  return React.useSyncExternalStore(
+    neverChanges,
+    () => {
+      if (!enabled) return null
+      try {
+        return localStorage.getItem(storageKey)
+      } catch {
+        return null
+      }
+    },
+    () => null,
+  )
+}
+
+function parseSidebarResize(saved: string | null) {
   try {
-    const stored = JSON.parse(localStorage.getItem(storageKey) ?? "null")
+    const stored = JSON.parse(saved ?? "null")
     if (!stored || typeof stored.width !== "number") return null
     return {
       width: stored.width as number,
@@ -224,13 +242,24 @@ function SidebarProvider({
   const [samples, setSamples] = React.useState<number[]>([])
   const [drag, setDrag] = React.useState<SidebarResizeDrag | null>(null)
 
-  React.useLayoutEffect(() => {
-    if (resize !== "learn") return
-    const stored = readSidebarResize(storageKey)
-    if (!stored) return
-    setWidth(Math.min(Math.max(stored.width, minWidth), maxWidth))
-    setSamples(stored.samples.slice(-SIDEBAR_LEARN_SAMPLE_LIMIT))
-  }, [resize, storageKey, minWidth, maxWidth])
+  const saved = useSavedResize(storageKey, resize === "learn")
+  const [restored, setRestored] = React.useState<{
+    saved: string | null
+    minWidth: number
+    maxWidth: number
+  }>({ saved: null, minWidth, maxWidth })
+  if (
+    restored.saved !== saved ||
+    restored.minWidth !== minWidth ||
+    restored.maxWidth !== maxWidth
+  ) {
+    setRestored({ saved, minWidth, maxWidth })
+    const stored = parseSidebarResize(saved)
+    if (stored) {
+      setWidth(Math.min(Math.max(stored.width, minWidth), maxWidth))
+      setSamples(stored.samples.slice(-SIDEBAR_LEARN_SAMPLE_LIMIT))
+    }
+  }
 
   const preferredWidth = React.useMemo(
     () =>
@@ -630,7 +659,7 @@ function SidebarRail({
   const isResizable = resize !== "none"
   const currentWidth = open ? Math.round(drag ? drag.width : width) : 0
 
-  const handle = useDragHandle<HTMLButtonElement>({
+  const { ref, handlers, dataAttributes, ...grip } = useDragHandle<HTMLButtonElement>({
     orientation: "vertical",
     dragging: Boolean(drag),
     restVisibility: "hover",
@@ -641,13 +670,13 @@ function SidebarRail({
 
   return (
     <button
-      ref={handle.ref}
+      ref={ref}
       type="button"
       data-sidebar="rail"
       data-slot="sidebar-rail"
       data-resizable={isResizable ? "" : undefined}
       data-snapped={drag?.snapped ? "" : undefined}
-      {...handle.dataAttributes}
+      {...dataAttributes}
       role={isResizable ? "separator" : undefined}
       aria-orientation={isResizable ? "vertical" : undefined}
       aria-label={isResizable ? "Resize sidebar" : "Toggle sidebar"}
@@ -669,23 +698,23 @@ function SidebarRail({
       tabIndex={tabIndex ?? (isResizable ? 0 : -1)}
       onPointerEnter={(event) => {
         onPointerEnter?.(event)
-        handle.handlers.onPointerEnter(event)
+        handlers.onPointerEnter(event)
       }}
       onPointerMove={(event) => {
         onPointerMove?.(event)
-        handle.handlers.onPointerMove(event)
+        handlers.onPointerMove(event)
       }}
       onPointerLeave={(event) => {
         onPointerLeave?.(event)
-        handle.handlers.onPointerLeave(event)
+        handlers.onPointerLeave(event)
       }}
       onFocus={(event) => {
         onFocus?.(event)
-        handle.handlers.onFocus(event)
+        handlers.onFocus(event)
       }}
       onBlur={(event) => {
         onBlur?.(event)
-        handle.handlers.onBlur()
+        handlers.onBlur()
       }}
       onKeyDown={(event) => {
         onKeyDown?.(event)
@@ -761,7 +790,7 @@ function SidebarRail({
       {...props}
     >
       <DragHandleGrip
-        handle={handle}
+        handle={grip}
         snapped={Boolean(drag?.snapped)}
         className="[[data-side=left][data-collapsible=offcanvas]_&]:left-3/4 [[data-side=right][data-collapsible=offcanvas]_&]:left-1/4"
       />
@@ -926,7 +955,10 @@ function SidebarMenu({
   children,
   ...props
 }: React.ComponentProps<"ul">) {
-  const hover = useFluidHover<HTMLUListElement>({ nearest: true })
+  const { ref, handlers, rect, visible, glide } = useFluidHover<HTMLUListElement>({
+    nearest: true,
+  })
+  const onFill = useFluidHoverFill(ref)
 
   return (
     <ul
@@ -936,13 +968,13 @@ function SidebarMenu({
         "relative isolate flex w-full min-w-0 flex-col gap-0",
         className,
       )}
-      {...mergeProps<"ul">(hover.handlers, props)}
-      ref={hover.ref}
+      {...mergeProps<"ul">(handlers, props)}
+      ref={ref}
     >
       <FluidHoverHighlight
         as="li"
-        hover={hover}
-        onFill={fluidHoverTargetHasFill(hover.ref.current)}
+        hover={{ rect, visible, glide }}
+        onFill={onFill}
       />
       {children}
     </ul>

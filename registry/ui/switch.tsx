@@ -55,7 +55,9 @@ function Switch({
     originX: number
   } | null>(null)
   const thumbXRef = React.useRef(thumbX)
-  thumbXRef.current = thumbX
+  React.useLayoutEffect(() => {
+    thumbXRef.current = thumbX
+  }, [thumbX])
 
   const thumbWidth = pressed
     ? THUMB_SIZE + PRESS_EXTEND

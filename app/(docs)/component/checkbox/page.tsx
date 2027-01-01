@@ -1,6 +1,8 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 
 import { CheckboxDemo } from "@/app/demos/checkbox-docs"
+import { CodeBlock } from "@/components/site/code-block"
 import {
   DocsArticle,
   DocsProse,
@@ -18,8 +20,19 @@ export const metadata: Metadata = {
 const toc = [
   { id: "overview", title: "Overview" },
   { id: "anatomy", title: "Anatomy" },
+  { id: "form", title: "In a form" },
   { id: "api", title: "API" },
 ]
+
+const formSample = `<FormField label="Email me about this order" name="agree" orientation="horizontal">
+  {(field, _invalid, control) => (
+    <Checkbox
+      {...control}
+      checked={field.value}
+      onCheckedChange={field.onChange}
+    />
+  )}
+</FormField>`
 
 export default function CheckboxPage() {
   const item = getCatalogItem("checkbox")
@@ -33,6 +46,15 @@ export default function CheckboxPage() {
           Clicking it reports <code>true</code>.
         </DocsProse>
         <CheckboxDemo />
+      </DocsSection>
+      <DocsSection id="form" title="In a form">
+        <DocsProse>
+          Inside <Link href="/component/form">Form</Link>, wrap Checkbox in{" "}
+          <code>FormField</code> with <code>orientation=&quot;horizontal&quot;</code>.
+          Spread <code>control</code>, and bind <code>checked</code> and{" "}
+          <code>onCheckedChange</code>.
+        </DocsProse>
+        <CodeBlock>{formSample}</CodeBlock>
       </DocsSection>
       <DocsSection id="api" title="API">
         <DocsProse>

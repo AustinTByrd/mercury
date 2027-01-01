@@ -70,7 +70,9 @@ export default function InputPage() {
           <DocsProse>
             <code>label</code> focuses the field. <code>labelAside</code> marks
             the rarer case, not every field. Without a label, the field still
-            needs an <code>aria-label</code>.
+            needs an <code>aria-label</code>. The label sits in from the left
+            by about a third of the field’s corner radius, so it lines up with
+            the rounded box.
           </DocsProse>
           <InputLabelDemo />
         </DocsSubsection>

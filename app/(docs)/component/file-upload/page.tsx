@@ -24,19 +24,15 @@ const toc = [
   { id: "api", title: "API" },
 ]
 
-const formSample = `<FormField
-  control={form.control}
-  name="attachment"
-  render={({ field }) => (
-  <>
-    <FormLabel>Attachment</FormLabel>
+const formSample = `<FormField label="Attachment" name="attachment">
+  {(field, _invalid, control) => (
     <FileUpload
-      name={field.name}
-      onValueChange={(files) => field.onChange(files?.[0])}
+      {...control}
+      onValueChange={(files) => field.onChange(files)}
+      value={field.value}
     />
-    <FormMessage />
-  </>
-)} />`
+  )}
+</FormField>`
 
 export default function FileUploadPage() {
   const item = getCatalogItem("file-upload")
@@ -54,10 +50,11 @@ export default function FileUploadPage() {
       </DocsSection>
       <DocsSection id="form" title="In a form">
         <DocsProse>
-          There is no <code>FormFileUpload</code> yet — wrap{" "}
-          <code>FileUpload</code> in <Link href="/component/form">Form</Link>{" "}
-          <code>FormField</code> and map <code>onChange</code> to the field
-          value (usually a single <code>File</code> or a custom list).
+          There is no <code>FormFileUpload</code>. Inside{" "}
+          <Link href="/component/form">Form</Link>, wrap{" "}
+          <code>FileUpload</code> in <code>FormField</code>, spread{" "}
+          <code>control</code> onto it, and set the field value from{" "}
+          <code>onValueChange</code>.
         </DocsProse>
         <CodeBlock>{formSample}</CodeBlock>
       </DocsSection>

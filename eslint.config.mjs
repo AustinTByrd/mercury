@@ -23,6 +23,17 @@ export default defineConfig([
     rules: asWarnings(sourceExemptions),
   },
   {
+    // On by default in a new Next app, so these would fail lint for anyone who
+    // installs without Guardrails.
+    files: ["registry/**/*.{ts,tsx}"],
+    rules: {
+      "react-hooks/immutability": "error",
+      "react-hooks/preserve-manual-memoization": "error",
+      "react-hooks/refs": "error",
+      "react-hooks/set-state-in-effect": "error",
+    },
+  },
+  {
     files: ["registry/templates/**"],
     rules: Object.fromEntries(rules.map((rule) => [rule.id, "error"])),
   },

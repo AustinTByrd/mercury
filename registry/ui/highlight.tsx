@@ -133,13 +133,10 @@ function measureLineFragments(
 }
 
 function useDrawn(ref: React.RefObject<Element | null>, animate: boolean) {
-  const [drawn, setDrawn] = React.useState(!animate)
+  const [drawn, setDrawn] = React.useState(false)
 
   React.useEffect(() => {
-    if (!animate) {
-      setDrawn(true)
-      return
-    }
+    if (!animate) return
 
     const element = ref.current
     if (!element) return
@@ -148,12 +145,11 @@ function useDrawn(ref: React.RefObject<Element | null>, animate: boolean) {
       window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
       !("IntersectionObserver" in window)
     ) {
-      setDrawn(true)
-      return
+      const frame = requestAnimationFrame(() => setDrawn(true))
+      return () => cancelAnimationFrame(frame)
     }
 
     let raf = 0
-    setDrawn(false)
 
     const observer = new IntersectionObserver(
       (entries) => {
@@ -169,10 +165,11 @@ function useDrawn(ref: React.RefObject<Element | null>, animate: boolean) {
     return () => {
       observer.disconnect()
       cancelAnimationFrame(raf)
+      setDrawn(false)
     }
   }, [ref, animate])
 
-  return drawn
+  return !animate || drawn
 }
 
 type HighlightSvgProps = {

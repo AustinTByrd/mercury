@@ -209,7 +209,7 @@ export type FluidHoverHighlightProps = Omit<
   React.HTMLAttributes<HTMLElement>,
   "children"
 > & {
-  hover: FluidHover
+  hover: Pick<FluidHover, "rect" | "visible" | "glide">
   /** Pull the highlight in from the item's edges, in pixels. */
   inset?: number | { x?: number; y?: number }
   /** Use `li` inside a list. */
@@ -257,6 +257,32 @@ export function FluidHoverHighlight({
       {...props}
     />
   )
+}
+
+/** Tracks `fluidHoverTargetHasFill` for `onFill`, as items light up or get selected. */
+export function useFluidHoverFill(ref: React.RefObject<HTMLElement | null>) {
+  const [filled, setFilled] = React.useState(false)
+  React.useLayoutEffect(() => {
+    const container = ref.current
+    if (!container) return
+    // Observers report before the next paint.
+    const observer = new MutationObserver(() =>
+      setFilled(fluidHoverTargetHasFill(container)),
+    )
+    observer.observe(container, {
+      attributes: true,
+      attributeFilter: [
+        "data-fluid-hover-active",
+        "data-active",
+        "aria-current",
+        "aria-checked",
+      ],
+      childList: true,
+      subtree: true,
+    })
+    return () => observer.disconnect()
+  }, [ref])
+  return filled
 }
 
 /** True when the lit Fluid Hover item already carries a fill (selected/active). */

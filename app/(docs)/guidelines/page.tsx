@@ -53,6 +53,13 @@ export default function GuidelinesPage() {
             uses Spinner and stays disabled.
           </li>
           <li>
+            A validated save uses <Link href="/component/form">Form</Link>:{" "}
+            <code>useMercuryForm</code>, <code>FormInput</code> or{" "}
+            <code>FormTextarea</code> for text, and <code>FormField</code> for
+            other controls. A reply box or a search field can stay a native
+            form.
+          </li>
+          <li>
             Keyboard focus matches hover. Opt into a ring with{" "}
             <code>focusStyle=&quot;ring&quot;</code> on{" "}
             <code>MercuryProvider</code>.

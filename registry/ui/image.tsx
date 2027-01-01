@@ -89,6 +89,28 @@ function assignRef<T>(ref: React.Ref<T> | undefined, value: T | null) {
   }
 }
 
+/**
+ * A cached image can finish before React listens for its load event. Reports
+ * one that already has, once for each `src`, so it can show without a fade.
+ */
+function useCachedImageRef(
+  src: React.ComponentProps<"img">["src"],
+  forwardedRef: React.Ref<HTMLImageElement> | undefined,
+  onCached: (loaded: boolean) => void,
+) {
+  const checked = React.useRef<{ node: HTMLImageElement; src: typeof src }>(null)
+  return React.useCallback(
+    (node: HTMLImageElement | null) => {
+      assignRef(forwardedRef, node)
+      if (!node || !src) return
+      if (checked.current?.node === node && checked.current.src === src) return
+      checked.current = { node, src }
+      if (node.complete) onCached(node.naturalWidth > 0)
+    },
+    [forwardedRef, onCached, src],
+  )
+}
+
 export type ImageRenderProps = React.ComponentPropsWithRef<"img">
 
 export interface ImageProps
@@ -151,15 +173,6 @@ export const Image = React.forwardRef<HTMLImageElement, ImageProps>(
     const config = useImageConfig()
     const lowResLoader = lowResLoaderProp ?? config.lowResLoader
 
-    const internalRef = React.useRef<HTMLImageElement | null>(null)
-    const setImgRef = React.useCallback(
-      (node: HTMLImageElement | null) => {
-        internalRef.current = node
-        assignRef(forwardedRef, node)
-      },
-      [forwardedRef],
-    )
-
     const [prevSrc, setPrevSrc] = React.useState(src)
     const [status, setStatus] = React.useState<ImageStatus>(
       src ? "loading" : "error",
@@ -175,28 +188,21 @@ export const Image = React.forwardRef<HTMLImageElement, ImageProps>(
     }
 
     const onStatusChangeRef = React.useRef(onStatusChange)
-    onStatusChangeRef.current = onStatusChange
+    React.useLayoutEffect(() => {
+      onStatusChangeRef.current = onStatusChange
+    }, [onStatusChange])
 
     React.useEffect(() => {
       onStatusChangeRef.current?.(status)
     }, [status])
 
-    React.useEffect(() => {
-      if (!src) {
-        setStatus("error")
-        return
-      }
-      const img = internalRef.current
-      if (img && img.complete) {
-        if (img.naturalWidth > 0) {
-          setWasCached(true)
-          setStatus("loaded")
-          setPlaceholderMounted(false)
-        } else {
-          setStatus("error")
-        }
-      }
-    }, [src])
+    const handleCached = React.useCallback((loaded: boolean) => {
+      setStatus(loaded ? "loaded" : "error")
+      if (!loaded) return
+      setWasCached(true)
+      setPlaceholderMounted(false)
+    }, [])
+    const setImgRef = useCachedImageRef(src, forwardedRef, handleCached)
 
     React.useEffect(() => {
       if (status !== "loaded" || !placeholderMounted) return

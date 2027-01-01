@@ -21,7 +21,7 @@ import { getCatalogItem, installCommand } from "@/lib/catalog"
 export const metadata: Metadata = {
   title: "Button — Mercury",
   description:
-    "Base UI button on Mercury tokens: an elevated default plus five fallback variants, control-height sizes, inline icons, and the shared focus ring.",
+    "Base UI button on Mercury tokens: an elevated default plus five fallback variants, control-height sizes, inline icons, and focus that matches hover.",
 }
 
 const toc = [

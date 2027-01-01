@@ -17,7 +17,7 @@ function List({
   /** Muted line above the rows, like "Open roles". */
   label?: React.ReactNode
 }) {
-  const hover = useFluidHover<HTMLDivElement>()
+  const { ref, handlers, rect, visible, glide } = useFluidHover<HTMLDivElement>()
   const labelId = React.useId()
 
   return (
@@ -39,13 +39,13 @@ function List({
         aria-labelledby={label ? labelId : undefined}
         className="relative isolate -mx-[5px]"
         data-slot="list-rows"
-        ref={hover.ref}
+        ref={ref}
         role="group"
-        {...hover.handlers}
+        {...handlers}
       >
         <FluidHoverHighlight
           className="rounded-sm"
-          hover={hover}
+          hover={{ rect, visible, glide }}
           inset={{ y: 5 }}
         />
         {children}

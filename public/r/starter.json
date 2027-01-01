@@ -15,7 +15,6 @@
   ],
   "registryDependencies": [
     "utils",
-    "font-geist",
     "AustinTByrd/mercury/theme",
     "AustinTByrd/mercury/motion",
     "AustinTByrd/mercury/typography",
@@ -101,8 +100,8 @@
   ],
   "cssVars": {
     "theme": {
-      "font-sans": "Geist, Geist Fallback, ui-sans-serif, system-ui, sans-serif",
-      "font-mono": "Geist Mono, Geist Mono Fallback, ui-monospace, monospace",
+      "font-sans": "var(--font-geist-sans, \"Geist\"), ui-sans-serif, system-ui, sans-serif",
+      "font-mono": "var(--font-geist-mono, \"Geist Mono\"), ui-monospace, monospace",
       "radius": "0.875rem",
       "color-hover": "var(--hover)",
       "color-hover-light": "var(--hover-light)"

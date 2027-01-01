@@ -812,7 +812,7 @@
       "name": "avatar",
       "type": "registry:ui",
       "title": "Avatar",
-      "description": "Image or initials avatar on Data Foundations fills, and a see-through AvatarStack. Every dimension derives from --avatar-size, type and letter count adapt to that size, and stacked neighbours are cut with a real CSS mask so any background shows through the gaps.",
+      "description": "Image or initials avatar on quiet Data Foundations tints, and a see-through AvatarStack. Every dimension derives from --avatar-size, type and letter count adapt to that size, and stacked neighbours are cut with a real CSS mask so any background shows through the gaps.",
       "registryDependencies": [
         "utils",
         "AustinTByrd/mercury/chart-palette",

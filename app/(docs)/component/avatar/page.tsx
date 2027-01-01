@@ -20,7 +20,7 @@ import { getCatalogItem, installCommand } from "@/lib/catalog"
 export const metadata: Metadata = {
   title: "Avatar — Mercury",
   description:
-    "Image or initials avatar on Data Foundations fills, and a see-through AvatarStack. Every dimension derives from --avatar-size, type and letter count adapt to that size, and stacked neighbours are cut with a real CSS mask so any background shows through the gaps.",
+    "Image or initials avatar on quiet Data Foundations tints, and a see-through AvatarStack. Every dimension derives from --avatar-size, type and letter count adapt to that size, and stacked neighbours are cut with a real CSS mask so any background shows through the gaps.",
 }
 
 const toc = [
@@ -72,9 +72,9 @@ export default function AvatarPage() {
       <DocsSection id="composition" title="Composition">
         <DocsProse>
           Pass <code>src</code> and <code>name</code>. While the image loads, or
-          if it fails, the avatar falls back to initials on a Data Foundations
-          fill hashed from the name. Pick a preset with <code>size</code>, or set{" "}
-          <code>--avatar-size</code> on any parent.
+          if it fails, the avatar falls back to initials on a quiet Data
+          Foundations tint hashed from the name. Pick a preset with{" "}
+          <code>size</code>, or set <code>--avatar-size</code> on any parent.
         </DocsProse>
         <CodeBlock>{usageSample}</CodeBlock>
       </DocsSection>
@@ -94,9 +94,9 @@ export default function AvatarPage() {
           <DocsProse>
             When the image is missing, the fallback is letters:{" "}
             <code>fallback</code> if you set it, otherwise initials from{" "}
-            <code>name</code>. Initials sit in a darker ink of the same hue, with
-            a top inner highlight and a floor shade. Below 26px the second letter
-            drops so the remaining initial can stay large enough to read. Compose{" "}
+            <code>name</code>. Initials sit in a muted ink of the same hue on a
+            flat tint. Below 26px the second letter drops so the remaining
+            initial can stay large enough to read. Compose{" "}
             <code>AvatarImage</code> and <code>AvatarFallback</code> when you
             need full control.
           </DocsProse>

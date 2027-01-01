@@ -21,6 +21,7 @@ import type { ZodType } from "zod"
 import { Button } from "@/components/ui/button"
 import {
   Field,
+  FieldContent,
   FieldDescription,
   FieldError,
   FieldGroup,
@@ -91,6 +92,21 @@ function Form<T extends FieldValues>({
   )
 }
 
+function isChoiceControl(node: React.ReactNode) {
+  if (!React.isValidElement(node)) return false
+  const props = node.props as {
+    indeterminate?: unknown
+    onCheckedChange?: unknown
+    role?: string
+  }
+  return (
+    props.role === "checkbox" ||
+    props.role === "radio" ||
+    "onCheckedChange" in props ||
+    "indeterminate" in props
+  )
+}
+
 function FormField<
   TFieldValues extends FieldValues = FieldValues,
   TName extends FieldPath<TFieldValues> = FieldPath<TFieldValues>,
@@ -119,6 +135,12 @@ function FormField<
 }) {
   const { control } = useFormContext<TFieldValues>()
   const id = React.useId()
+  const stackedLabel =
+    orientation === "horizontal"
+      ? undefined
+      : orientation === "responsive"
+        ? "ps-(--input-label-inset) @md/field-group:ps-0"
+        : "ps-(--input-label-inset)"
 
   return (
     <Controller
@@ -128,30 +150,56 @@ function FormField<
         const controlId = `${id}-control`
         const descriptionId = description ? `${id}-description` : undefined
         const errorId = fieldState.error ? `${id}-error` : undefined
+        const controlNode = children(field, fieldState.invalid, {
+          id: controlId,
+          "aria-invalid": fieldState.invalid || undefined,
+          "aria-describedby": [descriptionId, errorId].filter(Boolean).join(" ") || undefined,
+        })
+        const choice = typeof field.value === "boolean" || isChoiceControl(controlNode)
+        const fieldLabel = (
+          <FieldLabel
+            className={cn("items-baseline", choice ? undefined : stackedLabel)}
+            htmlFor={controlId}
+          >
+            {label}
+            {labelAside ? (
+              <span className="text-xs font-normal text-muted-foreground" data-slot="field-label-aside">
+                {labelAside}
+              </span>
+            ) : null}
+          </FieldLabel>
+        )
+        const fieldDescription = description ? (
+          <FieldDescription id={descriptionId}>{description}</FieldDescription>
+        ) : null
+        const fieldError = fieldState.error ? (
+          <FieldError errors={[fieldState.error]} id={errorId} />
+        ) : null
 
         return (
           <Field
+            className="[--input-label-inset:calc(var(--radius-sm)/3)]"
             data-disabled={disabled || undefined}
             data-invalid={fieldState.invalid || undefined}
-            orientation={orientation}
+            orientation={choice ? "horizontal" : orientation}
           >
-            <FieldLabel htmlFor={controlId} className="items-baseline">
-              {label}
-              {labelAside ? (
-                <span className="text-xs font-normal text-muted-foreground" data-slot="field-label-aside">
-                  {labelAside}
-                </span>
-              ) : null}
-            </FieldLabel>
-            {children(field, fieldState.invalid, {
-              id: controlId,
-              "aria-invalid": fieldState.invalid || undefined,
-              "aria-describedby": [descriptionId, errorId].filter(Boolean).join(" ") || undefined,
-            })}
-            {description ? (
-              <FieldDescription id={descriptionId}>{description}</FieldDescription>
-            ) : null}
-            {fieldState.error ? <FieldError errors={[fieldState.error]} id={errorId} /> : null}
+            {choice ? (
+              <>
+                {controlNode}
+                <FieldContent>
+                  {fieldLabel}
+                  {fieldDescription}
+                  {fieldError}
+                </FieldContent>
+              </>
+            ) : (
+              <>
+                {fieldLabel}
+                {controlNode}
+                {fieldDescription}
+                {fieldError}
+              </>
+            )}
           </Field>
         )
       }}

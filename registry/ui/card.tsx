@@ -499,6 +499,83 @@ export function useCardStack() {
 const useIsoLayoutEffect =
   typeof window !== "undefined" ? React.useLayoutEffect : React.useEffect
 
+/** Measures each card, and gives each one a ref that keeps its identity. */
+function useSlotHeights(count: number) {
+  const [heights, setHeights] = React.useState<number[]>([])
+  const slotNodesRef = React.useRef<Array<HTMLDivElement | null>>([])
+  const slotCallbacksRef = React.useRef(
+    new Map<number, (node: HTMLDivElement | null) => void>(),
+  )
+  const observerRef = React.useRef<ResizeObserver | null>(null)
+
+  const measureHeights = React.useCallback(() => {
+    if (count === 0) return
+    const nextHeights: number[] = []
+    let anyValid = false
+    for (let i = 0; i < count; i++) {
+      const node = slotNodesRef.current[i]
+      const h = node ? Math.ceil(node.offsetHeight) : 0
+      if (h > 0) anyValid = true
+      nextHeights[i] = h
+    }
+    if (!anyValid) return
+    setHeights((prev) => {
+      if (
+        prev.length === nextHeights.length &&
+        prev.every((v, idx) => v === nextHeights[idx])
+      ) {
+        return prev
+      }
+      return nextHeights
+    })
+  }, [count])
+
+  const measureRef = React.useRef(measureHeights)
+  useIsoLayoutEffect(() => {
+    measureRef.current = measureHeights
+  })
+
+  const getSlotRef = React.useCallback((index: number) => {
+    let cb = slotCallbacksRef.current.get(index)
+    if (!cb) {
+      cb = (node: HTMLDivElement | null) => {
+        const prev = slotNodesRef.current[index]
+        if (prev === node) return
+        if (
+          observerRef.current === null &&
+          typeof ResizeObserver !== "undefined"
+        ) {
+          observerRef.current = new ResizeObserver(() => measureRef.current())
+        }
+        if (prev) {
+          observerRef.current?.unobserve(prev)
+        }
+        slotNodesRef.current[index] = node
+        if (node) {
+          observerRef.current?.observe(node)
+        }
+      }
+      slotCallbacksRef.current.set(index, cb)
+    }
+    return cb
+  }, [])
+
+  React.useEffect(
+    () => () => {
+      observerRef.current?.disconnect()
+      observerRef.current = null
+    },
+    [],
+  )
+
+  useIsoLayoutEffect(() => {
+    slotNodesRef.current.length = count
+    measureHeights()
+  }, [count, measureHeights])
+
+  return { heights, getSlotRef }
+}
+
 export interface CardStackItemProps
   extends React.ComponentPropsWithoutRef<"div"> {
   children?: React.ReactNode
@@ -704,14 +781,8 @@ const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
       count > 0 ? ((rawActiveIndex % count) + count) % count : 0
 
     const [isHovered, setIsHovered] = React.useState(false)
-    const [heights, setHeights] = React.useState<number[]>([])
+    const { heights, getSlotRef } = useSlotHeights(count)
     const measured = heights.length > 0 && heights.some((h) => h > 0)
-
-    const slotNodesRef = React.useRef<Array<HTMLDivElement | null>>([])
-    const slotCallbacksRef = React.useRef(
-      new Map<number, (node: HTMLDivElement | null) => void>(),
-    )
-    const observerRef = React.useRef<ResizeObserver | null>(null)
 
     const setExpanded = React.useCallback(
       (next: boolean) => {
@@ -748,71 +819,6 @@ const CardStack = React.forwardRef<HTMLDivElement, CardStackProps>(
       if (!loop && activeIndex <= 0) return
       select(activeIndex - 1)
     }, [activeIndex, count, loop, select])
-
-    const measureHeights = React.useCallback(() => {
-      if (count === 0) return
-      const nextHeights: number[] = []
-      let anyValid = false
-      for (let i = 0; i < count; i++) {
-        const node = slotNodesRef.current[i]
-        const h = node ? Math.ceil(node.offsetHeight) : 0
-        if (h > 0) anyValid = true
-        nextHeights[i] = h
-      }
-      if (!anyValid) return
-      setHeights((prev) => {
-        if (
-          prev.length === nextHeights.length &&
-          prev.every((v, idx) => v === nextHeights[idx])
-        ) {
-          return prev
-        }
-        return nextHeights
-      })
-    }, [count])
-
-    const measureRef = React.useRef(measureHeights)
-    useIsoLayoutEffect(() => {
-      measureRef.current = measureHeights
-    })
-
-    const getSlotRef = React.useCallback((index: number) => {
-      let cb = slotCallbacksRef.current.get(index)
-      if (!cb) {
-        cb = (node: HTMLDivElement | null) => {
-          const prev = slotNodesRef.current[index]
-          if (prev === node) return
-          if (
-            observerRef.current === null &&
-            typeof ResizeObserver !== "undefined"
-          ) {
-            observerRef.current = new ResizeObserver(() => measureRef.current())
-          }
-          if (prev) {
-            observerRef.current?.unobserve(prev)
-          }
-          slotNodesRef.current[index] = node
-          if (node) {
-            observerRef.current?.observe(node)
-          }
-        }
-        slotCallbacksRef.current.set(index, cb)
-      }
-      return cb
-    }, [])
-
-    React.useEffect(
-      () => () => {
-        observerRef.current?.disconnect()
-        observerRef.current = null
-      },
-      [],
-    )
-
-    useIsoLayoutEffect(() => {
-      slotNodesRef.current.length = count
-      measureHeights()
-    }, [count, measureHeights])
 
     const shownCount = Math.min(count, Math.max(1, visibleCount))
     const peekSpace = Math.max(0, (shownCount - 1) * offset)

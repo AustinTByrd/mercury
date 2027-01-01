@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- Default buttons use the hover fill when focused, so tabbing to a control looks like hovering it. The ring still appears when Focus is set to Ring.
+- Select matches Input: the same lifted surface, hairline, hover, focus, pressed, and invalid states.
+- Default sliders hide pip dots that would sit under the label or the value.
+- A checkbox in Form sits to the left of its label, so the box stays next to the text.
+- Input labels, and Form labels above a field, sit in from the left by about a third of the control’s corner radius so they line up with the rounded box.
+- Avatar fallbacks use quiet Data Foundations tints and muted ink, hashed from the name or set with `color`. The fill is flat, so initials sit under names and photos.
+- Avatar stack `hover="lift"` eases the neighbour shift with an ease-in-out curve, so the slide aside and tuck back start and settle more gently.
+- Scroll Fade stays within its parent. A chip row scrolls inside the scroller instead of stretching the container around it.
+- Form docs cover text fields, FormField for Select, Checkbox, Date picker, and File upload, Switch binding, field errors, root errors, and pending.
+- New apps load Geist and Geist Mono. `--font-sans` pointed at itself, so body text fell back to Times, and code in starter apps fell back to Courier. To fix an existing app, set `--font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif` and `--font-mono: var(--font-geist-mono), ui-monospace, monospace` in the `@theme` block of `globals.css`.
+- Every component passes the lint config that comes with a new Next app. Without Guardrails, installing all of Mercury used to report 60 React errors.
+- The sidebar highlight lightens as soon as the item under it is selected. `useFluidHoverFill` does the same for your own lists.
 - Lightbox installs `@ramka/react` 0.0.2, the version it was built for. Later versions changed their API, so new installs did not build. If yours does not, run `npm install @ramka/react@0.0.2`.
 - Canvas workspace is a new template, `AustinTByrd/mercury/canvas-workspace`: a full screen canvas with a menu, view switcher, search, filters, zoom, and full screen in the corners, and a pane that slides over. It moves between a board, an endless gallery, and a page of writing. It adds `/workspace` with sample paintings. A la carte.
 - `AustinTByrd/mercury/canvas-shell` adds `CanvasShell`, `CanvasCorner`, `CanvasBar`, `CanvasButton`, `CanvasSwitcher`, `CanvasZoom`, and `CanvasFullscreen`: floating controls, 48px tall, or 44px on small screens. A la carte.

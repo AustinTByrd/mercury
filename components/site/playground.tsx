@@ -69,7 +69,7 @@ export function PlaygroundStage({
   return (
     <div
       className={cn(
-        "flex min-h-40 flex-wrap items-center justify-center gap-3 px-6 py-10",
+        "flex min-h-40 min-w-0 flex-wrap items-center justify-center gap-3 px-6 py-10",
         className
       )}
     >

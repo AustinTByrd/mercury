@@ -17,7 +17,6 @@
       ],
       "registryDependencies": [
         "utils",
-        "font-geist",
         "AustinTByrd/mercury/typography",
         "AustinTByrd/mercury/breakpoints",
         "AustinTByrd/mercury/concentric-radius",
@@ -29,8 +28,8 @@
       ],
       "cssVars": {
         "theme": {
-          "font-sans": "Geist, Geist Fallback, ui-sans-serif, system-ui, sans-serif",
-          "font-mono": "Geist Mono, Geist Mono Fallback, ui-monospace, monospace",
+          "font-sans": "var(--font-geist-sans, \"Geist\"), ui-sans-serif, system-ui, sans-serif",
+          "font-mono": "var(--font-geist-mono, \"Geist Mono\"), ui-monospace, monospace",
           "radius": "0.875rem",
           "color-hover": "var(--hover)",
           "color-hover-light": "var(--hover-light)"
@@ -149,7 +148,6 @@
       ],
       "registryDependencies": [
         "utils",
-        "font-geist",
         "AustinTByrd/mercury/theme",
         "AustinTByrd/mercury/motion",
         "AustinTByrd/mercury/typography",
@@ -231,8 +229,8 @@
       ],
       "cssVars": {
         "theme": {
-          "font-sans": "Geist, Geist Fallback, ui-sans-serif, system-ui, sans-serif",
-          "font-mono": "Geist Mono, Geist Mono Fallback, ui-monospace, monospace",
+          "font-sans": "var(--font-geist-sans, \"Geist\"), ui-sans-serif, system-ui, sans-serif",
+          "font-mono": "var(--font-geist-mono, \"Geist Mono\"), ui-monospace, monospace",
           "radius": "0.875rem",
           "color-hover": "var(--hover)",
           "color-hover-light": "var(--hover-light)"
@@ -339,7 +337,6 @@
       ],
       "registryDependencies": [
         "utils",
-        "font-geist",
         "AustinTByrd/mercury/theme",
         "AustinTByrd/mercury/motion",
         "AustinTByrd/mercury/typography",
@@ -406,8 +403,8 @@
       ],
       "cssVars": {
         "theme": {
-          "font-sans": "Geist, Geist Fallback, ui-sans-serif, system-ui, sans-serif",
-          "font-mono": "Geist Mono, Geist Mono Fallback, ui-monospace, monospace",
+          "font-sans": "var(--font-geist-sans, \"Geist\"), ui-sans-serif, system-ui, sans-serif",
+          "font-mono": "var(--font-geist-mono, \"Geist Mono\"), ui-monospace, monospace",
           "radius": "0.875rem",
           "color-hover": "var(--hover)",
           "color-hover-light": "var(--hover-light)"
@@ -481,6 +478,13 @@
           "sidebar-ring": "#9A928A",
           "hover": "rgb(from var(--foreground) r g b / 8%)",
           "hover-light": "rgb(from var(--foreground) r g b / 4%)"
+        }
+      },
+      "css": {
+        "@layer base": {
+          ":root": {
+            "--font-sans": "var(--font-geist-sans, \"Geist\"), ui-sans-serif, system-ui, sans-serif"
+          }
         }
       },
       "docs": "After install, wrap children in <Providers /> from components/providers.tsx. Add a line with @MERCURY.md to AGENTS.md so agents follow the conventions. For Guardrails, import { mercury } from \"./guardrails/index.mjs\" in eslint.config.mjs and spread ...mercury() last. Docs: https://mercury-ui-rust.vercel.app",
@@ -2169,7 +2173,7 @@
     {
       "name": "avatar",
       "title": "Avatar",
-      "description": "Image or initials avatar on Data Foundations fills, and a see-through AvatarStack. Every dimension derives from --avatar-size, type and letter count adapt to that size, and stacked neighbours are cut with a real CSS mask so any background shows through the gaps.",
+      "description": "Image or initials avatar on quiet Data Foundations tints, and a see-through AvatarStack. Every dimension derives from --avatar-size, type and letter count adapt to that size, and stacked neighbours are cut with a real CSS mask so any background shows through the gaps.",
       "registryDependencies": [
         "utils",
         "AustinTByrd/mercury/chart-palette",
